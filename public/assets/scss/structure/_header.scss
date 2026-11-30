@@ -1,0 +1,57 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+
+#header {
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 100;
+	background: c.$bg;
+	min-width: 960px;
+
+	.header-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		padding: 0.5rem 2rem;
+
+		a {
+			color: rgba(c.$white, 0.8);
+			transition: 0.4s;
+
+			&:hover,
+			&:active,
+			&:focus {
+				text-shadow: 0 0 0.5rem rgba(c.$white, 0.8);
+				color: c.$white;
+			}
+		}
+
+		.main-menu {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+
+			.site-name {
+				display: block;
+				width: 6rem;
+				height: 1.6rem;
+				background: url("/assets/img/img_logo_white.svg") no-repeat;
+				background-size: contain;
+				font-size: 1px;
+				text-indent: -9999px;
+				overflow: hidden;
+				opacity: 0.7;
+				transition: 0.4s;
+
+				&:hover,
+				&:active,
+				&:focus {
+					opacity: 1;
+				}
+			}
+		}
+	}
+}

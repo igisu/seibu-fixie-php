@@ -1,0 +1,49 @@
+@charset "utf-8";
+
+#staff {
+	#staff-add {
+		.table-input {
+			tr {
+				th {
+					width: 10rem;
+				}
+				td {
+					input[name="staff_no"] {
+						max-width: 5rem;
+						text-align: center;
+					}
+
+					input[name="staff_name"] {
+						max-width: 25rem;
+					}
+
+					input[name="staff_name_abbr"] {
+						max-width: 25rem;
+					}
+
+					input[name="attendance_staff_no"] {
+						max-width: 7rem;
+					}
+
+					input[name="week_workday"] {
+						max-width: 4rem;
+					}
+
+					input[name="login_id"],
+					input[name="login_pw"] {
+						max-width: 10rem;
+						text-align: center;
+					}
+
+					input[name="sort"] {
+						max-width: 5rem;
+						text-align: center;
+					}
+				}
+				.input_standard_time_wrapper {
+					width: 7rem;
+				}
+			}
+		}
+	}
+}

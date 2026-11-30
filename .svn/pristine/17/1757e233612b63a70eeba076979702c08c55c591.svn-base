@@ -1,0 +1,42 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+
+html,
+body {
+	background: c.$bg;
+	font-size: 12px;
+	color: c.$text;
+	font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+		"Hiragino Sans", "BIZ UDPGothic", Meiryo, sans-serif;
+	font-weight: normal;
+	text-align: justify;
+
+	@media print {
+		background: c.$white;
+		margin: 0;
+		padding: 0;
+		font-size: 9pt;
+	}
+}
+
+@media print {
+	//CI開発用ツールを非表示に
+	#toolbarContainer {
+		display: none;
+	}
+}
+
+@media screen {
+	#outline {
+		width: 100%;
+		padding: 4rem 2rem;
+
+		.fake-paper {
+			background: c.$white;
+			width: 90%;
+			padding: 1rem;
+			margin: 0 auto 2rem;
+		}
+	}
+}

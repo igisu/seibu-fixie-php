@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+@use "sass:color";
+@use "../imports/colors" as c;
+
+#footer {
+	min-width: 960px;
+	padding: 2rem 0 4rem;
+	background: linear-gradient(0deg, c.$bg 0%, rgba(c.$black, 0.2) 100%);
+
+	.footer-title {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 2rem;
+
+		.footer-img {
+			width: 9rem;
+		}
+
+		.footer-sitename {
+			line-height: 1;
+
+			h1 {
+				font-size: 1.1rem;
+				color: rgba(c.$white, 1);
+				margin: 0;
+			}
+			span {
+				font-size: 0.85rem;
+				color: rgba(c.$white, 0.6);
+			}
+		}
+	}
+
+	.footer-cr {
+		padding: 2rem 0 0;
+		font-size: 0.85rem;
+		font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+		color: rgba(c.$white, 0.5);
+		text-align: center;
+	}
+
+	.env-info {
+		display: inline-block;
+		margin: 0.5rem 0 0;
+		padding: 0.3rem 0.6rem;
+		background: rgba(c.$black, 0.7);
+		border-radius: 0.25rem;
+		font-size: 0.8rem;
+		color: rgba(c.$white, 0.5);
+		text-transform: uppercase;
+		text-align: center;
+	}
+}

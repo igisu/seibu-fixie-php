@@ -1,0 +1,286 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+@use "../../imports/mixin" as m;
+
+#home {
+	#home-index {
+		.block-home {
+			display: grid;
+			gap: 1.5rem;
+			grid-template-columns: 1fr 24rem;
+
+			//シフト設定サマリー
+			.block-summary-shift {
+				.shift-summary-list {
+					display: grid;
+					gap: 1.5rem;
+					grid-template-columns: repeat(1, 1fr);
+
+					@include m.mq(xl) {
+						grid-template-columns: repeat(2, 1fr);
+					}
+
+					@include m.mq(xxl) {
+						grid-template-columns: repeat(3, 1fr);
+					}
+
+					.card-resource {
+						background: c.$gray-100;
+
+						.card-header {
+							display: flex;
+							justify-content: space-between;
+							align-items: center;
+
+							.btn {
+								font-size: 0.8rem;
+								padding: 0.4rem 0.5rem;
+								line-height: 1;
+							}
+						}
+
+						//必要リソース
+						.table-need-resource {
+							thead {
+								tr {
+									th {
+										background: rgba(c.$white, 0.5);
+										border-left: 1px solid c.$line;
+										border-bottom: 1px solid c.$line;
+										padding: 0.5rem 0;
+										font-size: 0.85rem;
+										font-weight: normal;
+										color: c.$text-light;
+										text-align: center;
+										line-height: 1;
+
+										&:first-of-type {
+											border-left: none;
+										}
+
+										&.cell-res {
+											width: 3rem;
+										}
+									}
+								}
+							}
+							tbody {
+								tr {
+									td {
+										background: c.$white;
+										border-left: 1px solid c.$line;
+										border-bottom: 1px solid c.$line;
+										padding: 0.5rem 1rem;
+										font-size: 0.9rem;
+										font-weight: normal;
+										line-height: 1;
+
+										&:first-of-type {
+											border-left: none;
+										}
+
+										&.cell-res {
+											text-align: center;
+										}
+									}
+								}
+							}
+						}
+
+						//能力別スタッフリスト
+						.staff-list {
+							.ability-title {
+								border-bottom: 1px solid c.$line;
+								padding: 0.5rem 1rem;
+								margin: 0;
+								font-size: 0.85rem;
+								font-weight: normal;
+								color: c.$text-light;
+								line-height: 1;
+							}
+							.ability-staff {
+								list-style: none;
+								padding: 0;
+								margin: 0;
+
+								li {
+									display: flex;
+									justify-content: space-between;
+									align-items: center;
+									background: c.$white;
+									border-bottom: 1px solid c.$line;
+									padding: 0.5rem;
+									padding-left: 1.5rem;
+									font-size: 0.85rem;
+									line-height: 1.2;
+
+									.staff-icons {
+										min-width: 10rem;
+										display: flex;
+										justify-content: flex-end;
+										gap: 0.5rem;
+
+										.sicon {
+											display: block;
+											background: c.$gray-100;
+											font-size: 0.8rem;
+											color: c.$gray-500;
+											line-height: 1;
+											padding: 0.25rem;
+
+											&.on {
+												background: rgba(c.$blue, 0.1);
+												color: c.$blue;
+											}
+										}
+									}
+								}
+							}
+						}
+
+						.count-and-mode {
+							padding: 0.5rem 1rem;
+							font-size: 0.8rem;
+							color: c.$text-light;
+							line-height: 1;
+							display: flex;
+							justify-content: space-between;
+							.staff-total-count {
+								padding: 0.25rem 0rem;
+							}
+							.shift-type-mode-container {
+								display: flex;
+								.shift-type-mode-name {
+									padding: 0.25rem 0.5rem;
+									margin-left: 0.25rem;
+									background: c.$gray-200;
+
+									&.shift-type-mode-1 {
+										background: rgba(c.$red, 0.1);
+										color: c.$red;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			//直近の登録シフト
+			.block-nearly-shift {
+				.shift-list {
+					.card-shift {
+						margin-bottom: 1.5rem;
+						padding: 0;
+						&.empty {
+							&.die {
+								display: none;
+							}
+						}
+
+						.table-shift-monthly {
+							thead {
+								tr {
+									th {
+										background: rgba(c.$white, 0.5);
+										border-left: 1px solid c.$line;
+										border-bottom: 1px solid c.$line;
+										padding: 0.5rem 0;
+										font-size: 0.85rem;
+										font-weight: normal;
+										color: c.$text-light;
+										text-align: center;
+										line-height: 1;
+
+										&:first-of-type {
+											border-left: none;
+										}
+
+										&.cell-res {
+											width: 3rem;
+										}
+									}
+								}
+							}
+							tbody {
+								tr {
+									border-bottom: 1px solid c.$line;
+									td {
+										border-left: 1px solid c.$line;
+										padding: 0.5rem 1rem;
+										font-size: 0.9rem;
+										font-weight: normal;
+										line-height: 1;
+
+										&.cell-open {
+											width: 2rem;
+											text-align: center;
+										}
+										&.cell-rev {
+											width: 4.5rem;
+											text-align: center;
+										}
+
+										&.cell-rate {
+											width: 7rem;
+											text-align: end;
+
+											.value {
+												font-size: 1.2rem;
+
+												&.empty {
+													color: c.$gray-200;
+												}
+												&.poor {
+													color: c.$gray-400;
+												}
+												&.more {
+													color: c.$gray-600;
+												}
+												&.shame {
+													color: c.$cyan;
+												}
+												&.excellent {
+													color: c.$blue;
+													text-shadow: 0 0 0.2rem
+														rgba(c.$blue, 0.2);
+												}
+												&.over {
+													color: c.$orange;
+												}
+												&.excess {
+													color: c.$red;
+												}
+											}
+											.unit {
+												color: c.$text-light;
+											}
+										}
+
+										&:first-of-type {
+											border-left: none;
+										}
+
+										&.cell-res {
+											text-align: center;
+										}
+									}
+									&:last-of-type {
+										border-bottom: none;
+									}
+								}
+							}
+							&:first-of-type {
+								border-bottom: none;
+							}
+							&:last-of-type {
+								border-bottom: none;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

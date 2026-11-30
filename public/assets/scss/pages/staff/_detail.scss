@@ -1,0 +1,125 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#staff {
+	#staff-detail {
+		.table-staff-base-info,
+		.table-meta {
+			th {
+				width: 9rem;
+			}
+			td {
+				.dayoff-list {
+					display: flex;
+					gap: 0.4rem;
+
+					.week {
+						display: block;
+						padding: 0.2rem 0.4rem;
+						font-size: 0.8rem;
+						color: c.$blue;
+						background: rgba(c.$blue, 0.1);
+
+						&.dayoff {
+							color: c.$red;
+							background: rgba(c.$red, 0.1);
+						}
+					}
+				}
+			}
+		}
+
+		//スタッフ所持能力
+		.card-staff-ability {
+			.shifttype-name {
+				margin: 0;
+				font-size: 1rem;
+				font-weight: bold;
+				padding: 1rem;
+			}
+
+			.table-staff-ability {
+				tbody {
+					td {
+						&.cell-point {
+							width: 5rem;
+							text-align: end;
+
+							small {
+								font-size: 0.8rem;
+								color: c.$gray-500;
+							}
+						}
+
+						&.cell-priolity {
+							width: 5rem;
+							text-align: end;
+						}
+						&.cell-assign-rate,
+						&.cell-min-assign-count {
+							width: 5rem;
+							text-align: end;
+
+							small {
+								font-size: 0.8rem;
+								color: c.$gray-500;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//スタッフ希望休
+		.card-staff-holiday {
+			ul {
+				li {
+					display: flex;
+					align-items: center;
+					gap: 0.5rem;
+					padding: 0.5rem 1rem;
+
+					.week {
+						font-size: 0.8rem;
+						padding: 0.25rem 0.5rem;
+						background: c.$gray-200;
+					}
+				}
+			}
+		}
+
+		//スタッフ担当シフト
+		.card-in-charge {
+			ul {
+				li {
+					display: flex;
+					align-items: center;
+					padding: 0.5rem 1rem;
+					.mode {
+						font-size: 0.8rem;
+						padding: 0.25rem 0.5rem;
+						background: c.$gray-200;
+						margin-left: 0.5rem;
+						&.mode-1 {
+							background: rgba(c.$red, 0.1);
+							color: c.$red;
+						}
+					}
+				}
+			}
+		}
+
+		//スタッフ相性
+		.card-staff-excluded {
+			ul {
+				li {
+					display: flex;
+					align-items: center;
+					padding: 0.5rem 1rem;
+				}
+			}
+			margin-bottom: 1rem;
+		}
+	}
+}

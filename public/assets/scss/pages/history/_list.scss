@@ -1,0 +1,68 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#history {
+	#history-index {
+		//検索条件
+		.serach-conditions {
+			.table-search {
+				tbody {
+					tr {
+						th {
+							width: 8rem;
+						}
+						td {
+							&:nth-of-type(1) {
+								width: 28rem;
+							}
+
+							&:nth-of-type(2) {
+								width: 10rem;
+							}
+
+							.js-dtp {
+								background: c.$gray-100;
+								text-align: center;
+								cursor: pointer;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//検索結果
+		.search-result {
+			.table-history-list {
+				tbody {
+					tr {
+						td {
+							&.cell-date {
+								width: 14rem;
+
+								.format-history-time {
+									display: flex;
+									align-items: center;
+									gap: 0.5rem;
+
+									.week {
+										display: inline-block;
+										background: c.$gray-200;
+										border-radius: 0.2rem;
+										font-size: 0.8rem;
+										padding: 0.2rem 0.4rem;
+									}
+								}
+							}
+							&.cell-type {
+								width: 6rem;
+								text-align: center;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

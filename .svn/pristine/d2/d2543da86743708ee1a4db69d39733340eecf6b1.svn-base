@@ -1,0 +1,7 @@
+<?php
+
+namespace App\Entities\Screen\WorkTimeDaily;
+
+use App\Entities\Data\MStaff;
+
+class DailyWorkTimeStaffEntity extends MStaff {}

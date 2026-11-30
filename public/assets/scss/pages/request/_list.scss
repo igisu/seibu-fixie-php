@@ -1,0 +1,117 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#request {
+	#request-index {
+		.execution-date {
+			padding: 0 0.3rem;
+			vertical-align: middle;
+			font-weight: bold;
+			background-color: rgb(c.$red, 0.5);
+			font-size: 1rem;
+			border-radius: 0.3rem;
+			&::before {
+				content: "\F33A";
+				margin-right: 0.2rem;
+				vertical-align: bottom;
+				font-family: bootstrap-icons !important;
+			}
+		}
+		.block-annotation {
+			padding-top: 0.5rem;
+			.explanation-suspend {
+				font-size: 1rem;
+				font-weight: bold;
+				vertical-align: middle;
+				border-left: 2rem solid rgba(c.$orange, 0.6);
+				padding-left: 0.5rem;
+				margin-right: 1.5rem;
+			}
+			.explanation-delete {
+				font-size: 1rem;
+				font-weight: bold;
+				vertical-align: middle;
+				border-left: 2rem solid rgba(c.$brown, 0.25);
+				padding-left: 0.5rem;
+			}
+			.execution-block {
+				span {
+					margin-right: 0.5rem;
+					padding: 0.3rem 0.5rem;
+					vertical-align: bottom;
+					font-weight: bold;
+					background-color: c.$gray-300;
+					font-size: 1rem;
+					border-radius: 0.2rem;
+				}
+			}
+		}
+		.shift-calendar {
+			.table-request {
+				width: 100%;
+				thead {
+					tr {
+						td {
+							border: 1px solid c.$line;
+							padding: 0.2rem 0;
+
+							&.cell-space {
+								border-top: none;
+								border-left: none;
+								border-bottom: none;
+							}
+
+							&.cell-d {
+								width: 2.2%;
+								text-align: center;
+
+								&.sat {
+									background: rgba(c.$cyan, 0.1);
+									color: c.$cyan;
+								}
+
+								&.sun {
+									background: rgba(c.$red, 0.1);
+									color: c.$red;
+								}
+							}
+						}
+					}
+				}
+				tbody {
+					tr {
+						td {
+							border: 1px solid c.$line;
+							padding: 0.2rem 0;
+
+							&.cell-title-staff-list {
+								border-left: 1px solid c.$line;
+								vertical-align: top;
+								width: 4rem;
+								.vertical-title {
+									display: block;
+									padding: 0.4rem;
+									writing-mode: vertical-lr;
+								}
+							}
+
+							&.cell-d {
+								text-align: center;
+
+								&.requested {
+									background: rgba(c.$orange, 0.6);
+								}
+
+								&.deleted {
+									background: rgba(c.$brown, 0.25);
+									color: rgba(c.$gray-700, 1);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,296 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#staff {
+	#staff-ability {
+		.shift-types {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1rem;
+
+			.shift-type-block {
+				background: c.$gray-200;
+
+				.shift-type-name {
+					gap: 1rem;
+					border-top-left-radius: 0.5rem;
+					border-top-right-radius: 0.5rem;
+					background: c.$white;
+					font-size: 1.2rem;
+					font-weight: bold;
+					padding: 0.75rem 1rem;
+					margin: 0;
+
+					.name-block {
+						display: flex;
+						align-items: center;
+						justify-content: space-between;
+
+						.ability-mode {
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
+
+							.assign-method {
+								display: block;
+								font-size: 0.8rem;
+								color: c.$text-light;
+								line-height: 1;
+								background: c.$gray-200;
+								border-radius: 0.25rem;
+								padding: 0.4rem 0.6rem;
+								margin-right: 0.5rem;
+
+								&.method-1 {
+									color: c.$red;
+									background: rgba(c.$red, 0.1);
+								}
+							}
+
+							.mode {
+								display: block;
+								font-size: 0.8rem;
+								color: c.$text-light;
+								line-height: 1;
+								background: c.$gray-200;
+								border-radius: 0.25rem;
+								padding: 0.4rem 0.6rem;
+
+								&.mode-1 {
+									color: c.$red;
+									background: rgba(c.$red, 0.1);
+								}
+							}
+						}
+					}
+
+					.alert-danger {
+						font-size: 0.8rem;
+						line-height: 1;
+
+						margin-top: 0.75rem;
+						margin-bottom: 0;
+					}
+				}
+
+				.table-add-ability {
+					border-bottom: 1px solid c.$line;
+
+					thead {
+						tr {
+							th {
+								&.cell-ability-pt,
+								&.cell-priority,
+								&.cell-assign-rate,
+								&.cell-min-assign-count {
+									width: 5rem;
+
+									&.disabled {
+										color: c.$gray-600;
+										background: rgba(c.$white, 0.5);
+									}
+								}
+							}
+						}
+					}
+					tbody {
+						tr {
+							&.no-set {
+								td {
+									color: c.$gray-600;
+									background: rgba(c.$white, 0.5);
+								}
+							}
+
+							td {
+								background: c.$white;
+
+								&.cell-ability-pt,
+								&.cell-priority,
+								&.cell-assign-rate,
+								&.cell-min-assign-count {
+									text-align: end;
+
+									&.disabled {
+										color: c.$gray-600;
+										background: rgba(c.$white, 0.5);
+									}
+								}
+
+								&.cell-btn {
+									width: 3.5rem;
+									padding: 0.2rem;
+									.btn {
+										width: 100%;
+										padding-left: 0;
+										padding-right: 0;
+									}
+								}
+
+								&.cell-btn-delete {
+									width: 3rem;
+								}
+
+								&.wrong {
+									color: c.$red;
+									background: rgba(c.$red, 0.2);
+									&.disabled {
+										color: rgba(c.$red, 0.3);
+										background: rgba(c.$red, 0.05);
+									}
+								}
+							}
+						}
+					}
+				}
+
+				.shift-info {
+					padding: 0.75rem 1rem;
+					font-size: 0.8rem;
+					color: c.$gray-600;
+				}
+			}
+		}
+
+		//編集用モーダル
+		#modal-input {
+			.modal-flex {
+				display: flex;
+			}
+
+			#ability {
+				flex: 1;
+				.table-input-ability {
+					tbody {
+						tr {
+							th {
+								width: 10rem;
+								font-weight: normal;
+							}
+							td {
+								.modal-label {
+									display: inline-block;
+									padding: 0.25rem 0;
+									font-size: 1.1rem;
+									font-weight: bold;
+								}
+
+								.input-group-ability-pt {
+									width: 6rem;
+									#modal-ability-pt {
+										text-align: center;
+									}
+								}
+
+								#modal-priority {
+									width: 5rem;
+									text-align: center;
+								}
+
+								.input-group-assign-rate {
+									display: flex;
+									align-items: center;
+									width: 8rem;
+									#modal-assign-rate {
+										text-align: center;
+										margin-right: 1rem;
+									}
+								}
+
+								#modal-min-assign-count {
+									width: 5rem;
+									text-align: center;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.staff-list {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				.table-label {
+					margin: 1rem;
+					font-size: 0.9rem;
+				}
+				.table {
+					font-size: 1rem;
+					thead {
+						display: block;
+						tr {
+							height: 1.1rem;
+							text-align: center;
+							vertical-align: middle;
+							th {
+								width: 10rem;
+								font-size: 0.9rem;
+							}
+						}
+					}
+					tbody {
+						max-height: 32em;
+						display: block;
+						overflow-y: scroll;
+						tr {
+							height: 1.1rem;
+							text-align: center;
+							vertical-align: middle;
+							td {
+								width: 10rem;
+								&.new {
+									//color: c.$red;
+									font-weight: bold;
+								}
+							}
+						}
+					}
+				}
+
+				.total-assign-rate {
+					display: flex;
+					justify-content: end;
+					padding-bottom: 0.5rem;
+					align-items: center;
+					.total-assign-rate-label {
+						margin-right: 4rem;
+					}
+					.total-assign-rate-value {
+						font-size: 1.3rem;
+						position: absolute;
+						margin-right: 0.5rem;
+
+						&.warn {
+							color: c.$red;
+						}
+					}
+				}
+			}
+		}
+
+		//削除用モーダル
+		#modal-delete {
+			.table-delete-ability {
+				tbody {
+					tr {
+						th {
+							width: 10rem;
+							font-weight: normal;
+						}
+						td {
+							.modal-label {
+								display: inline-block;
+								padding: 0.25rem 0;
+								font-size: 1.1rem;
+								font-weight: bold;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

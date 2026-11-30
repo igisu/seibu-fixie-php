@@ -1,0 +1,370 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#worktime {
+	#worktime-daily {
+		.monthly-summary {
+			display: flex;
+			gap: 1rem;
+
+			.monthly-total {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				gap: 0.8rem;
+				width: 10rem;
+				border: 1px solid c.$gray-500;
+				border-radius: 0.5rem;
+				position: relative;
+				overflow: hidden;
+				box-shadow:
+					0 0.1rem 0.2rem rgba(c.$black, 0.1),
+					inset 0 1px 1px rgba(c.$white, 0.6);
+				transition:
+					transform 0.3s ease,
+					box-shadow 0.3s ease;
+
+				background: linear-gradient(
+					135deg,
+					#bf953f 0%,
+					#fcf6ba 25%,
+					#b38728 50%,
+					#fbf5b7 75%,
+					#aa771c 100%
+				);
+				background-size: 200% 200%;
+
+				&::before {
+					content: "";
+					position: absolute;
+					top: 0;
+					left: -150%;
+					width: 150%;
+					height: 100%;
+					background: linear-gradient(
+						90deg,
+						transparent,
+						rgba(255, 255, 255, 0.4),
+						transparent
+					);
+					transform: skewX(-20deg);
+					/* 2秒周期でアニメーションを無限ループさせる */
+					animation: shine 2s infinite ease-in-out;
+				}
+
+				@keyframes shine {
+					0% {
+						left: -150%;
+					}
+					30% {
+						left: 150%;
+					}
+					100% {
+						left: 150%;
+					}
+				}
+
+				.target-month {
+					font-size: 1.1rem;
+					font-weight: bold;
+				}
+
+				.monthly-total-worktime,
+				.monthly-total-worktime-actual {
+					.label {
+						font-size: 0.8rem;
+					}
+
+					.value {
+						font-size: 1.6rem;
+						font-weight: bold;
+
+						.unit {
+							font-size: 0.8rem;
+							font-weight: normal;
+						}
+					}
+				}
+			}
+
+			.monthly-detail {
+				flex: 1;
+
+				//スタッフ情報
+				.staff-info {
+					width: fit-content;
+					overflow: hidden;
+
+					.table-staff-info {
+						tbody {
+							tr {
+								th {
+									width: 8.5rem;
+									font-size: 0.9rem;
+									padding: 0.5rem 1rem;
+									font-weight: normal;
+									color: c.$text-light;
+									border-bottom: 1px solid c.$line;
+									border-left: 1px solid c.$line;
+									background: c.$gray-100;
+
+									&:first-of-type {
+										border-left: none;
+									}
+								}
+								td {
+									padding: 0.5rem 3rem 0.5rem 1rem;
+									border-bottom: 1px solid c.$line;
+									border-left: 1px solid c.$line;
+
+									.label-insurance {
+										display: inline-block;
+										padding: 0.25rem 0.5rem;
+										font-size: 0.8rem;
+										background: c.$gray-200;
+										color: c.$text-light;
+										border-radius: 0.5rem;
+
+										&.status-join {
+											background: c.$green;
+											color: c.$white;
+										}
+
+										&.status-notjoin {
+											background: c.$red;
+											color: c.$white;
+										}
+
+										&.status-unknown {
+											background: c.$gray-200;
+											color: c.$text-light;
+										}
+									}
+								}
+
+								&:last-of-type {
+									th,
+									td {
+										border-bottom: none;
+									}
+								}
+							}
+						}
+					}
+				}
+
+				//週アラート
+				.monthly-alert {
+					.monthly-alert-header {
+						font-size: 1rem;
+						font-weight: bold;
+					}
+
+					.weekly-alert {
+						display: flex;
+						gap: 1rem;
+
+						.monthly-alert-item {
+							display: flex;
+							flex-direction: column;
+							background: rgba(c.$blue, 0.1);
+							border: 1px solid c.$blue;
+							border-radius: 0.5rem;
+							box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+							overflow: hidden;
+
+							.week-range {
+								flex: 1;
+								padding: 0.25rem 1rem;
+								background: c.$blue;
+								font-size: 0.9rem;
+								color: c.$white;
+								text-align: center;
+							}
+
+							.work-weekly-total {
+								flex: 1;
+								padding: 0.25rem 1rem;
+								text-align: center;
+
+								.weekly-work-time {
+									font-size: 1.4rem;
+									font-weight: bold;
+								}
+
+								.unit {
+									font-size: 0.9rem;
+									color: rgba(c.$blue, 0.8);
+								}
+							}
+
+							&.limit-over {
+								border-color: c.$red;
+								background: rgba(c.$red, 0.1);
+
+								.week-range {
+									background: c.$red;
+								}
+
+								.work-weekly-total {
+									.unit {
+										color: rgba(c.$red, 0.8);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//カレンダー
+		.table-worktime-daily {
+			width: 100%;
+
+			thead {
+				tr {
+					td {
+						border: 1px solid c.$line;
+						padding: 0.2rem 0;
+
+						&.cell-space {
+							border-top: none;
+							border-left: none;
+							vertical-align: bottom;
+						}
+
+						&.cell-d {
+							width: 2.4%;
+							text-align: center;
+
+							&.today {
+								border-left: 2px solid c.$orange;
+								border-right: 2px solid c.$orange;
+							}
+						}
+
+						&.cell-w {
+							text-align: center;
+						}
+
+						&.sat {
+							background: rgba(c.$cyan, 0.1);
+							color: c.$cyan;
+						}
+
+						&.sun {
+							background: rgba(c.$red, 0.1);
+							color: c.$red;
+						}
+
+						&.today {
+							font-weight: bold;
+							background: rgba(c.$yellow, 0.1);
+						}
+
+						&.past {
+							color: c.$gray-500;
+						}
+					}
+
+					&:first-of-type {
+						td {
+							&.cell-d {
+								&.today {
+									border-top: 2px solid c.$orange;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			tbody {
+				tr {
+					td {
+						border: 1px solid c.$line;
+						padding: 0.2rem 0;
+						vertical-align: top;
+
+						&.cell-block-shift {
+							width: 4rem;
+							font-size: 0.8rem;
+							writing-mode: vertical-lr;
+						}
+
+						&.cell-no-shift {
+							border-left: none;
+							border-right: none;
+							padding: 0.5rem;
+							text-align: center;
+							background: rgba(c.$yellow, 0.1);
+						}
+
+						&.cell-block {
+							border-left: none;
+						}
+
+						&.cell-shift-type {
+							padding: 0.2rem 0.4rem;
+						}
+
+						&.cell-ability {
+							padding: 0.2rem 0.4rem;
+						}
+
+						&.today {
+							font-weight: bold;
+							background: rgba(c.$yellow, 0.1);
+							border-left: 2px solid c.$orange;
+							border-right: 2px solid c.$orange;
+						}
+
+						&.past {
+							color: c.$gray-500;
+						}
+
+						&.cell-r {
+							font-size: 0.9rem;
+							text-align: center;
+							color: c.$gray-400;
+
+							&.work {
+								color: c.$blue;
+							}
+
+							&.actual {
+								color: c.$green;
+								background: rgba(c.$green, 0.1);
+							}
+
+							&.cell-final-work-time {
+								font-weight: bold;
+								color: c.$black;
+							}
+						}
+					}
+
+					&:last-of-type {
+						td {
+							&.today {
+								border-bottom: 2px solid c.$orange;
+							}
+						}
+					}
+
+					&.tr-final {
+						td {
+							border-top: 2px solid c.$line;
+							border-bottom: 2px solid c.$line;
+							padding: 0.4rem 0;
+						}
+					}
+				}
+			}
+		}
+	}
+}

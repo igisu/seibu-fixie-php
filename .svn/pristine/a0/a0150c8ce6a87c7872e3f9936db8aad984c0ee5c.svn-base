@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Entities\Data\MStaff;
+use App\Models\ApiShiftModel;
+use App\Models\ApiWorkableStaffModel;
+use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\HTTP\RequestInterface;
+use CodeIgniter\HTTP\ResponseInterface;
+use Psr\Log\LoggerInterface;
+use DateTime;
+
+class ApiShift extends BaseLoggedin
+{
+	use ResponseTrait;
+
+	private ApiShiftModel $apiShiftModel;
+
+	public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
+	{
+		parent::initController($request, $response, $logger);
+
+		// モデル読込
+		$this->apiShiftModel = new ApiShiftModel($this->viewModel->getLoginStaff());
+	}
+
+	/**
+	 * 表示
+	 *
+	 * @return void
+	 */
+	public function load(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// 作成
+		$result = $this->apiShiftModel->createResource($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $this->apiShiftModel->getMessage(),
+			],
+			'body' => $this->apiShiftModel->getResBody()
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+
+	/**
+	 * 登録
+	 *
+	 * @return void
+	 */
+	public function add(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// 登録
+		$result = $this->apiShiftModel->saveResource($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $this->apiShiftModel->getMessage(),
+			],
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+
+	/**
+	 * 勤務可能スタッフ取得
+	 *
+	 * @return void
+	 */
+	public function getStaffWorkable(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// モデル読込
+		$apiWorkableStaffModel = new ApiWorkableStaffModel($this->viewModel->getLoginStaff());
+
+		// 作成
+		$result = $apiWorkableStaffModel->getStaffWorkable($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $apiWorkableStaffModel->getMessage(),
+			],
+			'body' => $apiWorkableStaffModel->getResBody()
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+}

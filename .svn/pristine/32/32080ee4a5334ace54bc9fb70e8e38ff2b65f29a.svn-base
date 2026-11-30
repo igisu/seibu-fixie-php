@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Entities\Screen\WorkTimeDaily;
+
+use App\Entities\BaseEntity;
+use DateTime;
+
+class DailyWorkTimeShiftEntity extends BaseEntity
+{
+   /**
+    * シフトタイプ
+    *
+    * @var array<int, DailyWorkTimeShiftTypeEntity>
+    */
+   protected array $shiftType = [];
+
+   /**
+    * 比較カレンダー（シフト勤務表日計＋エムフロー勤怠）
+    *
+    * @var array<DailyWorkTimeCompareCalendarEntity>
+    */
+   protected array $compareCalendar = [];
+
+   /**
+    * カレンダー情報
+    * 
+    * @var array<DailyWorkTimeCalendarEntity>
+    */
+   private array $calendar;
+
+
+
+   /**
+    * コンストラクタ
+    *
+    * @param array<DailyWorkTimeCalendarEntity> $calendar
+    */
+   public function __construct(array $calendar)
+   {
+      $this->calendar = $calendar;
+   }
+
+   public function setShiftType(array $shiftTypes): void
+   {
+      foreach ($shiftTypes as $v) {
+         // シフトタイプをセット
+         if (!array_key_exists($v->shift_type_cd, $this->shiftType)) {
+            $entity = new DailyWorkTimeShiftTypeEntity($this->calendar);
+            $entity->fill($v);
+            $this->shiftType[$v->shift_type_cd] = $entity;
+         }
+
+         //アビリティをセット
+         $this->shiftType[$v->shift_type_cd]->setAbility($v);
+      }
+   }
+
+   public function getAbilityTotalCount(): int
+   {
+      $count = 0;
+
+      foreach ($this->shiftType as $shiftType) {
+         $count += count($shiftType->shiftAbility);
+      }
+
+      return $count;
+   }
+
+   /**
+    * 勤務表日計とエムフロー勤怠から比較カレンダーを作成する
+    * 
+    * @param array $emuflowData
+    */
+   public function setDailyWorkTimeSummary(array $emuflowData): void
+   {
+      $this->compareCalendar = [];
+
+      foreach ($this->calendar as $v) {
+         $compare = new DailyWorkTimeCompareCalendarEntity();
+         $compare->fill($v);
+         $this->compareCalendar[$v->getDateTime()->format('Ymd')] = $compare;
+      }
+
+      //エムフローAPIのレスポンスから日のデータをセット
+      if ($emuflowData && isset($emuflowData['weekly_work_times']) && is_array($emuflowData['weekly_work_times'])) {
+         //週ごと
+         foreach ($emuflowData['weekly_work_times'] as $week) {
+            if (isset($week['daily_work_times']) && is_array($week['daily_work_times'])) {
+               //日ごと
+               foreach ($week['daily_work_times'] as $daily) {
+                  $dateKey = (new DateTime($daily['working_day']))->format('Ymd');
+                  if (isset($this->compareCalendar[$dateKey])) {
+                     $this->compareCalendar[$dateKey]->work_time = $daily['worktime'];
+                     $this->compareCalendar[$dateKey]->working_flg = $daily['actual_working_flg'];
+                  }
+               }
+            }
+         }
+      }
+
+      //シフト予定の日計をセット
+      foreach ($this->shiftType as $shiftType) {
+         foreach ($shiftType->shiftAbility as $ability) {
+            foreach ($ability->calendar as $cal) {
+               $this->compareCalendar[$cal->getDateTime()->format('Ymd')]->planned_total_time += $cal->getShiftWorkTime();
+            }
+         }
+      }
+   }
+}

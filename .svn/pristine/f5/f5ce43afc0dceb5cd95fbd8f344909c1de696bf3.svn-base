@@ -1,0 +1,140 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#worktime {
+	#worktime-index {
+		//検索条件
+		.serach-conditions {
+			table {
+				tr {
+					th {
+						width: 10rem;
+					}
+
+					.condition-shifttypes {
+						width: auto;
+					}
+				}
+			}
+		}
+		//検索結果
+		.search-result {
+			$ym-border: 2px solid rgba(c.$black, 0.3);
+			.result-list {
+				thead {
+					tr {
+						th {
+							&.cell-staff {
+								border-top: $ym-border;
+								border-bottom: $ym-border;
+							}
+							&.cell-social-insurance {
+								width: 6rem;
+								border-left: $ym-border;
+								border-top: $ym-border;
+								border-bottom: $ym-border;
+							}
+							&.cell-standard-time {
+								width: 6rem;
+								border-left: $ym-border;
+								border-top: $ym-border;
+								border-bottom: $ym-border;
+							}
+							&.cell-month {
+								width: 7rem;
+								border-left: $ym-border;
+								border-top: $ym-border;
+								// border-bottom: $ym-border;
+							}
+							&.cell-worktime {
+								padding: 0;
+								border-left: $ym-border;
+								border-top: $ym-border;
+								border-bottom: $ym-border;
+
+								.wt-wrap {
+									display: grid;
+									grid-template-columns: 1fr 1fr;
+
+									.wt {
+										padding: 0.2rem 0;
+										&:first-of-type {
+											border-right: 1px dotted rgba(c.$black, 0.3);
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				tbody {
+					tr {
+						td {
+							&.cell-social-insurance {
+								border-left: $ym-border;
+								.badge {
+									display: block;
+									padding: 0.4rem 0;
+								}
+							}
+							&.cell-standard-time {
+								text-align: right;
+								border-left: $ym-border;
+								.unit {
+									font-size: 0.8rem;
+									color: c.$gray-600;
+								}
+							}
+							&.cell-worktime {
+								position: relative;
+								padding: 0;
+								border-left: $ym-border;
+
+								.wt-wrap {
+									position: absolute;
+									inset: 0;
+									display: grid;
+									grid-template-columns: 1fr 1fr;
+									text-decoration: none;
+									height: 100%;
+									transition: background-color 0.3s;
+
+									&:hover,
+									&:active {
+										background: rgba(c.$blue, 0.2);
+									}
+
+									&.over {
+										background: rgba(c.$red, 0.1);
+										color: c.$red;
+
+										&:hover,
+										&:active {
+											background: rgba(c.$red, 0.3);
+										}
+									}
+
+									.wt {
+										padding: 0.3rem 0.3rem;
+										text-align: end;
+
+										&:first-of-type {
+											border-right: 1px dotted rgba(c.$black, 0.3);
+										}
+									}
+								}
+							}
+						}
+
+						&:last-of-type {
+							td {
+								border-bottom: $ym-border;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

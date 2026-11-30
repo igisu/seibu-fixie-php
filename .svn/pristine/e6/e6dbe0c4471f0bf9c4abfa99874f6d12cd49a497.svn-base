@@ -1,0 +1,210 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Entities\Data\MStaff;
+use App\Models\ApiShiftModel;
+use App\Models\ApiWorkableStaffModel;
+use App\Models\ApiStaffWorktimeModel;
+use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\HTTP\RequestInterface;
+use CodeIgniter\HTTP\ResponseInterface;
+use Psr\Log\LoggerInterface;
+use DateTime;
+use CodeIgniter\HTTP\CURLRequest;
+
+class ApiShift extends BaseLoggedin
+{
+	use ResponseTrait;
+
+	private ApiShiftModel $apiShiftModel;
+
+	/**
+	 * @var CURLRequest
+	 */
+	protected CURLRequest $client;
+
+	public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
+	{
+		parent::initController($request, $response, $logger);
+
+		// モデル読込
+		$this->apiShiftModel = new ApiShiftModel($this->viewModel->getLoginStaff());
+
+		// クライアントの初期化
+		$this->client = \Config\Services::curlrequest();
+	}
+
+	/**
+	 * 表示
+	 *
+	 * @return void
+	 */
+	public function load(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// 作成
+		$result = $this->apiShiftModel->createResource($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $this->apiShiftModel->getMessage(),
+			],
+			'body' => $this->apiShiftModel->getResBody()
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+
+	/**
+	 * 登録
+	 *
+	 * @return void
+	 */
+	public function add(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// 登録
+		$result = $this->apiShiftModel->saveResource($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $this->apiShiftModel->getMessage(),
+			],
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+
+	/**
+	 * 勤務可能スタッフ取得
+	 *
+	 * @return void
+	 */
+	public function getStaffWorkable(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// モデル読込
+		$apiWorkableStaffModel = new ApiWorkableStaffModel($this->viewModel->getLoginStaff());
+
+		// 作成
+		$result = $apiWorkableStaffModel->getStaffWorkable($json);
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $apiWorkableStaffModel->getMessage(),
+			],
+			'body' => $apiWorkableStaffModel->getResBody()
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+
+	/**
+	 * 勤務実績取得
+	 *
+	 * @return void
+	 */
+	public function getAttendanceWorkTimes(): ResponseInterface
+	{
+		$json =  $this->request->getJson(true);
+
+		// モデル読込
+		$apiStaffWorktimeModel = new ApiStaffWorktimeModel($this->viewModel->getLoginStaff());
+
+		if ($apiStaffWorktimeModel->validation($json) == false) {
+			$response = [
+				'header' => [
+					'result' => false,
+					'message' => $apiStaffWorktimeModel->getMessage(),
+				],
+			];
+
+			return $this->setResponseFormat('json')->respond($response, 200);
+		}
+
+		// APIのエラー状況
+		$result = false;
+
+		// 勤怠連携FLGが立っている場合には、APIレスポンスデータを取得して勤務時間データをセット
+		// 勤怠連携FLGが立っていなければ、DBから予定勤務時間データだけを取得してセット
+		if ($this->siteSettings->getAttendanceIntegrationFlg() == 1) {
+			try {
+
+				// APIリクエストデータを取得
+				$requestData = [
+					'base_ym' => $apiStaffWorktimeModel->getNeedKey()['base_ym'],
+					'month_range' => $apiStaffWorktimeModel->getNeedKey()['month_range'],
+					'months_before' => $apiStaffWorktimeModel->getNeedKey()['months_before'],
+					'staffs' => $apiStaffWorktimeModel->getNeedKey()['staffs'],
+				];
+
+				$apiResponse = $this->client->post(
+					$this->siteSettings->getWorkTimeBaseURL() . '/get_monthly_working_time',
+					[
+						'headers' => [
+							'X-Fixie-Token' => getenv('fixie.token'),
+							'Accept' => 'application/json',
+						],
+						'json' => $requestData,
+					]
+				);
+
+				log_message('error', 'a');
+
+				// 通信失敗した場合
+				if (!$apiResponse || $apiResponse->getStatusCode() !== 200) {
+					$response = [
+						'header' => [
+							'result' => $result,
+							'message' => '勤怠APIへの通信に失敗',
+						],
+						'body' => []
+					];
+					return $this->setResponseFormat('json')->respond($response, 200);
+				}
+
+
+				// JSONを配列に変換
+				$apiBody = json_decode($apiResponse->getBody(), true);
+
+				if ($apiBody['header']['result'] == false) {
+					$apiStaffWorktimeModel->setMessage($apiBody['header']['message']);
+				} else {
+					$result = true;
+					$response = [
+						'header' => [
+							'result' => $result,
+							'message' => $apiStaffWorktimeModel->getMessage(),
+						],
+						'body' => $apiBody
+					];
+
+					return $this->setResponseFormat('json')->respond($response, 200);
+				}
+			} catch (\Throwable $e) {
+				$result = false;
+				log_message('error', $e->getMessage());
+			}
+		} else {
+			$result = true;
+			// $apiStaffWorktimeModel->fillToMonthlyWorkTimeEntityNoAttendance();
+		}
+
+		$response = [
+			'header' => [
+				'result' => $result,
+				'message' => $apiStaffWorktimeModel->getMessage(),
+			],
+			'body' => $apiStaffWorktimeModel->getResBody()
+		];
+
+		return $this->setResponseFormat('json')->respond($response, 200);
+	}
+}

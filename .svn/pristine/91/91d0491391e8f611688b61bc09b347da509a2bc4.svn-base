@@ -1,0 +1,117 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shift {
+	//vue空間内
+	#app {
+		position: relative;
+
+		//リソース変更モーダル
+		#modal-change-resource {
+			.custom-modal-header {
+				padding-left: 1rem;
+
+				h3 {
+					font-weight: normal;
+				}
+			}
+
+			.custom-modal-body {
+				padding: 0;
+
+				.table-input-resource {
+					width: 100%;
+
+					tbody {
+						tr {
+							border-top: 1px solid c.$line;
+
+							&:first-of-type {
+								border-top: none;
+							}
+
+							th {
+								width: 10rem;
+								padding: 0.25rem 0.5rem;
+								padding-left: 1rem;
+								font-weight: normal;
+							}
+
+							td {
+								padding: 0.25rem 0.5rem;
+								padding-right: 1rem;
+
+								.input-group-week-type {
+									width: 9rem;
+								}
+
+								.input-group-resource {
+									width: 6rem;
+
+									input {
+										text-align: center;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.card-workable-staff {
+			border-radius: 0.5rem;
+			width: 20rem;
+			table {
+				tbody {
+					tr {
+						border-bottom: 1px solid c.$line;
+						td {
+							&.ability-name {
+								overflow-x: hidden;
+								border-top: 1px solid c.$line;
+								font-size: 1.1rem;
+								font-weight: bolder;
+								line-height: 1;
+								padding: 1.2rem 0.5rem;
+							}
+							&.workable-staff-name {
+								overflow-x: hidden;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//シフト自動生成結果メッセージ
+		.auto-create-result-message {
+			position: absolute;
+			top: 0.1rem;
+			right: 0;
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			border-radius: 0.25rem;
+			padding: 0.25rem 0.5rem;
+			background: c.$yellow;
+			font-size: 0.9rem;
+			color: rgba(c.$black, 0.8);
+
+			&::before {
+				content: "\F33A";
+				font-family: bootstrap-icons !important;
+			}
+
+			//最適化できたとき
+			&.optimal {
+				background: c.$teal;
+
+				&::before {
+					content: "\F431";
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,165 @@
+<?php
+$this->extend('layout/loggedin');
+$this->section('content');
+
+$page = $view->getPage();
+
+$calendar = $page['calendar'];
+$shift = $page['shift'];
+
+?>
+
+<article id="worktime-daily">
+
+   <table class="table-worktime-daily">
+      <thead>
+         <tr>
+            <th
+               rowspan="2"
+               colspan="3"
+               class="cell-space">シフト表</th>
+
+            <?php foreach ($calendar as $v) : ?>
+
+               <td class="cell-d <?= $v->getCssClassName() ?> "><?= $v->getDay(); ?></td>
+
+            <?php endforeach; ?>
+
+         </tr>
+         <tr>
+            <?php foreach ($calendar as $v) : ?>
+               <td class="cell-d <?= $v->getCssClassName() ?> "><?= $v->getWeekName(); ?></td>
+            <?php endforeach; ?>
+         </tr>
+      </thead>
+
+      <tbody>
+
+         <?php if (count($shift->shiftType)): ?>
+
+            <?php foreach ($shift->shiftType as $sno => $s): ?>
+
+               <tr>
+
+                  <?php if ($sno == array_key_first($shift->shiftType)): ?>
+
+                     <td
+                        rowspan="<?= $shift->getAbilityTotalCount() ?>"
+                        class="cell-block cell-block-shift">シフト</td>
+
+                  <?php endif; ?>
+
+                  <td
+                     class="cell-shift-type"
+                     rowspan="<?= count($s->shiftAbility); ?>"><?= $s->shift_type_name; ?></td>
+
+                  <?php foreach ($s->shiftAbility as $ano => $ability) : ?>
+
+                     <?= ($ano !== array_key_first($s->shiftAbility)) ? "<tr>" : ""; ?>
+
+                     <td class="cell-ability"><?= $ability->ability_name; ?></td>
+
+                     <?php foreach ($ability->calendar as $cal): ?>
+
+                        <td class="cell-r <?= $cal->getCssClassName() ?> <?= $cal->isShiftClassName() ?>"><?= $cal->getShiftDisplay() ?></td>
+
+                     <?php endforeach; ?>
+
+                     <?= ($ano !== array_key_first($s->shiftAbility)) ? "</tr>" : ""; ?>
+
+                  <?php endforeach; ?>
+
+               </tr>
+
+            <?php endforeach; ?>
+
+
+
+            <?php foreach ($shift->shiftType as $wno => $s): ?>
+
+               <tr>
+
+                  <?php if ($wno == array_key_first($shift->shiftType)): ?>
+
+                     <td
+                        rowspan="<?= $shift->getAbilityTotalCount() ?>"
+                        class="cell-block cell-block-shift">勤務時間</td>
+
+                  <?php endif; ?>
+
+                  <td
+                     class="cell-shift-type"
+                     rowspan="<?= count($s->shiftAbility); ?>"><?= $s->shift_type_name; ?></td>
+
+                  <?php foreach ($s->shiftAbility as $ano => $ability) : ?>
+
+                     <?= ($ano !== array_key_first($s->shiftAbility)) ? "<tr>" : ""; ?>
+
+                     <td class="cell-ability"><?= $ability->ability_name; ?></td>
+
+                     <?php foreach ($ability->calendar as $cal): ?>
+
+                        <td class="cell-r <?= $cal->getCssClassName() ?> <?= $cal->isShiftClassName() ?>">
+                           <?= $cal->getShiftWorkTime() ?>
+                        </td>
+
+                     <?php endforeach; ?>
+
+                     <?= ($ano !== array_key_first($s->shiftAbility)) ? "</tr>" : ""; ?>
+
+                  <?php endforeach; ?>
+
+               </tr>
+
+            <?php endforeach; ?>
+
+         <?php else: ?>
+
+            <tr>
+               <td
+                  colspan="<?= count($calendar) + 3 ?>"
+                  class="cell-no-shift">シフトが作成されていません</td>
+            </tr>
+
+         <?php endif; ?>
+
+         <tr class="tr-actual">
+            <td
+               colspan="3"
+               class="cell-block cell-block-shift">実働時間</td>
+
+            <?php foreach ($shift->compareCalendar as $cal) : ?>
+
+               <td class="cell-r <?= $cal->getCssClassName() ?> <?= $cal->getWorkClassName() ?>">
+                  <?= $cal->getWorkTime() ?>
+               </td>
+
+            <?php endforeach; ?>
+
+         </tr>
+
+         <tr class="tr-final">
+            <td
+               colspan="3"
+               class="cell-block cell-block-shift">採用勤務時間</td>
+
+            <?php foreach ($shift->compareCalendar as $cal) : ?>
+
+               <td class="cell-r cell-final-work-time <?= $cal->getCssClassName() ?>">
+                  <?= $cal->getFinalWorkTime() ?>
+               </td>
+
+            <?php endforeach; ?>
+
+         </tr>
+
+      </tbody>
+
+
+   </table>
+
+</article>
+
+
+<?php
+$this->endSection();

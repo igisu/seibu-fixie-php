@@ -1,0 +1,306 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shift {
+	#shift-edit {
+		//ヘッダ
+		.card-shift-header {
+			border-width: 2px;
+
+			.table-shift-header {
+				tbody {
+					tr {
+						th {
+							border-left: 1px dotted c.$text-light;
+							text-align: center;
+							padding: 0.25rem 1rem;
+
+							&:first-of-type {
+								border-left: none;
+							}
+						}
+
+						td {
+							text-align: center;
+							padding: 0.25rem 1rem;
+						}
+					}
+				}
+			}
+		}
+
+		.shift-date-range {
+			margin: 0 0 0 auto;
+			padding-right: 1rem;
+		}
+
+		.shift-operation {
+			display: flex;
+			justify-content: end;
+			gap: 1rem;
+		}
+
+		.shift-calendar {
+			.block-shift-name {
+				max-width: 49rem;
+			}
+
+			.table-shift-edit {
+				width: 100%;
+				margin-bottom: 1rem;
+
+				thead {
+					tr {
+						td {
+							border: 1px solid c.$line;
+							padding: 0.2rem 0;
+
+							&.cell-space {
+								border-top: none;
+								border-left: none;
+							}
+
+							&.cell-d {
+								width: 2.2%;
+								text-align: center;
+								cursor: pointer;
+
+								&:hover {
+									background: rgba(c.$black, 0.1);
+									color: c.$text;
+								}
+							}
+
+							&.cell-w {
+								text-align: center;
+							}
+
+							&.cell-r {
+								text-align: center;
+
+								&.zero {
+									background: c.$gray-100;
+									color: c.$gray-500;
+								}
+
+								&.full {
+									background: rgba(c.$green, 0.1);
+									color: c.$green;
+								}
+								&.over {
+									background: rgba(c.$green, 0.3);
+									color: c.$green;
+								}
+							}
+
+							&.sat {
+								background: rgba(c.$cyan, 0.1);
+								color: c.$cyan;
+							}
+
+							&.sun {
+								background: rgba(c.$red, 0.1);
+								color: c.$red;
+							}
+
+							&.sp {
+								background: c.$red;
+								color: c.$white;
+							}
+
+							&.cell-title {
+								border-left: 4px solid c.$gray-400;
+								vertical-align: top;
+								.vertical-title {
+									display: block;
+									padding: 0.4rem;
+									writing-mode: vertical-lr;
+								}
+							}
+
+							&.cell-other-shift {
+								text-align: center;
+								font-weight: bold;
+								color: c.$teal;
+								background-color: rgba(c.$yellow, 0.2);
+							}
+
+							&.cell-actual {
+								text-align: center;
+								font-weight: bold;
+								color: c.$blue;
+								background-color: rgba(c.$blue, 0.2);
+							}
+
+							&.cell-planned {
+								text-align: center;
+								font-weight: bold;
+								color: c.$orange;
+								background-color: rgba(c.$orange, 0.2);
+							}
+
+							&.cell-estimated {
+								text-align: center;
+								font-weight: bold;
+								color: c.$green;
+								background-color: rgba(c.$green, 0.2);
+							}
+
+							&.cell-ability-name {
+								padding: 0.2rem 0.4rem;
+							}
+						}
+					}
+				}
+				tbody {
+					tr {
+						td {
+							border: 1px solid c.$line;
+							padding: 0.2rem 0;
+
+							&.cell-title-staff-list {
+								border-left: 4px solid c.$blue;
+								vertical-align: top;
+								width: 4rem;
+								.vertical-title {
+									display: block;
+									padding: 0.4rem;
+									writing-mode: vertical-lr;
+								}
+							}
+
+							&.cell-ability-name {
+								padding: 0.2rem 0.4rem;
+								vertical-align: top;
+							}
+
+							&.cell-staff-name {
+								padding: 0.2rem 0.4rem;
+							}
+
+							// 週基準勤務時間超過アラート
+							&.cell-worktime-alert {
+								background-color: rgba(c.$red, 0.3);
+								color: c.$red;
+								font-weight: 700 !important;
+							}
+
+							&.cell-d {
+								text-align: center;
+								cursor: pointer;
+
+								&.work {
+									background: rgba(c.$blue, 0.1);
+									color: c.$blue;
+								}
+
+								&.requestday {
+									background: rgba(c.$yellow, 0.6);
+
+									&.work {
+										background: rgba(c.$yellow, 0.8);
+										color: c.$white;
+									}
+								}
+
+								&.holiday {
+									background: c.$gray-400;
+
+									&.work {
+										background: rgba(c.$yellow, 0.1);
+										color: c.$yellow;
+									}
+								}
+
+								&.alert {
+									background: rgba(c.$orange, 0.5);
+
+									&.work {
+										background: rgba(c.$orange, 0.7);
+										color: c.$white;
+									}
+								}
+
+								&.other {
+									background: rgba(c.$red, 0.6);
+
+									&.work {
+										background: rgba(c.$red, 0.8);
+										color: c.$white;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.block-shift-remark {
+				font-size: 1rem;
+				text-align: right;
+
+				.remark-container {
+					text-align: left;
+					padding: 0.5em 1em;
+					border: dashed 2px rgba(c.$black, 0.3);
+					.remark-work {
+						font-size: 1rem;
+						&::before {
+							content: "";
+							display: inline-block;
+							height: 1rem;
+							width: 1rem;
+							margin-right: 0.5rem;
+							background: rgba(c.$blue, 0.3);
+						}
+					}
+					.remark-holiday {
+						font-size: 1rem;
+						&::before {
+							content: "";
+							display: inline-block;
+							height: 1rem;
+							width: 1rem;
+							margin-right: 0.5rem;
+							background-color: c.$gray-400;
+						}
+					}
+					.remark-request-holiday {
+						font-size: 1rem;
+						&::before {
+							content: "";
+							display: inline-block;
+							height: 1.2rem;
+							width: 1.2rem;
+							margin-right: 0.5rem;
+							background-color: rgba(c.$yellow, 0.8);
+						}
+					}
+					.remark-present-over {
+						font-size: 1rem;
+						&::before {
+							content: "";
+							display: inline-block;
+							height: 1rem;
+							width: 1rem;
+							margin-right: 0.5rem;
+							background-color: rgba(c.$orange, 0.8);
+						}
+					}
+					.remark-present-other-over {
+						font-size: 1rem;
+						&::before {
+							content: "";
+							display: inline-block;
+							height: 1rem;
+							width: 1rem;
+							margin-right: 0.5rem;
+							background-color: rgba(c.$red, 0.8);
+						}
+					}
+				}
+			}
+		}
+	}
+}

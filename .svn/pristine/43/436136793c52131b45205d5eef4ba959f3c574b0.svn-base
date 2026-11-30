@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Entities\Screen\WorkTimeDaily;
+
+class DailyWorkTimeCompareCalendarEntity extends DailyWorkTimeCalendarEntity
+{
+   /**
+    * シフト予定勤務時間
+    *
+    * @var float
+    */
+   protected float $planned_total_time = 0.0;
+
+   /**
+    * 実績勤務時間
+    *
+    * @var float
+    */
+   protected float $work_time = 0.0;
+
+   /**
+    * 勤務フラグ
+    *
+    * @var int
+    */
+   protected int $working_flg = 0;
+
+   public function getWorkTime(): string
+   {
+      return number_format($this->work_time, 1);
+   }
+
+   public function getWorkClassName(): string
+   {
+      return $this->working_flg === 1 ? 'actual' : '';
+   }
+
+   /**
+    * 採用勤務時間
+    *
+    * @return string
+    */
+   public function getFinalWorkTime(): string
+   {
+      return number_format($this->working_flg === 1 ? $this->work_time : $this->planned_total_time, 1);
+   }
+}

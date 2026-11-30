@@ -1,0 +1,249 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shifttype {
+	#shifttype-ability {
+		//登録
+		.table-add-ability {
+			tbody {
+				tr {
+					td {
+						.input-planned-worktime {
+							width: 7rem;
+						}
+						input[name="sort"] {
+							width: 5rem;
+							text-align: center;
+						}
+					}
+				}
+			}
+		}
+
+		//編集
+		.table-edit-ability {
+			thead {
+				tr {
+					th {
+						&.cell-cd,
+						&.cell-sort {
+							width: 5rem;
+						}
+						&.cell-planned-working-time {
+							width: 7rem;
+						}
+					}
+
+					&:first-of-type {
+						border-top: none;
+					}
+				}
+			}
+			tbody {
+				tr {
+					td {
+						&.cell-cd,
+						&.cell-sort {
+							text-align: center;
+						}
+
+						&.cell-planned-working-time {
+							text-align: right;
+						}
+
+						&.cell-btn {
+							width: 3.5rem;
+							padding: 0.2rem;
+							.btn {
+								width: 100%;
+								padding-left: 0;
+								padding-right: 0;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		//編集用モーダル
+		#modal-input {
+			.table-input-ability {
+				tbody {
+					tr {
+						th {
+							width: 10rem;
+							font-weight: normal;
+						}
+						td {
+							.modal-label {
+								display: inline-block;
+								padding: 0.25rem 0;
+								font-size: 1.1rem;
+								font-weight: bold;
+							}
+
+							#modal-sort {
+								width: 5rem;
+								text-align: center;
+							}
+
+							.input-planned-worktime {
+								width: 8rem;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		#modal-input-rate {
+			.modal-flex {
+				display: flex;
+			}
+
+			#ability {
+				flex: 1;
+				.table-input-ability {
+					tbody {
+						tr {
+							th {
+								width: 10rem;
+								font-weight: normal;
+							}
+							td {
+								.modal-label {
+									display: inline-block;
+									padding: 0.25rem 0;
+									font-size: 1.1rem;
+									font-weight: bold;
+								}
+
+								.input-group-ability-pt {
+									width: 6rem;
+									#modal-ability-pt {
+										text-align: center;
+									}
+								}
+
+								#modal-priority {
+									width: 5rem;
+									text-align: center;
+								}
+
+								.input-group-assign-rate {
+									display: flex;
+									align-items: center;
+									width: 8rem;
+									#modal-assign-rate {
+										text-align: center;
+										margin-right: 1rem;
+									}
+								}
+
+								#modal-min-assign-count {
+									width: 5rem;
+									text-align: center;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			.staff-list {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				.table-label {
+					margin: 1rem;
+					font-size: 0.9rem;
+				}
+				.table {
+					font-size: 1rem;
+					thead {
+						// display: block;
+						tr {
+							height: 1.1rem;
+							text-align: center;
+							vertical-align: middle;
+							th {
+								width: 10rem;
+								font-size: 0.9rem;
+							}
+						}
+					}
+					tbody {
+						max-height: 32em;
+						// display: block;
+						overflow-y: scroll;
+						tr {
+							height: 1.1rem;
+							text-align: center;
+							vertical-align: middle;
+							td {
+								width: 10rem;
+								&.new {
+									//color: c.$red;
+									font-weight: bold;
+								}
+							}
+						}
+					}
+				}
+
+				.total-assign-rate {
+					display: flex;
+					justify-content: end;
+					padding-bottom: 0.5rem;
+					align-items: center;
+					.total-assign-rate-label {
+						margin-right: 4rem;
+					}
+					.total-assign-rate-value {
+						font-size: 1.3rem;
+						position: absolute;
+						margin-right: 0.5rem;
+
+						&.warn {
+							color: c.$red;
+						}
+					}
+				}
+			}
+		}
+
+		//削除用モーダル
+		#modal-delete {
+			.table-delete-ability {
+				tbody {
+					tr {
+						th {
+							width: 10rem;
+							font-weight: normal;
+						}
+						td {
+							.modal-label {
+								display: inline-block;
+								padding: 0.25rem 0;
+								font-size: 1.1rem;
+								font-weight: bold;
+							}
+						}
+					}
+				}
+			}
+
+			#modal-footer-message {
+				display: none;
+
+				&.open {
+					display: block;
+					width: 100%;
+					color: c.$red;
+				}
+			}
+		}
+	}
+}

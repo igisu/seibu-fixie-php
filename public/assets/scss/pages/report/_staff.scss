@@ -1,0 +1,57 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#report {
+	#report-staff {
+		.annotation {
+			margin-bottom: 0;
+			&::before {
+				content: "\F431";
+				vertical-align: middle;
+				margin-right: 0.2rem;
+				font-family: bootstrap-icons !important;
+			}
+		}
+		.search-result {
+			table {
+				thead {
+					tr {
+						th {
+							&:first-of-type {
+								border-top: none;
+							}
+						}
+					}
+				}
+				tbody {
+					tr {
+						//無効なスタッフ
+						&.tr-disabled {
+							background: c.$gray-100;
+							color: c.$gray-500;
+						}
+
+						td {
+							&.cell-staff-cnt {
+								width: 10rem;
+								text-align: end;
+							}
+
+							&.cell-staff-total,
+							&.cell-holiday-total {
+								width: 5rem;
+								text-align: end;
+							}
+
+							small {
+								font-size: 0.8rem;
+								color: c.$gray-500;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,100 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+
+#page-title-block {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: absolute;
+	top: 3.5rem;
+	left: 0;
+	right: 0;
+	width: 100%;
+	background: c.$gray-100;
+	background: linear-gradient(0deg, c.$gray-200 0%, c.$gray-100 50%);
+	padding: 2rem 2rem;
+	min-width: 960px;
+	border-bottom: 1px solid c.$gray-300;
+	z-index: 99;
+
+	.page-title {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		font-size: 1.2rem;
+		font-weight: bold;
+		margin: 0;
+
+		.page-sub-title {
+			display: block;
+			background: c.$gray-400;
+			padding: 0.4rem 0.8rem;
+			border-radius: 0.25rem;
+			font-size: 0.9rem;
+			font-weight: normal;
+			color: c.$text;
+			line-height: 1;
+		}
+	}
+
+	.btn-back {
+		font-size: 0.8rem;
+		background: c.$bg;
+		color: c.$white;
+		padding: 0.2rem 0.4rem;
+	}
+
+	&.sticky {
+		position: fixed;
+		background: c.$gray-100;
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
+
+		.page-title {
+			font-size: 1rem;
+			font-weight: normal;
+
+			.page-sub-title {
+				padding: 0.3rem 0.6rem;
+				font-size: 0.8rem;
+			}
+		}
+
+		.btn-back {
+			.back-text {
+				display: none;
+			}
+		}
+	}
+}
+
+#content {
+	background: c.$white;
+	padding: 7rem 2rem 2rem;
+	min-width: 960px;
+
+	.block-title {
+		font-size: 1rem;
+		font-weight: bold;
+		line-height: 1;
+		border-left: 3px solid c.$blue;
+		padding-left: 0.5rem;
+
+		&.sub {
+			border-color: c.$gray-500;
+		}
+
+		&.with-note {
+			display: flex;
+			align-items: center;
+			gap: 2rem;
+
+			.note {
+				font-weight: normal;
+				font-size: 0.85rem;
+				color: c.$text-light;
+			}
+		}
+	}
+}

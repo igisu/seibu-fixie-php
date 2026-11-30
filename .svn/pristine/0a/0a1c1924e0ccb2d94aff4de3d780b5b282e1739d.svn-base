@@ -1,0 +1,106 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shift {
+	#shift-index {
+		.search-result {
+			.result-list {
+				padding: 0 0 1.5rem;
+				&.empty {
+					&.die {
+						display: none;
+					}
+				}
+
+				.block-title {
+					.year {
+						display: block;
+						padding: 0 0 0.2rem;
+						font-size: 0.8rem;
+						font-weight: normal;
+						color: c.$text-light;
+					}
+					.month {
+						display: block;
+						font-size: 1.6rem;
+					}
+				}
+
+				.table-shift-monthly {
+					tbody {
+						tr {
+							&.unopened {
+								&.die {
+									display: none;
+								}
+							}
+
+							td {
+								&.cell-name {
+									width: 20rem;
+								}
+								&.cell-open {
+									width: 5rem;
+									text-align: center;
+								}
+								&.cell-rev {
+									width: 8rem;
+									text-align: center;
+								}
+								&.cell-rate {
+									width: 8rem;
+									text-align: end;
+
+									.value {
+										font-size: 1.2rem;
+
+										&.empty {
+											color: c.$gray-200;
+										}
+										&.poor {
+											color: c.$gray-400;
+										}
+										&.more {
+											color: c.$gray-600;
+										}
+										&.shame {
+											color: c.$cyan;
+										}
+										&.excellent {
+											color: c.$blue;
+											text-shadow: 0 0 0.2rem rgba(c.$blue, 0.2);
+										}
+										&.over {
+											color: c.$orange;
+										}
+										&.excess {
+											color: c.$red;
+										}
+									}
+									.unit {
+										color: c.$text-light;
+									}
+								}
+								&.cell-user {
+									width: 12rem;
+									text-align: center;
+								}
+								&.cell-modify {
+									width: 14rem;
+									text-align: center;
+								}
+								&.cell-detail {
+									width: 4rem;
+								}
+								&.cell-edit {
+									width: 3.5rem;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+@charset "utf-8";
+
+#shifttype {
+	#shifttype-add {
+		.table-input {
+			tr {
+				th {
+					width: 12rem;
+				}
+				td {
+					input[name="shift_type_name"] {
+						max-width: 25rem;
+					}
+
+					input[name="planned_working_time"] {
+						max-width: 4rem;
+						text-align: left;
+					}
+
+					input[name="sort"] {
+						max-width: 5rem;
+						text-align: center;
+					}
+				}
+			}
+		}
+	}
+}

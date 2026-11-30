@@ -1,0 +1,114 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#worktime {
+	#worktime-daily {
+		//カレンダー
+		.table-worktime-daily {
+			width: 100%;
+
+			thead {
+				tr {
+					td {
+						border: 1px solid c.$line;
+						padding: 0.2rem 0;
+
+						&.cell-space {
+							border-top: none;
+							border-left: none;
+							vertical-align: bottom;
+						}
+
+						&.cell-d {
+							width: 2.4%;
+							text-align: center;
+						}
+
+						&.cell-w {
+							text-align: center;
+						}
+
+						&.sat {
+							background: rgba(c.$cyan, 0.1);
+							color: c.$cyan;
+						}
+
+						&.sun {
+							background: rgba(c.$red, 0.1);
+							color: c.$red;
+						}
+
+						&.today {
+							font-weight: bold;
+							background: rgba(c.$yellow, 0.1);
+						}
+
+						&.past {
+							color: c.$gray-500;
+						}
+					}
+				}
+			}
+
+			tbody {
+				tr {
+					td {
+						border: 1px solid c.$line;
+						padding: 0.2rem 0;
+						vertical-align: top;
+
+						&.cell-no-shift {
+							border-left: none;
+							border-right: none;
+							padding: 0.5rem;
+							text-align: center;
+							background: rgba(c.$yellow, 0.1);
+						}
+
+						&.cell-block {
+							border-left: none;
+						}
+
+						&.cell-shift-type {
+							padding: 0.2rem 0.4rem;
+						}
+
+						&.cell-ability {
+							padding: 0.2rem 0.4rem;
+						}
+
+						&.today {
+							font-weight: bold;
+							background: rgba(c.$yellow, 0.1);
+						}
+
+						&.past {
+							color: c.$gray-500;
+						}
+
+						&.cell-r {
+							font-size: 0.9rem;
+							text-align: center;
+							color: c.$gray-400;
+
+							&.work {
+								color: c.$blue;
+							}
+
+							&.actual {
+								color: c.$green;
+								background: rgba(c.$green, 0.1);
+							}
+
+							&.cell-final-work-time {
+								font-weight: bold;
+								color: c.$black;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

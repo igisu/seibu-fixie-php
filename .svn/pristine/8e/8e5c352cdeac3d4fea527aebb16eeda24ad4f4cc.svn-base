@@ -1,0 +1,15 @@
+<?php
+$this->extend('layout/loggedin');
+$this->section('content');
+
+$page = $view->getPage();
+
+?>
+
+<article id="worktime-daily">
+
+</article>
+
+
+<?php
+$this->endSection();

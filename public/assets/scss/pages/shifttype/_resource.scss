@@ -1,0 +1,65 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shifttype {
+	#shifttype-resource {
+		.table-add-resource {
+			tbody {
+				td {
+					&.cell-week-type {
+						width: 5rem;
+						text-align: end;
+					}
+
+					&.cell-btn {
+						width: 3.5rem;
+						padding: 0.2rem;
+						.btn {
+							width: 100%;
+							padding-left: 0;
+							padding-right: 0;
+						}
+					}
+
+					small {
+						font-size: 0.8rem;
+						color: c.$gray-500;
+					}
+				}
+			}
+		}
+
+		//編集用モーダル
+		#modal-input {
+			.table-input-resource {
+				tbody {
+					tr {
+						th {
+							width: 10rem;
+							font-weight: normal;
+						}
+						td {
+							.modal-label {
+								display: inline-block;
+								padding: 0.25rem 0;
+								font-size: 1.1rem;
+								font-weight: bold;
+							}
+
+							.input-group-week-type {
+								width: 6rem;
+								#modal-he-cnt,
+								#modal-do-cnt,
+								#modal-ni-cnt,
+								#modal-to-cnt {
+									text-align: center;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

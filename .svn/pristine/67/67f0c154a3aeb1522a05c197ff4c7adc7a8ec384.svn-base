@@ -1,0 +1,49 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#worktime {
+	#worktime-index {
+		.serach-conditions {
+			table {
+				tr {
+					th {
+						width: 10rem;
+					}
+					.condition-ym {
+						width: 20rem;
+					}
+					.condition-staff,
+					.condition-insurance {
+						width: 25rem;
+					}
+				}
+			}
+		}
+		.search-result {
+			.result-list {
+				tbody {
+					.cell-staff {
+						width: 14rem;
+					}
+					.cell-social-insurance {
+						width: 7rem;
+						text-align: center;
+					}
+					.cell-worktime {
+						text-align: end;
+						&.over {
+							background: c.$red;
+						}
+					}
+					.cell-assumed-worktime {
+						text-align: end;
+						&.over {
+							background: rgba(c.$red, 0.3);
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,206 @@
+@charset "utf-8";
+
+@use "../imports/colors" as c;
+
+//印刷
+@page {
+	padding: 10mm 10mm;
+	size: A4 landscape;
+	// size: A4 portrait;
+}
+
+#shift {
+	#shift-print {
+		.button-area {
+			position: absolute;
+			top: 0;
+			left: 0;
+			display: flex;
+			width: 100%;
+			justify-content: center;
+			gap: 1rem;
+
+			@media print {
+				display: none;
+			}
+
+			.btn {
+				border-top-left-radius: 0;
+				border-top-right-radius: 0;
+				padding-left: 1rem;
+				padding-right: 1rem;
+			}
+
+			#btn-do-copy {
+				&.copied {
+					&::after {
+						content: "\F270";
+						font-family: bootstrap-icons !important;
+					}
+				}
+			}
+		}
+
+		.fake-paper {
+			@media screen {
+				max-width: 100rem;
+			}
+		}
+
+		//ヘッダ
+		.shift-header {
+			.table-shift-header {
+				border: 2px solid c.$black;
+				tbody {
+					tr {
+						th {
+							border: 1px solid c.$black;
+							text-align: center;
+							padding: 0.25rem 1rem;
+							font-weight: normal;
+						}
+
+						td {
+							border: 1px solid c.$black;
+							text-align: center;
+							padding: 0.25rem 1rem;
+							font-weight: bold;
+						}
+					}
+				}
+			}
+		}
+
+		//シフト表
+		.shift-calendar {
+			.vertical-title {
+				display: block;
+				font-size: 0.9rem;
+				padding: 0.4rem;
+				writing-mode: vertical-lr;
+			}
+
+			.table-shift-detail {
+				width: 100%;
+
+				thead {
+					tr {
+						td {
+							border: 1px dotted c.$black;
+							padding: 0.2rem 0;
+
+							&.cell-space {
+								border-left: none;
+								border-top: none;
+							}
+
+							&.cell-d {
+								width: 2.2%;
+								text-align: center;
+							}
+
+							&.cell-w {
+								text-align: center;
+							}
+
+							&.cell-r {
+								text-align: center;
+
+								&.zero {
+									background: c.$gray-100;
+									color: c.$gray-500;
+								}
+
+								&.full {
+									background: rgba(c.$green, 0.1);
+									color: c.$green;
+								}
+								&.over {
+									background: rgba(c.$green, 0.3);
+									color: c.$green;
+								}
+							}
+
+							&.sat {
+								background: rgba(c.$cyan, 0.1);
+								color: c.$cyan;
+							}
+
+							&.sun {
+								background: rgba(c.$red, 0.1);
+								color: c.$red;
+							}
+
+							&.sp {
+								background: c.$red;
+								color: c.$white;
+							}
+
+							&.cell-ability-name {
+								padding: 0.2rem 0.4rem;
+							}
+
+							&.cell-title {
+								vertical-align: top;
+							}
+						}
+
+						&:last-of-type {
+							td {
+								border-bottom: 1px double c.$black;
+							}
+						}
+
+						&.tr-resource {
+							@media print {
+								display: none;
+							}
+						}
+					}
+				}
+
+				tbody {
+					tr {
+						td {
+							border: 1px dotted c.$black;
+							padding: 0.2rem 0;
+
+							&.cell-title-staff-list {
+								// display: none;
+								vertical-align: top;
+								width: 3rem;
+							}
+
+							&.cell-ability-name {
+								// display: none;
+								padding: 0.2rem 0.4rem;
+								vertical-align: top;
+							}
+
+							&.cell-staff-name {
+								padding: 0.2rem 0.4rem;
+							}
+
+							&.cell-d {
+								text-align: center;
+
+								&.requestday {
+									background: c.$yellow;
+								}
+
+								&.holiday {
+									background: c.$gray-400;
+								}
+
+								&.work {
+									background: rgba(c.$blue, 0.1);
+									color: c.$blue;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

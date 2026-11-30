@@ -1,0 +1,39 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#holiday {
+	#holiday-index {
+		.holiday-list {
+			.holiday-block {
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+				padding: 0.5rem 1rem;
+
+				&.past {
+					color: c.$gray-600;
+				}
+
+				.date {
+					display: flex;
+					align-items: center;
+					gap: 0.5rem;
+
+					.week {
+						display: inline-block;
+						font-size: 0.8rem;
+						color: c.$gray-600;
+						background: c.$gray-100;
+						border-radius: 0.25rem;
+						padding: 0.25rem 0.5rem;
+					}
+				}
+
+				.name {
+					font-size: 0.9rem;
+				}
+			}
+		}
+	}
+}

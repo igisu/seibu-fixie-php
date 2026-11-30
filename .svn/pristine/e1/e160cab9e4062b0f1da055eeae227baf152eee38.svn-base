@@ -1,0 +1,42 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#shifttype {
+	#shifttype-detail {
+		.table-shifttype-base-info,
+		.table-meta {
+			th {
+				width: 10rem;
+			}
+		}
+
+		.table-shift-resource {
+			tbody {
+				td {
+					&.cell-week-type {
+						width: 5rem;
+						text-align: end;
+					}
+
+					small {
+						font-size: 0.8rem;
+						color: c.$gray-500;
+					}
+				}
+			}
+		}
+	}
+
+	#modal-delete {
+		#modal-footer-message {
+			// display: none;
+
+			&.open {
+				display: block;
+				width: 100%;
+				color: c.$red;
+			}
+		}
+	}
+}

@@ -1,0 +1,97 @@
+@charset "utf-8";
+
+@use "../../imports/colors" as c;
+
+#staff {
+	#staff-index {
+		.serach-conditions {
+			table {
+				tr {
+					th {
+						width: 8rem;
+					}
+					td {
+						&:nth-of-type(1) {
+							&:not([colspan]) {
+								width: 20rem;
+							}
+						}
+						&:nth-of-type(2) {
+							width: 25rem;
+						}
+						select[name="sort_key"] {
+							padding-right: 5rem;
+						}
+					}
+				}
+			}
+		}
+		.search-result {
+			table {
+				tbody {
+					tr {
+						//無効なスタッフ
+						&.tr-disabled {
+							background: c.$gray-100;
+							color: c.$gray-500;
+						}
+
+						td {
+							&.cell-attendance-staffno {
+								width: 8rem;
+							}
+							&.cell-sort {
+								width: 4rem;
+								text-align: center;
+							}
+							&.cell-workday {
+								width: 5rem;
+								text-align: end;
+							}
+							&.cell-standard-working-time {
+								width: 6rem;
+								text-align: end;
+							}
+							&.cell-dayoff {
+								width: 16rem;
+								text-align: center;
+
+								.dayoff-list {
+									display: flex;
+									justify-content: center;
+									gap: 0.4rem;
+
+									.week {
+										display: block;
+										padding: 0.2rem 0.4rem;
+										font-size: 0.8rem;
+										color: c.$blue;
+										background: rgba(c.$blue, 0.1);
+
+										&.dayoff {
+											color: c.$red;
+											background: rgba(c.$red, 0.1);
+										}
+									}
+								}
+							}
+							&.cell-skip,
+							&.cell-worktimes {
+								width: 6rem;
+								text-align: center;
+							}
+							&.cell-ope {
+								width: 4rem;
+							}
+
+							small {
+								font-size: 0.8rem;
+								color: c.$gray-500;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
