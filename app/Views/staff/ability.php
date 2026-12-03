@@ -348,7 +348,230 @@ $abilityList = $page['abilityList'];
    // 現在のモーダル上のスタッフリスト
    // 現在選択中のスタッフ
    let staffList = [];
-   let taregetItem = null;
+   let targetItem = null;
+
+   // モーダル内の入力要素・ボタン
+   const btnSubmit = document.getElementById('btn-submit');
+   const shiftName = document.getElementById('modal-shift-type');
+   const shiftCd = document.getElementById('modal-shift-type-cd');
+   const abilityName = document.getElementById('modal-ability');
+   const abilityCd = document.getElementById('modal-ability-cd');
+   const abilityPt = document.getElementById('modal-ability-pt');
+   const hiddenAbilityPt = document.getElementById('modal-ability-pt-hidden');
+   const priority = document.getElementById('modal-priority');
+   const hiddenPriority = document.getElementById('modal-priority-hidden');
+   const assignRate = document.getElementById('modal-assign-rate');
+   const hiddenAssignRate = document.getElementById('modal-assign-rate-hidden');
+   const minAssignCount = document.getElementById('modal-min-assign-count');
+   const hiddenMinAssignCount = document.getElementById('modal-min-assign-count-hidden');
+   const mode = document.getElementById('modal-input-mode');
+
+   function removeHeadZero(element) {
+      if (element.value.length > 1 && element.value.charAt(0) == "0") {
+         element.value = element.value.substr(1, element.value.length - 1);
+      }
+   }
+
+   <?php //UI操作に応じてスタッフ一覧表を更新する 
+   ?>
+
+   function changeTableFromUI() {
+      //スタッフ一覧テーブル
+      const staffListTable = document.getElementsByClassName('modal-staff-list-body')[0];
+
+      //テーブルが存在しないならreturn
+      if (staffListTable == null) {
+         return;
+      }
+      <?php //スタッフ一覧を取得 
+      ?>
+      const staffListTableRows = staffListTable.children;
+
+      let isStaffExists = false;
+      let totalAssignRate = 0;
+
+      <?php //スタッフ一覧に編集中のスタッフが存在するか確認 
+      ?>
+      for (const staff of staffListTableRows) {
+         if (staff.dataset.staffNo == edittedStaffNo) {
+            isStaffExists = true;
+         }
+      }
+
+      <?php //スタッフ一覧に編集中のスタッフが存在する場合は表を編集 
+      ?>
+      if (isStaffExists) {
+         for (const staff of staffListTableRows) {
+            if (staff.dataset.staffNo == edittedStaffNo) {
+               <?php //値が更新された場合はnewクラスを付与して強調表示 
+               ?>
+               let beforeAssignRateValue = staff.children[1].textContent;
+               let beforeMinAssignCountValue = staff.children[2].textContent;
+               if (!isAssignRateEdited && beforeAssignRateValue != assignRate.value) {
+                  isAssignRateEdited = true;
+                  staff.children[1].classList.add("new");
+               }
+               if (!isMinAssignCountEdited && beforeMinAssignCountValue != minAssignCount.value) {
+                  isMinAssignCountEdited = true;
+                  staff.children[2].classList.add("new");
+               }
+
+               staff.children[1].textContent = assignRate.value;
+               staff.children[2].textContent = minAssignCount.value;
+
+               targetItem = staffList.find(x => x.staff_no == edittedStaffNo);
+               targetItem.assign_rate = assignRate.value;
+               targetItem.min_assign_count = minAssignCount.value;
+            }
+            totalAssignRate += parseInt(staff.children[1].textContent);
+         }
+      }
+      <?php //スタッフ一覧に編集中のスタッフが存在しない場合は表を追加
+      ?>else {
+         const totalAssignRateValueElement = document.getElementsByClassName('total-assign-rate-value')[0];
+         let alreadyExistsAssignRate = parseInt(totalAssignRateValueElement.textContent.substr(0, totalAssignRateValueElement.textContent.indexOf('%')));
+
+         //tr
+         const tbodyRow = document.createElement('tr');
+         tbodyRow.dataset.staffNo = staffNo;
+         staffListTable.appendChild(tbodyRow);
+
+         //td
+         const td1 = document.createElement('td');
+         td1.textContent = staffName;
+         td1.classList.add("new");
+         tbodyRow.appendChild(td1);
+
+         const td2 = document.createElement('td');
+         td2.textContent = assignRate.value;
+         td2.classList.add("new");
+         tbodyRow.appendChild(td2);
+
+         const td3 = document.createElement('td');
+         td3.textContent = minAssignCount.value;
+         td3.classList.add("new");
+         tbodyRow.appendChild(td3);
+
+         // リストに該当スタッフのデータを追加
+         staffList.push({
+            staff_no: staffNo,
+            shift_type_cd: shiftCd.value,
+            ability_cd: abilityCd.value,
+            staff_name: staffName,
+            ability_pt: abilityPt.value,
+            priority: priority.value,
+            assign_rate: assignRate.value,
+            min_assign_count: minAssignCount.value
+         });
+
+         totalAssignRate += parseInt(assignRate.value) + alreadyExistsAssignRate;
+      }
+
+      <?php //割当比率の合計が100を超えていた場合は、合計値が100以下となる最大の選択肢へ変更 
+      ?>
+      targetItem = staffList.find(x => x.staff_no == edittedStaffNo);
+      if (totalAssignRate > 100) {
+         const overValue = totalAssignRate - 100;
+         if (assignRate.value > Math.ceil(overValue)) {
+            assignRate.value = assignRate.value - Math.ceil(overValue);
+            totalAssignRate -= Math.ceil(overValue);
+            // リスト側も書き換え
+            targetItem.assign_rate -= Math.ceil(overValue);
+            //changeTableFromUI();
+         } else {
+            //変更の取り消し
+            const assignRateBeforeClear = assignRate.value;
+            totalAssignRate -= assignRateBeforeClear;
+            // リスト側も書き換え
+            targetItem.assign_rate -= assignRateBeforeClear;
+
+            assignRate.value = 0;
+         }
+
+         //表の表示を変更
+         for (const staff of staffListTableRows) {
+            if (staff.dataset.staffNo == edittedStaffNo) {
+               staff.children[1].textContent = assignRate.value;
+               staff.children[2].textContent = minAssignCount.value;
+            }
+         }
+      }
+
+      <?php //割当比率の合計値が100ではない場合は警告表示 
+      ?>
+      const totalAssignRateValueElement = document.getElementsByClassName('total-assign-rate-value')[0];
+      totalAssignRateValueElement.textContent = totalAssignRate + '%';
+      if (parseInt(totalAssignRate) != 100) {
+         totalAssignRateValueElement.classList.add('warn');
+
+         //割当比率が100を超えている場合のみ更新ボタンを無効化
+         if (parseInt(totalAssignRate) > 100) {
+            btnSubmit.disabled = true;
+         }
+      } else {
+         totalAssignRateValueElement.classList.remove('warn');
+         btnSubmit.disabled = false;
+      }
+   }
+
+   <?php //能力値のバリデーション 
+   ?>
+   abilityPt.addEventListener('input', () => {
+      removeHeadZero(abilityPt);
+   });
+
+   <?php //優先順位のバリデーション 
+   ?>
+   priority.addEventListener('input', () => {
+      removeHeadZero(priority);
+   });
+
+   <?php //割当比率のバリデーション 
+   ?>
+   assignRate.addEventListener('change', () => {
+      //希望割当回数を0にする
+      minAssignCount.value = '0';
+      changeTableFromUI();
+   });
+
+   <?php //希望割当回数バリデーション 
+   ?>
+   minAssignCount.addEventListener('input', () => {
+      removeHeadZero(minAssignCount);
+      if (isNaN(minAssignCount.value) || minAssignCount.value == '') {
+         minAssignCount.value = 0;
+      }
+
+      if (minAssignCount.value < 0) {
+         minAssignCount.value = 0;
+      }
+      if (minAssignCount.value > 31) {
+         minAssignCount.value = 31;
+      }
+
+      //割当比率を0にする
+      assignRate.value = '0';
+
+      changeTableFromUI();
+   });
+
+   document.querySelector(".form-staff-list").addEventListener("submit", function() {
+      if (staffList.find(x => x.staff_no == staffNo) == undefined) {
+         // リストに該当スタッフのデータを追加
+         staffList.push({
+            staff_no: staffNo,
+            shift_type_cd: shiftCd.value,
+            ability_cd: abilityCd.value,
+            staff_name: staffName,
+            ability_pt: abilityPt.value,
+            priority: priority.value,
+            assign_rate: assignRate.value,
+            min_assign_count: minAssignCount.value
+         });
+      }
+
+      replaceData.value = JSON.stringify(staffList);
+   });
 
    //ボタンへイベントを追加
    openModalButtons.forEach(function(target) {
@@ -445,28 +668,29 @@ $abilityList = $page['abilityList'];
    //モーダル起動時
    inputModal.addEventListener('show.bs.modal', function() {
 
-      // 追加・編集ボタン
-      const btnSubmit = document.getElementById('btn-submit');
+      // 前回モーダル開閉時の状態を初期化
+      staffList = [];
+      targetItem = null;
+      edittedStaffNo = null;
+      isNewRow = false;
+      isAssignRateEdited = false;
+      isMinAssignCountEdited = false;
+      replaceData.value = '';
+      btnSubmit.disabled = false;
 
       //シフトタイプ
-      const shiftName = document.getElementById('modal-shift-type');
       shiftName.textContent = this.data.shiftName;
 
       //シフトタイプCD
-      const shiftCd = document.getElementById('modal-shift-type-cd');
       shiftCd.value = this.data.shiftCd;
 
       //能力名
-      const abilityName = document.getElementById('modal-ability');
       abilityName.textContent = this.data.abilityName;
 
       //能力CD
-      const abilityCd = document.getElementById('modal-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
       //能力値
-      const abilityPt = document.getElementById('modal-ability-pt');
-      const hiddenAbilityPt = document.getElementById('modal-ability-pt-hidden');
       abilityPt.value = this.data.abilityPt;
       hiddenAbilityPt.value = this.data.abilityPt;
       if (this.data.assignMethod == 0) {
@@ -478,8 +702,6 @@ $abilityList = $page['abilityList'];
       }
 
       //優先順位
-      const priority = document.getElementById('modal-priority');
-      const hiddenPriority = document.getElementById('modal-priority-hidden');
       priority.value = this.data.priority;
       hiddenPriority.value = this.data.priority;
       if (this.data.assignMethod == 0) {
@@ -491,8 +713,6 @@ $abilityList = $page['abilityList'];
       }
 
       //割当比率
-      const assignRate = document.getElementById('modal-assign-rate');
-      const hiddenAssignRate = document.getElementById('modal-assign-rate-hidden');
       assignRate.value = this.data.assignRate;
       if (isNaN(assignRate.value) || assignRate.value == '') {
          assignRate.value = 0;
@@ -507,8 +727,6 @@ $abilityList = $page['abilityList'];
       }
 
       //希望割当回数
-      const minAssignCount = document.getElementById('modal-min-assign-count');
-      const hiddenMinAssignCount = document.getElementById('modal-min-assign-count-hidden');
       minAssignCount.value = this.data.minAssignCount;
       hiddenMinAssignCount.value = this.data.minAssignCount;
       if (this.data.assignMethod == 0) {
@@ -520,49 +738,7 @@ $abilityList = $page['abilityList'];
       }
 
       //処理モード
-      const mode = document.getElementById('modal-input-mode');
       mode.value = this.data.mode;
-
-      <?php //能力値のバリデーション 
-      ?>
-      abilityPt.addEventListener('input', () => {
-         removeHeadZero(abilityPt);
-      })
-
-      <?php //優先順位のバリデーション 
-      ?>
-      priority.addEventListener('input', () => {
-         removeHeadZero(priority);
-      })
-
-      <?php //割当比率のバリデーション 
-      ?>
-      assignRate.addEventListener('change', () => {
-         //希望割当回数を0にする
-         minAssignCount.value = '0';
-         changeTableFromUI();
-      })
-
-      <?php //希望割当回数バリデーション 
-      ?>
-      minAssignCount.addEventListener('input', () => {
-         removeHeadZero(minAssignCount);
-         if (isNaN(minAssignCount.value) || minAssignCount.value == '') {
-            minAssignCount.value = 0;
-         }
-
-         if (minAssignCount.value < 0) {
-            minAssignCount.value = 0;
-         }
-         if (minAssignCount.value > 31) {
-            minAssignCount.value = 31;
-         }
-
-         //割当比率を0にする
-         assignRate.value = '0';
-
-         changeTableFromUI();
-      })
 
       if (this.data.mode == "edit") {
          btnSubmit.textContent = "編集";
@@ -574,184 +750,6 @@ $abilityList = $page['abilityList'];
          btnSubmit.classList.remove('btn-success');
          // 追加モードの場合には、常に編集中スタッフが固定される
          edittedStaffNo = staffNo;
-      }
-
-
-      <?php // 追加・編集ボタンのクリックイベントを追加 
-      ?>
-      btnSubmit.addEventListener('click', () => {
-         if (this.data.mode = "edit") {
-            replaceData.value = JSON.stringify(staffList);
-         } else {
-            replaceData.value = JSON.stringify(staffList);
-         }
-      });
-
-      document.querySelector(".form-staff-list").addEventListener("submit", function() {
-         if (btnSubmit.textContent == "追加" && staffList.find(x => x.staff_no === staffNo) == undefined) {
-            // リストに該当スタッフのデータを追加
-            staffList.push({
-               staff_no: staffNo,
-               shift_type_cd: shiftCd.value,
-               ability_cd: abilityCd.value,
-               staff_name: staffName,
-               ability_pt: abilityPt.value,
-               priority: priority.value,
-               assign_rate: assignRate.value,
-               min_assign_count: minAssignCount.value
-            });
-         }
-
-         replaceData.value = JSON.stringify(staffList);
-      });
-
-      function removeHeadZero(element) {
-         if (element.value.length > 1 && element.value.charAt(0) == "0") {
-            element.value = element.value.substr(1, element.value.length - 1);
-         }
-      }
-
-      <?php //UI操作に応じてスタッフ一覧表を更新する 
-      ?>
-
-      function changeTableFromUI() {
-         //スタッフ一覧テーブル
-         const staffListTable = document.getElementsByClassName('modal-staff-list-body')[0];
-
-         //テーブルが存在しないならreturn
-         if (staffListTable == null) {
-            return;
-         }
-         <?php //スタッフ一覧を取得 
-         ?>
-         const staffListTableRows = staffListTable.children;
-
-         let isStaffExists = false;
-         let totalAssignRate = 0;
-
-         <?php //スタッフ一覧に編集中のスタッフが存在するか確認 
-         ?>
-         for (const staff of staffListTableRows) {
-            if (staff.dataset.staffNo == edittedStaffNo) {
-               isStaffExists = true;
-            }
-         }
-
-         <?php //スタッフ一覧に編集中のスタッフが存在する場合は表を編集 
-         ?>
-         var target = null;
-         if (isStaffExists) {
-            for (const staff of staffListTableRows) {
-               if (staff.dataset.staffNo == edittedStaffNo) {
-                  <?php //値が更新された場合はnewクラスを付与して強調表示 
-                  ?>
-                  let beforeAssignRateValue = staff.children[1].textContent;
-                  let beforeMinAssignCountValue = staff.children[2].textContent;
-                  if (!isAssignRateEdited && beforeAssignRateValue != assignRate.value) {
-                     isAssignRateEdited = true;
-                     staff.children[1].classList.add("new");
-                  }
-                  if (!isMinAssignCountEdited && beforeMinAssignCountValue != minAssignCount.value) {
-                     isMinAssignCountEdited = true;
-                     staff.children[2].classList.add("new");
-                  }
-
-                  staff.children[1].textContent = assignRate.value;
-                  staff.children[2].textContent = minAssignCount.value;
-
-                  targetItem = staffList.find(x => x.staff_no === edittedStaffNo);
-                  targetItem.assign_rate = assignRate.value;
-                  targetItem.min_assign_count = minAssignCount.value;
-               }
-               totalAssignRate += parseInt(staff.children[1].textContent);
-            }
-         }
-         <?php //スタッフ一覧に編集中のスタッフが存在しない場合は表を追加
-         ?>else {
-            const totalAssignRateValueElement = document.getElementsByClassName('total-assign-rate-value')[0];
-            let alreadyExistsAssignRate = parseInt(totalAssignRateValueElement.textContent.substr(0, totalAssignRateValueElement.textContent.indexOf('%')));
-
-            //tr
-            const tbodyRow = document.createElement('tr');
-            tbodyRow.dataset.staffNo = staffNo;
-            staffListTable.appendChild(tbodyRow);
-
-            //td
-            const td1 = document.createElement('td');
-            td1.textContent = staffName;
-            td1.classList.add("new");
-            tbodyRow.appendChild(td1);
-
-            const td2 = document.createElement('td');
-            td2.textContent = assignRate.value;
-            td2.classList.add("new");
-            tbodyRow.appendChild(td2);
-
-            const td3 = document.createElement('td');
-            td3.textContent = minAssignCount.value;
-            td3.classList.add("new");
-            tbodyRow.appendChild(td3);
-
-            // リストに該当スタッフのデータを追加
-            staffList.push({
-               staff_no: staffNo,
-               shift_type_cd: shiftCd.value,
-               ability_cd: abilityCd.value,
-               staff_name: staffName,
-               ability_pt: abilityPt.value,
-               priority: priority.value,
-               assign_rate: assignRate.value,
-               min_assign_count: minAssignCount.value
-            });
-
-            totalAssignRate += parseInt(assignRate.value) + alreadyExistsAssignRate;
-         }
-
-         <?php //割当比率の合計が100を超えていた場合は、合計値が100以下となる最大の選択肢へ変更 
-         ?>
-         targetItem = staffList.find(x => x.staff_no === edittedStaffNo);
-         if (totalAssignRate > 100) {
-            const overValue = totalAssignRate - 100;
-            if (assignRate.value > Math.ceil(overValue)) {
-               assignRate.value = assignRate.value - Math.ceil(overValue);
-               totalAssignRate -= Math.ceil(overValue);
-               // リスト側も書き換え
-               targetItem.assign_rate -= Math.ceil(overValue);
-               //changeTableFromUI();
-            } else {
-               //変更の取り消し
-               const assignRateBeforeClear = assignRate.value;
-               totalAssignRate -= assignRateBeforeClear;
-               // リスト側も書き換え
-               targetItem.assign_rate -= assignRateBeforeClear;
-
-               assignRate.value = 0;
-            }
-
-            //表の表示を変更
-            for (const staff of staffListTableRows) {
-               if (staff.dataset.staffNo == edittedStaffNo) {
-                  staff.children[1].textContent = assignRate.value;
-                  staff.children[2].textContent = minAssignCount.value;
-               }
-            }
-         }
-
-         <?php //割当比率の合計値が100ではない場合は警告表示 
-         ?>
-         const totalAssignRateValueElement = document.getElementsByClassName('total-assign-rate-value')[0];
-         totalAssignRateValueElement.textContent = totalAssignRate + '%';
-         if (parseInt(totalAssignRate) != 100) {
-            totalAssignRateValueElement.classList.add('warn');
-
-            //割当比率が100を超えている場合のみ更新ボタンを無効化
-            if (parseInt(totalAssignRate) > 100) {
-               btnSubmit.disabled = true;
-            }
-         } else {
-            totalAssignRateValueElement.classList.remove('warn');
-            btnSubmit.disabled = false;
-         }
       }
 
       <?php //割り当て方法が割当比の場合に、モーダルオープン時にスタッフ一覧を取得する(非同期) 

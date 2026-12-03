@@ -290,6 +290,20 @@ $shiftTypeList = $page['shiftTypeList'];
 						</label>
 					</div>
 
+					<div class="form-check form-switch">
+						<input
+							type="checkbox"
+							class="form-check-input"
+							id="requireResourceConstraint"
+							v-model="constraints.require_resource">
+
+						<label
+							class="form-check-label"
+							for="requireResourceConstraint">
+							必要人数を考慮する
+						</label>
+					</div>
+
 				</div>
 
 
