@@ -1224,8 +1224,8 @@ const app = createApp({
 
 					case "estimated":
 						worktime = this.addWorkTime(
-							this.addWorkTime(this.addWorkTime(actual, planned), other),
 							actual,
+							this.addWorkTime(planned, other),
 						);
 						break;
 				}
