@@ -59,6 +59,7 @@ const app = createApp({
 				exclusion: true,
 				daily_work_limit: true,
 				weekly_workday: true,
+				require_resource: true,
 			},
 
 			/**
