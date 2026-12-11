@@ -22,7 +22,7 @@
 
 2026-12-11: ユーザーが受け入れ要件承認・Codex実装移行を明示。承認仕様基点 4443b0dd18af24f0b3a7ec202903b867da15a6d6。担当FEAT-001〜004、他repo状態を上書きしない。コード・DDL・テスト未実施。
 
-2026-12-11 FEAT-002。仕様SHA 4443b0dd18af24f0b3a7ec202903b867da15a6d6、基点 1f7a7d586efcb9eda9dc8a195dffaf604c6417af（PR #3 の承認記録のみ反映）。変更は worktime/index ビュー、layout/loggedin、月別専用CSS・JS、ブラウザ用の架空データフィクスチャとCI。PHP 8.3.6 の `php vendor/bin/phpunit --no-coverage` は5テスト・6アサーション成功。Chromium 156 で TEST-005/006 成功。30行超の中間・末尾、狭幅の横スクロール、拡大、0/1件、日別リンク・警告クラスを確認。手順は runbook。実運用の依存アセット構成・ログイン経由は利用者確認待ち。
+2026-12-11 FEAT-002（PR #5）。仕様SHA 4443b0dd18af24f0b3a7ec202903b867da15a6d6、基点 1f7a7d586efcb9eda9dc8a195dffaf604c6417af（PR #3 の承認記録のみ反映）。変更は worktime/index ビュー、layout/loggedin、月別専用CSS・JS、ブラウザ用の架空データフィクスチャとCI。PHP 8.3.6 の `php vendor/bin/phpunit --no-coverage` は5テスト・6アサーション成功。Chromium 156 で TEST-005/006 成功。30行超の中間・末尾、狭幅の横スクロール、拡大、0/1件、日別リンク・警告クラスを確認。手順は runbook。実運用の依存アセット構成・ログイン経由は利用者確認待ち。
 
 2026-12-11 FEAT-003/004 技術確認。両リポジトリの main を取得。Personal は 0f998ef354e4230c047b64ab8d120bd2b75a405b で承認基点 fafa81189e379357a14bf9cfc030edd834073076 とDB契約本文が同じ。Personal の app に通知処理なし。FIXIE の設定は MySQLi／utf8mb4、アプリTZは Asia/Tokyo。公開は既存ログイン・ルート・対象検証から ShiftDetailModel::openShift に入り、BaseModel が共有接続を取得し、TShiftModel が年月・タイプ・revで更新する。公開前ロックは現行コードにない。両repoに既存テーブルの物理DDLが見つからず、staff_no の実型・符号、年月とタイプの索引、ストレージエンジン、同一スキーマ利用は確認待ち。公開フラグと通知の原子性はエンジンとロック対象に依存する。承認済み契約の物理照合ができるまでDDLを確定せず、公開処理の変更は保留。運用DBへの接続・書き込みは実施していない。
 
