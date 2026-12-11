@@ -22,8 +22,6 @@
     <script src="<?= site_url('assets/vendor/flatpickr/l10n/ja.js'); ?>"></script>
     <script src="<?= site_url('assets/js/main.js?ver=1'); ?>"></script>
 
-    <?php $this->renderSection('pageAssets') ?>
-
     <!-- axios -->
     <script src="<?= $view->getAxiosPath(); ?>"></script>
 
