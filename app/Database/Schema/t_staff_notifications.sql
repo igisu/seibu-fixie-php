@@ -1,5 +1,5 @@
 CREATE TABLE t_staff_notifications (
-    notification_id BIGINT NOT NULL AUTO_INCREMENT,
+    notification_id BIGINT NOT NULL,
     staff_no INT NOT NULL,
     notification_type INT NOT NULL,
     message VARCHAR(500) NOT NULL,

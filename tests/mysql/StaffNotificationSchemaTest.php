@@ -13,7 +13,7 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
         $db = NotificationDatabase::connect();
         $sql = file_get_contents(APPPATH . 'Database/Schema/t_staff_notifications.sql');
         $db->query(str_replace([
-            ' AUTO_INCREMENT', ",\n    KEY idx_staff_notifications_unread (staff_no, read_at, create_date, notification_id)",
+            ",\n    KEY idx_staff_notifications_unread (staff_no, read_at, create_date, notification_id)",
         ], '', $sql));
         try {
             $row = [
@@ -27,8 +27,8 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
             $before = $table->get()->getResultArray();
             $db->query(file_get_contents(APPPATH . 'Database/Schema/upgrade_t_staff_notifications_v06.sql'));
             self::assertSame($before, $table->get()->getResultArray());
-            $table->insert($row);
-            self::assertGreaterThan(42, $db->insertID());
+            $table->insert($row + ['notification_id' => 43]);
+            self::assertSame(43, (int) $table->selectMax('notification_id')->get()->getRow()->notification_id);
             self::assertCount(4, $db->query(
                 "SHOW INDEX FROM t_staff_notifications WHERE Key_name = 'idx_staff_notifications_unread'",
             )->getResultArray());
@@ -62,7 +62,7 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
                 self::assertSame($name === 'read_at' ? 'YES' : 'NO', $columns[$name]['Null']);
             }
             self::assertSame('PRI', $columns['notification_id']['Key']);
-            self::assertSame('auto_increment', $columns['notification_id']['Extra']);
+            self::assertSame('', $columns['notification_id']['Extra']);
             self::assertSame(['staff_no', 'read_at', 'create_date', 'notification_id'], array_column(
                 $db->query("SHOW INDEX FROM t_staff_notifications WHERE Key_name = 'idx_staff_notifications_unread'")->getResultArray(),
                 'Column_name',
@@ -77,10 +77,10 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
                 'last_modify' => '2027-01-01 09:00:00',
                 'last_modify_user' => '公開者',
             ];
-            $table->insert($data + ['staff_no' => 101]);
-            $id = $db->insertID();
-            $table->insert($data + ['staff_no' => 102]);
-            $table->insert($data + ['staff_no' => 101]);
+            $id = 1;
+            $table->insert($data + ['staff_no' => 101, 'notification_id' => $id]);
+            $table->insert($data + ['staff_no' => 102, 'notification_id' => 2]);
+            $table->insert($data + ['staff_no' => 101, 'notification_id' => 3]);
             $ownUnread = $table->where('staff_no', 101)->where('read_at', null)
                 ->orderBy('create_date', 'DESC')->orderBy('notification_id', 'DESC')->get()->getResultArray();
             self::assertCount(2, $ownUnread);

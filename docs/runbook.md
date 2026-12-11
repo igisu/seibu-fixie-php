@@ -39,5 +39,5 @@ PHP 8.3 と intl・mbstring・sqlite3 を用意し、`composer install --no-inte
 隔離 MariaDB の `fixie_notifications_test` に検証専用の `fixie_test` ユーザーを用意する。CIのサービス定義と同じ設定で起動し、`FIXIE_NOTIFICATION_TEST_PORT=<ループバックの隔離DBポート> composer test -- --no-coverage tests/mysql` で検証する。テストは架空テーブルを作成し、後処理で削除するため、検証専用DBで実行する。
 
 - テーブルがない環境は `app/Database/Schema/t_staff_notifications.sql` を使用する。
-- 添付SQLの定義で作成済みで、主キーに AUTO_INCREMENT と未確認索引がない環境は `app/Database/Schema/upgrade_t_staff_notifications_v06.sql` を使用する。適用前にカラム・主キー・索引を照合する。
-- 共通スキーマに一度適用し、両アプリから同じテーブルが見えることを確認する。適用後は既存行と確認日時を比較し、新規行に連番が割り当てられることを隔離DBで確認する。
+- 添付SQLの定義で作成済みで、未確認索引がない環境は `app/Database/Schema/upgrade_t_staff_notifications_v06.sql` を使用する。適用前にカラム・主キー・索引を照合する。
+- 共通スキーマに一度適用し、両アプリから同じテーブルが見えることを確認する。適用後は既存行と確認日時を比較し、ソースコードが指定した新規IDで登録できることを隔離DBで確認する。
