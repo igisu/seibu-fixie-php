@@ -62,12 +62,19 @@ class Staff extends BaseLoggedin
 		}
 
 		$staffListModel->setCondition($conditions);
-		if ($conditions) {
-			$session->set($sessionKey, $conditions);
-		}
-
 		//検索実行
 		$staffListModel->doSearch();
+
+		$pageNumber = $staffListModel->getCondition()->offset;
+		unset($conditions['page']);
+		if ($pageNumber > 1) {
+			$conditions['page'] = $pageNumber;
+		}
+		if ($conditions) {
+			$session->set($sessionKey, $conditions);
+		} else {
+			$session->remove($sessionKey);
+		}
 
 		//ビューへ
 		$page = [

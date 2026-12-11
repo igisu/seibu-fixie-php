@@ -42,7 +42,7 @@ final class StaffListTest extends CIUnitTestCase
             $assigned->setCondition(['assigned_shift_type_flg' => '0', 'staff_name' => 'Al', 'sort' => 'desc']);
             $this->assertList($assigned, [2, 1], 2);
             $assigned->setCondition(['assigned_shift_type_flg' => '0', 'page' => '2']);
-            $this->assertList($assigned, [], 2);
+            $this->assertList($assigned, [2, 1], 2);
 
             $manager->staff_no = 101;
             $unassigned = new StaffListModel($manager);
@@ -60,6 +60,11 @@ final class StaffListTest extends CIUnitTestCase
             try {
                 $this->withSession()->get('staff', ['page' => '2'])->assertSee('Beta');
                 $this->withSession()->get('staff')->assertSee('Beta');
+                $db->query('UPDATE m_staff SET disabled_flg = 1 WHERE staff_no = 3');
+                $this->withSession()->get('staff')->assertSee('Alpine');
+                self::assertArrayNotHasKey('page', session('staffListCondition:1'));
+                $this->withSession()->get('staff', ['page' => '999999'])->assertSee('Alpine');
+                self::assertArrayNotHasKey('page', session('staffListCondition:1'));
             } finally {
                 unset($_ENV['fixie.perPage']);
             }

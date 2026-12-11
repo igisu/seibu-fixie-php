@@ -109,8 +109,6 @@ class StaffListModel extends BaseModel
 		// もともと、mStaffModelのlistメソッドで検索していたが、検索条件にログイン者の担当シフトタイプに所属するスタッフ
 		// を制限する条件が追加されたため、ここでクエリまで実行するように変更した(listで無理やりしようとすると可読性が落ちるため)。
 		$result = [];
-		$count = 0;
-
 		//ログイン者が表示すべきシフトタイプを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
@@ -123,8 +121,6 @@ class StaffListModel extends BaseModel
 
 		// 条件に合致するスタッフを取得する
 		$sql = '';
-		$sql .= ' SELECT ';
-		$sql .= ' 	* ';
 		$sql .= ' FROM ';
 		$sql .= ' 	m_staff AS MS ';
 
@@ -156,29 +152,17 @@ class StaffListModel extends BaseModel
 			}
 		}
 
-		// $sqlのクエリは全件数を取得するために使用したいので、実際の表示行データの取得クエリは$sqlRowに格納
-		$sqlRows = $sql;
+		$countRow = $this->db->query('SELECT COUNT(*) AS total ' . $sql)->getRow();
+		$this->count = (int) $countRow->total;
 
-		$sqlRows .= ' ORDER BY ';
-		$sqlRows .= ' 	disabled_flg ASC ';
-
-		if (is_string($this->condition->sort_key) && is_string($this->condition->sort)) {
-			$sqlRows .= ' 	,' . $this->condition->sort_key . ' ' . $this->condition->sort . ' ';
-		} else {
-			$sqlRows .= ' 	,表示順 ASC ';
-		}
-
-		//1ページあたりの最大表示数
 		$limit = $this->siteSettings->getPerPage();
+		$lastPage = max(1, (int) ceil($this->count / $limit));
+		$this->condition->offset = min($this->condition->offset, $lastPage);
+		$start = ($this->condition->offset - 1) * $limit;
 
-		//取得数を設定
-		if (is_numeric($limit) && is_numeric($this->condition->offset)) {
-			$sqlRows .= ' LIMIT ' . min($this->condition->offset - 1, intdiv(PHP_INT_MAX, $limit)) * $limit . ',' . $limit;
-		} else {
-			$this->list = $result;
-			$this->count = $count;
-			return;
-		}
+		$sqlRows = 'SELECT MS.* ' . $sql;
+		$sqlRows .= ' ORDER BY MS.disabled_flg ASC, ' . $this->condition->sort_key . ' ' . $this->condition->sort;
+		$sqlRows .= ' LIMIT ' . $start . ',' . $limit;
 
 		$query = $this->db->query($sqlRows);
 
@@ -192,10 +176,6 @@ class StaffListModel extends BaseModel
 
 		//検索実行
 		$this->list = $result;
-
-		// 全件数を取得
-		$queryCount = $this->db->query($sql);
-		$this->count = $queryCount->getNumRows();
 	}
 
 	/**
