@@ -26,9 +26,9 @@ class Staff extends BaseLoggedin
 	/**
 	 * スタッフ一覧
 	 *
-	 * @return string|RedirectResponse
+	 * @return string
 	 */
-	public function index(): string|RedirectResponse
+	public function index(): string
 	{
 
 		//タイトル
@@ -36,56 +36,43 @@ class Staff extends BaseLoggedin
 
 		$staffListModel = new StaffListModel($this->viewModel->getLoginStaff());
 
-		$get = $this->request->getGet();
-		$session = session();
-		$sessionKey = 'staffListCondition:' . $this->viewModel->getLoginStaff()->staff_no;
-
-		if (($get['clear'] ?? null) === '1') {
-			$session->remove($sessionKey);
-			return redirect()->to('staff');
-		}
-
-		$saved = $session->get($sessionKey) ?? [];
-		$submitted = array_intersect_key($get, array_flip([
-			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort',
-		]));
-		if (isset($submitted['staff_name'], $submitted['sort_key'], $submitted['sort'])) {
-			// 旧フォームでは未チェックの項目が送信されない。
-			$submitted['assigned_shift_type_flg'] ??= '0';
-		}
-
-		$conditions = array_replace($saved, array_filter($submitted, 'is_string'));
-		if (isset($get['page']) && is_string($get['page'])) {
-			$conditions['page'] = $get['page'];
-		} elseif ($submitted) {
-			unset($conditions['page']);
-		}
-
+		$conditions = $this->getListConditions();
 		$staffListModel->setCondition($conditions);
-		//検索実行
 		$staffListModel->doSearch();
 
+		// 詳細から戻るときは、検索結果で確定したページを使用する。
 		$pageNumber = $staffListModel->getCondition()->offset;
 		unset($conditions['page']);
 		if ($pageNumber > 1) {
 			$conditions['page'] = $pageNumber;
 		}
-		if ($conditions) {
-			$session->set($sessionKey, $conditions);
-		} else {
-			$session->remove($sessionKey);
-		}
+		$listQuery = http_build_query($conditions);
 
 		//ビューへ
 		$page = [
 			'condition' => $staffListModel->getCondition(),
 			'list' => $staffListModel->getList(),
 			'count' => $staffListModel->getCount(),
-			'pager' => $staffListModel->getPager()
+			'pager' => $staffListModel->getPager(),
+			'listQuery' => $listQuery === '' ? '' : '?' . $listQuery
 		];
 		$this->viewModel->setPage($page);
 
 		return view('staff/index', ['view' => $this->viewModel]);
+	}
+
+	private function getListConditions(): array
+	{
+		$conditions = array_filter(array_intersect_key($this->request->getGet(), array_flip([
+			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort', 'page',
+		])), 'is_string');
+
+		if (isset($conditions['staff_name'], $conditions['sort_key'], $conditions['sort'])) {
+			// 旧フォームでは未チェックの項目が送信されない。
+			$conditions['assigned_shift_type_flg'] ??= '0';
+		}
+
+		return $conditions;
 	}
 
 	/**
@@ -179,7 +166,8 @@ class Staff extends BaseLoggedin
 		$this->viewModel->setPageTitle('スタッフ詳細', $staff->staff_name);
 
 		//戻り先
-		$this->viewModel->setBackUrl('staff', 'スタッフ一覧');
+		$listQuery = http_build_query($this->getListConditions());
+		$this->viewModel->setBackUrl('staff' . ($listQuery === '' ? '' : '?' . $listQuery), 'スタッフ一覧');
 
 		return view('staff/detail', ['view' => $this->viewModel]);
 	}

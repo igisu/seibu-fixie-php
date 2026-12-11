@@ -1566,7 +1566,7 @@ class StaffModel extends BaseModel
 		$sql .= " FROM( ";
 		$sql .= " 	SELECT ";
 		$sql .= " 		CASE ";
-		$sql .= "			WHEN staff_no_a = " . $this->db->escape($this->mStaff->staff_no) . "THEN staff_no_b ";
+		$sql .= "			WHEN staff_no_a = " . $this->db->escape($this->mStaff->staff_no) . " THEN staff_no_b ";
 		$sql .= " 			ELSE staff_no_a ";
 		$sql .= " 		END AS staff_no ";
 		$sql .= " 	FROM ";

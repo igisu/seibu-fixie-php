@@ -87,7 +87,7 @@ $list = $page['list'];
             </tr>
          </table>
          <div class="search-buttons">
-            <a href="<?= site_url('staff') . '?clear=1'; ?>" class="btn btn-sm btn-outline-secondary">クリア</a>
+            <a href="<?= site_url('staff'); ?>" class="btn btn-sm btn-outline-secondary">クリア</a>
             <button class="btn btn-sm btn-outline-primary" type="submit">検索</button>
          </div>
       </form>
@@ -149,7 +149,7 @@ $list = $page['list'];
                               : '' ?>
                         </td>
                         <td class="cell-ope">
-                           <a href="<?= site_url('staff/detail/' . $v->staff_no) ?>" class="btn btn-sm btn-dark">詳細</a>
+                           <a href="<?= esc(site_url('staff/detail/' . $v->staff_no) . $page['listQuery'], 'attr') ?>" class="btn btn-sm btn-dark">詳細</a>
                         </td>
                      </tr>
 

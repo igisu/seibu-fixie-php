@@ -12,4 +12,4 @@
 
 以後、共通仕様変更とFIXIE固有の実装履歴を区別して記録する。Personal固有履歴は相手repoで管理する。
 
-- CHG-FEAT-001（2026-12-11）: REQ/AC-001 に従い初期チェックをONに変更。明示OFFと検索条件をログインスタッフごとのセッションに保持し、無効スタッフ除外と件数を整合。利用者確認待ち。[PR #4](https://github.com/igisu/seibu-fixie-php/pull/4)
+- CHG-FEAT-001（2026-12-11）: REQ/AC-001 に従い初期チェックをONに変更。明示OFF・検索条件をURLで引き継ぎ、詳細からの戻りで復元する。条件なしの一覧では初期化し、無効スタッフ除外と件数を整合。利用者確認待ち。[PR #4](https://github.com/igisu/seibu-fixie-php/pull/4)
