@@ -68,7 +68,10 @@ final class StaffListTest extends CIUnitTestCase
             } finally {
                 unset($_ENV['fixie.perPage']);
             }
+            $db->query('UPDATE m_staff SET disabled_flg = 0 WHERE staff_no = 3');
+            $this->withSession()->get('staff')->assertSee('Beta');
             $this->withSession()->get('staff', ['clear' => '1'])->assertRedirect();
+            self::assertNull(session('staffListCondition:1'));
             $this->withSession()->get('staff')->assertDontSee('Beta');
         } finally {
             $db->transRollback();
