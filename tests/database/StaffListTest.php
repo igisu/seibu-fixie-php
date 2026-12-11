@@ -90,11 +90,14 @@ final class StaffListTest extends CIUnitTestCase
                 $this->withSession()->get('staff', $backConditions)->assertSee('Beta');
 
                 // 画面上のメニューとクリアは、条件のない一覧URLを開く。
-                $this->withSession()->get('staff')->assertDontSee('Beta');
+                $reset = $this->withSession()->get('staff');
+                $reset->assertDontSee('Beta');
+                self::assertMatchesRegularExpression('/id="input-assigned-shift-type-flg"\s+checked/', $reset->response()->getBody());
                 self::assertNull(session('staffListCondition:1'));
 
                 $legacy = array_diff_key($search, ['assigned_shift_type_flg' => true]);
-                $this->withSession()->get('staff', $legacy)->assertDontSee('Beta');
+                $legacyList = $this->withSession()->get('staff', $legacy);
+                self::assertMatchesRegularExpression('/id="input-assigned-shift-type-flg"\s+checked/', $legacyList->response()->getBody());
                 $this->withSession()->get('staff', ['staff_name' => ['bad'], 'sort_key' => ['bad']])->assertOK();
                 $this->withSession()->get('staff', ['page' => (string) PHP_INT_MAX])->assertOK();
 
