@@ -150,6 +150,8 @@ class Staff extends BaseLoggedin
 		}
 
 		$staff = $staffModel->getStaff();
+		$listQuery = http_build_query($this->getListConditions());
+		$listQuery = $listQuery === '' ? '' : '?' . $listQuery;
 
 		$page = [
 			'row' => $staff,
@@ -157,7 +159,8 @@ class Staff extends BaseLoggedin
 			'holidayList' => $staffModel->getStaffHolidayList(),
 			'shiftList' => $staffModel->getStaffShiftListByStaffNo(),
 			'excludedStaffList' => $staffModel->getExcludedStaffListByStaffNo(),
-			'canInvalidate' => $staffModel->isMySelf()
+			'canInvalidate' => $staffModel->isMySelf(),
+			'listQuery' => $listQuery
 		];
 
 		$this->viewModel->setPage($page);
@@ -166,8 +169,7 @@ class Staff extends BaseLoggedin
 		$this->viewModel->setPageTitle('スタッフ詳細', $staff->staff_name);
 
 		//戻り先
-		$listQuery = http_build_query($this->getListConditions());
-		$this->viewModel->setBackUrl('staff' . ($listQuery === '' ? '' : '?' . $listQuery), 'スタッフ一覧');
+		$this->viewModel->setBackUrl('staff' . $listQuery, 'スタッフ一覧');
 
 		return view('staff/detail', ['view' => $this->viewModel]);
 	}

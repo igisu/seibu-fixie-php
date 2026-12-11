@@ -80,6 +80,10 @@ final class StaffListTest extends CIUnitTestCase
 
                 $detail = $this->withSession()->get('staff/detail/3', $detailConditions);
                 $detail->assertOK();
+                $activeTab = $this->linkContaining($detail->response()->getBody(), 'staff/detail/3', 'nav-link active');
+                self::assertSame($detailUrl, $activeTab);
+                $editTab = $this->linkContaining($detail->response()->getBody(), 'staff/edit/3');
+                self::assertNull(parse_url($editTab, PHP_URL_QUERY));
                 $backUrl = $this->linkContaining($detail->response()->getBody(), 'staff?', 'btn-back');
                 parse_str(parse_url($backUrl, PHP_URL_QUERY), $backConditions);
                 self::assertSame($conditions, $backConditions);
