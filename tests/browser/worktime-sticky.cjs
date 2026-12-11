@@ -60,6 +60,8 @@ async function main() {
             const divider = await monthHeading.evaluate(cell => getComputedStyle(cell).boxShadow);
             assert.match(divider, /rgba\(0, 0, 0, 0\.3\) 0px -2px 0px 0px inset/);
         }
+        const detailHeading = page.locator(".result-list thead .cell-worktime").first();
+        assert.equal(await detailHeading.evaluate(cell => getComputedStyle(cell).borderTopColor), "rgba(0, 0, 0, 0)");
         const end = await measure(0, 10000);
         assert.ok(end.lastRowBottom > end.bottom, JSON.stringify(end));
         assert.match(await page.locator(".result-list tbody .over").first().getAttribute("href"), /worktime\/daily\/2027\/01\/1$/);

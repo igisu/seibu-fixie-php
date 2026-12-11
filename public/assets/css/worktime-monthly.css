@@ -10,3 +10,7 @@
     /* Draw the divider inside the sticky header so it scrolls with the cell. */
     box-shadow: inset 0 -2px rgba(0, 0, 0, 0.3);
 }
+
+#worktime #worktime-index .search-result .result-list thead tr th.cell-worktime {
+    border-top-color: transparent;
+}
