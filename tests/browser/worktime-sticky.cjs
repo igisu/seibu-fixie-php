@@ -52,24 +52,55 @@ async function main() {
             });
         };
 
+        const assertHeaderBorders = async () => {
+            const points = await page.evaluate(() => {
+                const positions = [];
+                for (const cell of document.querySelectorAll(".result-list thead th")) {
+                    const { left, right, top, bottom } = cell.getBoundingClientRect();
+                    const x = Math.round(right - 10);
+                    const y = Math.round((top + bottom) / 2);
+                    if (!cell.classList.contains("cell-worktime")) {
+                        positions.push([cell.className + " top", x, Math.ceil(top)]);
+                    }
+                    positions.push([cell.className + " bottom", x, Math.floor(bottom) - 1]);
+                    if (!cell.classList.contains("cell-staff")) {
+                        positions.push([cell.className + " left", Math.ceil(left), y]);
+                    }
+                }
+                return positions;
+            });
+            const screenshot = await page.screenshot();
+            const missing = await page.evaluate(async ({ data, points }) => {
+                const capture = new Image();
+                capture.src = "data:image/png;base64," + data;
+                await capture.decode();
+                const canvas = document.createElement("canvas");
+                canvas.width = capture.naturalWidth;
+                canvas.height = capture.naturalHeight;
+                const context = canvas.getContext("2d");
+                context.drawImage(capture, 0, 0);
+                return points.filter(([, x, y]) => {
+                    const [r, g, b] = context.getImageData(x, y, 1, 1).data;
+                    return r !== g || g !== b || r < 175 || r > 184;
+                }).map(([label]) => label);
+            }, { data: screenshot.toString("base64"), points });
+            assert.deepEqual(missing, [], "Visible header borders missing");
+        };
+
         await open(45, 3);
         for (const y of [330, 600]) {
             const geometry = await measure(0, y);
             assert.ok(Math.abs(geometry.top - geometry.titleBottom) < 2, JSON.stringify(geometry));
             assert.ok(geometry.top >= geometry.headerBottom - 1 && geometry.rowGap <= 2 && geometry.columnGap < 2);
         }
-        const monthHeadings = page.locator(".result-list thead .cell-month");
-        assert.equal(await monthHeadings.count(), 3);
-        for (const monthHeading of await monthHeadings.all()) {
-            const divider = await monthHeading.evaluate(cell => getComputedStyle(cell).boxShadow);
-            assert.match(divider, /rgba\(0, 0, 0, 0\.3\) 0px -2px 0px 0px inset/);
-        }
-        const detailHeading = page.locator(".result-list thead .cell-worktime").first();
-        assert.equal(await detailHeading.evaluate(cell => getComputedStyle(cell).borderTopColor), "rgba(0, 0, 0, 0)");
         const end = await measure(0, 10000);
         assert.ok(end.lastRowBottom > end.bottom, JSON.stringify(end));
+        await measure(0, 340);
+        await assertHeaderBorders();
+        await measure(0, 0);
+        await assertHeaderBorders();
         assert.match(await page.locator(".result-list tbody .over").first().getAttribute("href"), /worktime\/daily\/2027\/01\/1$/);
-        console.log("TEST-005: two sticky rows and final body row verified");
+        console.log("TEST-005: sticky rows, borders after scrolling back up, and final body row verified");
 
         await page.setViewportSize({ width: 690, height: 640 });
         await open(45, 12);
