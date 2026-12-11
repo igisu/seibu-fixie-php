@@ -3,6 +3,7 @@ $this->extend('layout/loggedin');
 $this->section('content');
 
 $page = $view->getPage();
+$listQuery = $page['listQuery'] === '' ? '' : '?' . $page['listQuery'];
 
 $row = $page['row'];
 $abilityList = $page['abilityList'];
@@ -18,7 +19,7 @@ $canInvalidate = $page['canInvalidate'];
    <div class="pb-3">
       <ul class="nav nav-tabs">
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('staff/detail/' . $row->staff_no) ?>">詳細</a>
+            <a class="nav-link active" href="<?= esc(site_url('staff/detail/' . $row->staff_no) . $listQuery, 'attr') ?>">詳細</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>

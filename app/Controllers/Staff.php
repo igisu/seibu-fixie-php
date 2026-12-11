@@ -36,12 +36,8 @@ class Staff extends BaseLoggedin
 
 		$staffListModel = new StaffListModel($this->viewModel->getLoginStaff());
 
-		$get = $this->request->getGet();
-
-		// パラメーターを取得・セット
-		if ($get) {
-			$staffListModel->setCondition($get);
-		}
+		$conditions = $this->getListConditions();
+		$staffListModel->setCondition($conditions);
 
 		//検索実行
 		$staffListModel->doSearch();
@@ -51,11 +47,19 @@ class Staff extends BaseLoggedin
 			'condition' => $staffListModel->getCondition(),
 			'list' => $staffListModel->getList(),
 			'count' => $staffListModel->getCount(),
-			'pager' => $staffListModel->getPager()
+			'pager' => $staffListModel->getPager(),
+			'listQuery' => http_build_query($conditions)
 		];
 		$this->viewModel->setPage($page);
 
 		return view('staff/index', ['view' => $this->viewModel]);
+	}
+
+	private function getListConditions(): array
+	{
+		return array_filter($this->request->getGet([
+			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort', 'page',
+		]), 'is_string');
 	}
 
 	/**
@@ -133,6 +137,7 @@ class Staff extends BaseLoggedin
 		}
 
 		$staff = $staffModel->getStaff();
+		$listQuery = http_build_query($this->getListConditions());
 
 		$page = [
 			'row' => $staff,
@@ -140,7 +145,8 @@ class Staff extends BaseLoggedin
 			'holidayList' => $staffModel->getStaffHolidayList(),
 			'shiftList' => $staffModel->getStaffShiftListByStaffNo(),
 			'excludedStaffList' => $staffModel->getExcludedStaffListByStaffNo(),
-			'canInvalidate' => $staffModel->isMySelf()
+			'canInvalidate' => $staffModel->isMySelf(),
+			'listQuery' => $listQuery
 		];
 
 		$this->viewModel->setPage($page);
@@ -149,7 +155,7 @@ class Staff extends BaseLoggedin
 		$this->viewModel->setPageTitle('スタッフ詳細', $staff->staff_name);
 
 		//戻り先
-		$this->viewModel->setBackUrl('staff', 'スタッフ一覧');
+		$this->viewModel->setBackUrl('staff' . ($listQuery === '' ? '' : '?' . $listQuery), 'スタッフ一覧');
 
 		return view('staff/detail', ['view' => $this->viewModel]);
 	}

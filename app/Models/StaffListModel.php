@@ -135,7 +135,7 @@ class StaffListModel extends BaseModel
 			$sql .= ' 		FROM ';
 			$sql .= ' 			m_staff_ability ';
 			$sql .= "   	WHERE ";
-			$sql .= "   		shift_type_cd IN (" . implode(",", $shiftTypeCd) . ") ";
+			$sql .= "   		shift_type_cd IN (" . implode(",", $this->db->escape($shiftTypeCd)) . ") ";
 			$sql .= ' 	) AS MSA ON MSA.staff_no = MS.staff_no ';
 		}
 
@@ -173,7 +173,7 @@ class StaffListModel extends BaseModel
 
 		//取得数を設定
 		if (is_numeric($limit) && is_numeric($this->condition->offset)) {
-			$sqlRows .= ' LIMIT ' . ($this->condition->offset - 1) * $limit . ',' . $limit;
+			$sqlRows .= ' LIMIT ' . min($this->condition->offset - 1, intdiv(PHP_INT_MAX, max(1, $limit))) * $limit . ',' . $limit;
 		} else {
 			$this->list = $result;
 			$this->count = $count;
@@ -215,7 +215,7 @@ class StaffListModel extends BaseModel
 	 */
 	public function getCount(): int
 	{
-		return number_format($this->count);
+		return $this->count;
 	}
 
 	/**

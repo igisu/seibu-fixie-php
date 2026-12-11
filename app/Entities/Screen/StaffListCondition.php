@@ -12,7 +12,7 @@ class StaffListCondition extends BaseConditionEntity
 {
 	protected ?string $staff_name = null;
 	protected bool $disabled_flg = false;
-	protected bool $assigned_shift_type_flg = false;
+	protected bool $assigned_shift_type_flg = true;
 
 	public function __construct()
 	{
@@ -38,7 +38,7 @@ class StaffListCondition extends BaseConditionEntity
 		$this->disabled_flg = isset($condition['disabled_flg']) ? true : false;
 
 		//担当シフトタイプに所属するスタッフのみ表示
-		$this->assigned_shift_type_flg = isset($condition['assigned_shift_type_flg']) ? true : false;
+		$this->assigned_shift_type_flg = ($condition['assigned_shift_type_flg'] ?? '1') !== '0';
 
 		//ソートキー
 		if (
@@ -59,7 +59,7 @@ class StaffListCondition extends BaseConditionEntity
 		//オフセット
 		if (
 			isset($condition['page'])
-			&& is_numeric($condition['page'])
+			&& filter_var($condition['page'], FILTER_VALIDATE_INT) !== false
 		) {
 			$offset = $condition['page'];
 			$this->offset = ($offset > 0) ? $offset : 1;
