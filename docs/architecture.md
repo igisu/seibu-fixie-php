@@ -3,7 +3,7 @@
 ## ARC-001 構成と責務
 | 入口/機能 | 現行コード候補 | 改修 |
 |---|---|---|
-| スタッフ一覧 | app/Controllers/Staff.php, app/Entities/Screen/StaffListCondition.php, app/Models/StaffListModel.php, app/Views/staff/index.php | 条件指定なしは初期ON。既存のGET検索とページャーを使い、一覧と詳細の往復もGETで条件を引き継ぐ。全パターンの取得・件数にm_staff.disabled_flg=0必須。 |
+| スタッフ一覧 | app/Controllers/Staff.php, app/Entities/Screen/StaffListCondition.php, app/Models/StaffListModel.php, app/Views/staff/index.php | 条件指定なしは初期ON。既存のGET検索とページャーを使う。ブラウザ履歴で条件付きの一覧URLが復元される。詳細リンクと画面内の一覧ボタンはシフトタイプ一覧と同じく検索条件なしのURLとする。全パターンの取得・件数にm_staff.disabled_flg=0必須。 |
 | 月別勤務時間 | app/Controllers/WorkTime.php, app/Views/worktime/index.php, public/assets/scss/pages/worktime/_monthly.scss | theadは2段・rowspanあり。stickyのスクロール親、top、背景、z-index、列幅、コンパイル済CSSを確認。計算は変更しない。 |
 | FIXIE公開 | app/Controllers/Shift.php::doOpen, app/Models/ShiftDetailModel.php::openShift, app/Models/Data/TShiftModel.php | 公開処理の既存トランザクションに通知登録を統合する。既存履歴・権限を維持。 |
 | パーソナルHOME | app/Controllers/Home.php::index, app/Models/HomeModel.php, app/Views/home/index.php, app/Config/Routes.php | 本人未確認一覧、非同期確認POST（ページ全体再読込なし）、DB成功応答後の上方フェードアウト、既存ログイン境界。 |

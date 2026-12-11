@@ -75,21 +75,15 @@ final class StaffListTest extends CIUnitTestCase
                 $list = $this->withSession()->get('staff', $pageConditions);
                 $list->assertSee('Beta');
                 $detailUrl = $this->linkContaining($list->response()->getBody(), 'staff/detail/3');
-                parse_str(parse_url($detailUrl, PHP_URL_QUERY), $detailConditions);
-                self::assertSame($conditions, $detailConditions);
+                self::assertNull(parse_url($detailUrl, PHP_URL_QUERY));
 
-                $detail = $this->withSession()->get('staff/detail/3', $detailConditions);
+                $detail = $this->withSession()->get('staff/detail/3');
                 $detail->assertOK();
-                $activeTab = $this->linkContaining($detail->response()->getBody(), 'staff/detail/3', 'nav-link active');
-                self::assertSame($detailUrl, $activeTab);
-                $editTab = $this->linkContaining($detail->response()->getBody(), 'staff/edit/3');
-                self::assertNull(parse_url($editTab, PHP_URL_QUERY));
-                $backUrl = $this->linkContaining($detail->response()->getBody(), 'staff?', 'btn-back');
-                parse_str(parse_url($backUrl, PHP_URL_QUERY), $backConditions);
-                self::assertSame($conditions, $backConditions);
-                $this->withSession()->get('staff', $backConditions)->assertSee('Beta');
+                $backUrl = $this->linkContaining($detail->response()->getBody(), '/staff', 'btn-back');
+                self::assertStringEndsWith('/staff', $backUrl);
 
-                // 画面上のメニューとクリアは、条件のない一覧URLを開く。
+                // ブラウザ履歴に残る一覧URLと、画面内の条件なしリンクをそれぞれ検証する。
+                $this->withSession()->get('staff', $pageConditions)->assertSee('Beta');
                 $reset = $this->withSession()->get('staff');
                 $reset->assertDontSee('Beta');
                 self::assertMatchesRegularExpression('/id="input-assigned-shift-type-flg"\s+checked/', $reset->response()->getBody());
@@ -105,14 +99,6 @@ final class StaffListTest extends CIUnitTestCase
                 $on = array_replace($conditions, ['assigned_shift_type_flg' => '1']);
                 $list = $this->withSession()->get('staff', $on);
                 $list->assertSee('Alpine');
-                $detailUrl = $this->linkContaining($list->response()->getBody(), 'staff/detail/2');
-                parse_str(parse_url($detailUrl, PHP_URL_QUERY), $detailConditions);
-                $detail = $this->withSession()->get('staff/detail/2', $detailConditions);
-                $backUrl = $this->linkContaining($detail->response()->getBody(), 'staff?', 'btn-back');
-                parse_str(parse_url($backUrl, PHP_URL_QUERY), $backConditions);
-                self::assertSame($on, $backConditions);
-                $this->withSession()->get('staff', $backConditions)->assertSee('Alpine');
-
                 $_ENV['fixie.perPage'] = '2';
                 $db->query('UPDATE m_staff SET disabled_flg = 1 WHERE staff_no = 3');
                 $list = $this->withSession()->get('staff', $conditions);

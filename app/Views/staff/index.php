@@ -4,7 +4,6 @@ $this->section('content');
 
 /** @var \App\Models\ViewModel $view */
 $page = $view->getPage();
-$listQuery = $page['listQuery'] === '' ? '' : '?' . $page['listQuery'];
 
 //検索条件
 $condition = $page['condition'];
@@ -150,7 +149,7 @@ $list = $page['list'];
                               : '' ?>
                         </td>
                         <td class="cell-ope">
-                           <a href="<?= esc(site_url('staff/detail/' . $v->staff_no) . $listQuery, 'attr') ?>" class="btn btn-sm btn-dark">詳細</a>
+                           <a href="<?= site_url('staff/detail/' . $v->staff_no) ?>" class="btn btn-sm btn-dark">詳細</a>
                         </td>
                      </tr>
 
