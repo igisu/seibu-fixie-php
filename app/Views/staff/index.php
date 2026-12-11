@@ -38,10 +38,12 @@ $list = $page['list'];
 
                <td>
                   <div class="form-check form-switch">
+                     <input type="hidden" name="assigned_shift_type_flg" value="0">
                      <input
                         class="form-check-input"
                         type="checkbox"
                         name="assigned_shift_type_flg"
+                        value="1"
                         id="input-assigned-shift-type-flg"
                         <?php if ($condition->assigned_shift_type_flg) echo 'checked'; ?>>
                      <label class="form-check-label" for="input-assigned-shift-type-flg">担当シフトタイプに所属するスタッフのみ表示</label>
@@ -85,7 +87,7 @@ $list = $page['list'];
             </tr>
          </table>
          <div class="search-buttons">
-            <a href="<?= site_url('staff'); ?>" class="btn btn-sm btn-outline-secondary">クリア</a>
+            <a href="<?= site_url('staff') . '?clear=1'; ?>" class="btn btn-sm btn-outline-secondary">クリア</a>
             <button class="btn btn-sm btn-outline-primary" type="submit">検索</button>
          </div>
       </form>
@@ -98,7 +100,7 @@ $list = $page['list'];
          <div class="result-title-block">
             <h2 class="result-title">検索結果</h2>
             <div class="result-count">
-               <?= $page['count']; ?> <small class="text-secondary">件</small>
+               <?= number_format($page['count']); ?> <small class="text-secondary">件</small>
             </div>
          </div>
 

@@ -26,9 +26,9 @@ class Staff extends BaseLoggedin
 	/**
 	 * スタッフ一覧
 	 *
-	 * @return string
+	 * @return string|RedirectResponse
 	 */
-	public function index(): string
+	public function index(): string|RedirectResponse
 	{
 
 		//タイトル
@@ -37,10 +37,33 @@ class Staff extends BaseLoggedin
 		$staffListModel = new StaffListModel($this->viewModel->getLoginStaff());
 
 		$get = $this->request->getGet();
+		$session = session();
+		$sessionKey = 'staffListCondition:' . $this->viewModel->getLoginStaff()->staff_no;
 
-		// パラメーターを取得・セット
-		if ($get) {
-			$staffListModel->setCondition($get);
+		if (($get['clear'] ?? null) === '1') {
+			$session->remove($sessionKey);
+			return redirect()->to('staff');
+		}
+
+		$saved = $session->get($sessionKey) ?? [];
+		$submitted = array_intersect_key($get, array_flip([
+			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort',
+		]));
+		if (isset($submitted['staff_name'], $submitted['sort_key'], $submitted['sort'])) {
+			// 旧フォームでは未チェックの項目が送信されない。
+			$submitted['assigned_shift_type_flg'] ??= '0';
+		}
+
+		$conditions = array_replace($saved, array_filter($submitted, 'is_string'));
+		if (isset($get['page']) && is_string($get['page'])) {
+			$conditions['page'] = $get['page'];
+		} elseif ($submitted) {
+			unset($conditions['page']);
+		}
+
+		$staffListModel->setCondition($conditions);
+		if ($conditions) {
+			$session->set($sessionKey, $conditions);
 		}
 
 		//検索実行

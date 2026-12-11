@@ -21,3 +21,7 @@
 2026-12-11: Q-008〜010全A・文言の括弧追加・確認ボタンのみ非同期を反映（v0.6）。Q回答完了、ソース・DDL・テスト未実施。
 
 2026-12-11: ユーザーが受け入れ要件承認・Codex実装移行を明示。承認仕様基点 4443b0dd18af24f0b3a7ec202903b867da15a6d6。担当FEAT-001〜004、他repo状態を上書きしない。コード・DDL・テスト未実施。
+
+2026-12-11 FEAT-001。仕様SHA 4443b0dd18af24f0b3a7ec202903b867da15a6d6、実装基点 1f7a7d586efcb9eda9dc8a195dffaf604c6417af。PR #3 による承認記録更新を照合し、要件・AC本文・共通DB契約v0.6は同一。独立の001・002を先行し、003のDDL確認後に004を進める。
+
+変更は Staff コントローラ、StaffListCondition、StaffListModel、staff/index ビュー、StaffListTest、PHP CI。PHP 8.3.6 の `php vendor/bin/phpunit --no-coverage` は6テスト・18アサーション成功。隔離SQLiteに架空データを使用。PHP 8.4.28 では既存CI4 4.5.5の TimeTrait 宣言が互換性エラー。画面の詳細戻りは手動確認待ち。次は独立レビューとCIの確認。
