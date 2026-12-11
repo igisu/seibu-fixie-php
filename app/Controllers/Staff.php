@@ -36,12 +36,9 @@ class Staff extends BaseLoggedin
 
 		$staffListModel = new StaffListModel($this->viewModel->getLoginStaff());
 
-		$get = $this->request->getGet();
-
-		// パラメーターを取得・セット
-		if ($get) {
-			$staffListModel->setCondition($get);
-		}
+		$staffListModel->setCondition(array_filter($this->request->getGet([
+			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort', 'page',
+		]), 'is_string'));
 
 		//検索実行
 		$staffListModel->doSearch();
