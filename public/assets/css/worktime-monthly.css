@@ -1,0 +1,7 @@
+#worktime-index .result-list thead {
+    position: sticky;
+    top: var(--worktime-header-offset, 3.5rem);
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 1px #ced4da;
+}

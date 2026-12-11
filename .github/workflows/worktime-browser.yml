@@ -1,0 +1,29 @@
+name: Monthly work time browser test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, mbstring, mysqli, sqlite3
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: composer install --no-interaction --prefer-dist
+      - run: npm install --prefix "$RUNNER_TEMP/fixie-browser" playwright-core@1.61.1 bootstrap@5.3.3 flatpickr@4.6.13
+      - name: Check the monthly view in headless Chrome
+        run: |
+          php -S 127.0.0.1:8312 -t public tests/browser/worktime-fixture.php &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused http://localhost:8312/worktime-fixture -o /dev/null
+          CHROMIUM_BIN="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/fixie-browser/node_modules" node tests/browser/worktime-sticky.cjs
