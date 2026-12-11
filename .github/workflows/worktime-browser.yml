@@ -19,9 +19,11 @@ jobs:
         with:
           node-version: '24'
       - run: composer install --no-interaction --prefer-dist
-      - run: npm install --prefix "$RUNNER_TEMP/fixie-browser" playwright-core@1.61.1 bootstrap@5.3.3 flatpickr@4.6.13
+      - run: npm install --prefix "$RUNNER_TEMP/fixie-browser" playwright-core@1.61.1 bootstrap@5.3.3 flatpickr@4.6.13 sass@1.109.0
       - name: Check the monthly view in headless Chrome
         run: |
+          export FIXIE_BROWSER_CSS="$RUNNER_TEMP/fixie-browser/style.min.css"
+          "$RUNNER_TEMP/fixie-browser/node_modules/.bin/sass" --style=compressed --no-source-map public/assets/scss/style.scss "$FIXIE_BROWSER_CSS"
           php -S 127.0.0.1:8312 -t public tests/browser/worktime-fixture.php &
           server=$!
           trap 'kill "$server"' EXIT

@@ -5,7 +5,6 @@ use Config\SiteSettings;
 $this->extend('layout/loggedin');
 $this->section('pageAssets');
 ?>
-<link rel="stylesheet" href="<?= site_url(uGetFileTimestamp('assets/css/worktime-monthly.css')); ?>">
 <script src="<?= site_url(uGetFileTimestamp('assets/js/worktime-monthly.js')); ?>" defer></script>
 <?php
 $this->endSection();

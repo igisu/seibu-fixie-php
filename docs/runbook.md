@@ -11,16 +11,17 @@
 既存composer/phpunitコマンドを確認し、lint、PHP単体/CI4結合、隔離DB、ブラウザ（Chromium等）で必要ケースを実行。CI定義がなければ承認済み範囲で追加を検討。外部連携はモックと実接続を区別。具体的コマンドは実環境調査後に追記。全テストNOT_RUN。
 ### FEAT-002 のブラウザ検証環境
 
-PHP 8.3.6、Node.js 24、Chromium 156で確認した。既存CSSバンドルは保持し、月別一覧だけが専用CSS・JSを読み込む。リポジトリに含まれないBootstrapとFlatpickrはブラウザフィクスチャで指定バージョンを供給する。
+PHP 8.3.6、Node.js 24、Chromium 156で確認した。月別一覧のスタイルは `public/assets/scss/pages/worktime/_monthly.scss` を編集し、配布時は既存の `style.scss` からCSSを生成する。ブラウザテストでは一時ディレクトリにコンパイルする。リポジトリに含まれないBootstrapとFlatpickrはブラウザフィクスチャで指定バージョンを供給する。
 
 ```sh
 composer install --no-interaction --prefer-dist
 composer test -- --no-coverage
-npm install --prefix /tmp/fixie-browser playwright-core@1.61.1 bootstrap@5.3.3 flatpickr@4.6.13
+npm install --prefix /tmp/fixie-browser playwright-core@1.61.1 bootstrap@5.3.3 flatpickr@4.6.13 sass@1.109.0
+/tmp/fixie-browser/node_modules/.bin/sass --style=compressed --no-source-map public/assets/scss/style.scss /tmp/fixie-browser/style.min.css
 php -S 127.0.0.1:8312 -t public tests/browser/worktime-fixture.php
 ```
 
-別ターミナルで `CHROMIUM_BIN=/usr/bin/chromium NODE_PATH=/tmp/fixie-browser/node_modules node tests/browser/worktime-sticky.cjs` を実行する。フィクスチャは通常の月別ビューを架空データで描画し、DB・外部勤怠APIを利用しない。
+別ターミナルで `FIXIE_BROWSER_CSS=/tmp/fixie-browser/style.min.css CHROMIUM_BIN=/usr/bin/chromium NODE_PATH=/tmp/fixie-browser/node_modules node tests/browser/worktime-sticky.cjs` を実行する。フィクスチャは通常の月別ビューを架空データで描画し、DB・外部勤怠APIを利用しない。
 
 利用者確認では、ログイン済み検証環境の月別勤務時間一覧で30人以上を表示する。中間と末尾で2段のラベルがナビまたは本文に覆われず、狭幅で左右に動かしても月列と本文が揃うことを確認する。0/1人、拡大表示、日別リンクを開く操作、警告色も確認する。
 

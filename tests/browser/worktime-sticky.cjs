@@ -2,12 +2,16 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright-core");
 
 async function main() {
+    const compiledCss = process.env.FIXIE_BROWSER_CSS;
+    assert.ok(compiledCss, "FIXIE_BROWSER_CSS must point to the compiled SCSS bundle");
     const browser = await chromium.launch({
         executablePath: process.env.CHROMIUM_BIN || "/usr/bin/chromium",
     });
 
     try {
         const page = await browser.newPage({ viewport: { width: 1150, height: 640 } });
+        await page.route(/\/assets\/css\/style(?:\.min)?\.css(?:\?|$)/, route =>
+            route.fulfill({ path: compiledCss }));
         const vendor = {
             "/assets/vendor/bs5.3/css/bootstrap.min.css": "bootstrap/dist/css/bootstrap.min.css",
             "/assets/vendor/bs5.3/js/bootstrap.bundle.min.js": "bootstrap/dist/js/bootstrap.bundle.min.js",
