@@ -1,0 +1,36 @@
+name: Notification database tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  mariadb:
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: fixie_notifications_test
+          MARIADB_USER: fixie_test
+          MARIADB_PASSWORD: fixie_test
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, mbstring, mysqli, sqlite3
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer test -- --no-coverage tests/mysql
+        env:
+          FIXIE_NOTIFICATION_TEST_PORT: ${{ job.services.mariadb.ports[3306] }}
