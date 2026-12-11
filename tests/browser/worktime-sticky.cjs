@@ -54,6 +54,12 @@ async function main() {
             assert.ok(Math.abs(geometry.top - geometry.titleBottom) < 2, JSON.stringify(geometry));
             assert.ok(geometry.top >= geometry.headerBottom - 1 && geometry.rowGap <= 2 && geometry.columnGap < 2);
         }
+        const monthHeadings = page.locator(".result-list thead .cell-month");
+        assert.equal(await monthHeadings.count(), 3);
+        for (const monthHeading of await monthHeadings.all()) {
+            const divider = await monthHeading.evaluate(cell => getComputedStyle(cell).boxShadow);
+            assert.match(divider, /rgba\(0, 0, 0, 0\.3\) 0px -2px 0px 0px inset/);
+        }
         const end = await measure(0, 10000);
         assert.ok(end.lastRowBottom > end.bottom, JSON.stringify(end));
         assert.match(await page.locator(".result-list tbody .over").first().getAttribute("href"), /worktime\/daily\/2027\/01\/1$/);
