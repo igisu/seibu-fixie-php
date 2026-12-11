@@ -43,3 +43,5 @@
 2026-12-11 FEAT-003。最新 main 07e3fb9 を基点とし、承認基点 4443b0dd18af24f0b3a7ec202903b867da15a6d6 と照合。FEAT-003/004 の要件・AC・DB契約v0.6に変更なし。ユーザー提供の FIXIEテーブル作成.sql で関連テーブルと通知テーブルを照合。通知の staff_no は既存の符号付きINTと合致し、添付の通知主キーには AUTO_INCREMENT が未設定。新規用・既存用DDLを app/Database/Schema に集約。MariaDB 11.8.9 と PHP 8.3.6 の隔離環境で `FIXIE_NOTIFICATION_TEST_PORT=8346 php vendor/bin/phpunit --no-coverage` は8件・74アサーション成功。運用環境の実適用と両アプリの接続先照合は未実施。
 
 2026-12-11 採番訂正。ユーザー指示により、FEAT-003のDDLは添付定義と同じ非自動採番のBIGINT主キーを維持する。既存環境用SQLは索引の追加のみ。FEAT-004で最大ID＋1を実装する。
+
+2026-12-11 FEAT-004。添付の既存DDLから隔離試験用のテーブル定義を抜粋し、架空データのみを登録。ShiftDetailModel::openShift は既存の結果表示・操作履歴を使用し、ShiftPublication が同じDB接続で公開フラグ、対象抽出、採番、通知INSERTを処理。スキーマ単位の GET_LOCK をトランザクション開始前に取得し、コミットまたはロールバック後に解放する。通知作成はFIXIEのみ。複数のFIXIEインスタンスを使う場合は同じDB書き込みサーバーで直列化されることを配備前に確認する。MariaDB 11.8.9 と PHP 8.3.6 の `FIXIE_NOTIFICATION_TEST_PORT=8346 php vendor/bin/phpunit --no-coverage` は12件・141アサーション成功。FEAT-003のPRに依存。Personalの現行appに通知処理がなく実アプリ間結合は未実施。

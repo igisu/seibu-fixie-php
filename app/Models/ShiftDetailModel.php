@@ -15,6 +15,7 @@ use App\Models\Data\MStaffRequestModel;
 use App\Models\Data\TShiftResourceModel;
 use App\Models\Data\TShiftSettingsModel;
 use App\Models\Data\TShiftModel;
+use App\Models\Data\ShiftPublication;
 use App\Models\Data\TShiftStaffModel;
 use DateTime;
 
@@ -1010,44 +1011,13 @@ class ShiftDetailModel extends BaseModel
 	public function openShift($loginStaff): bool
 	{
 
-		$now = new DateTime();
-		$ymd = $now->format('Y-m-d H:i:s');
-
-
-		//トランザクション開始
-		$this->db->transStart();
-
-		$tShiftModel = new TShiftModel();
-
-		$where = [
-			'shift_ym' => $this->header->shift_ym,
-			'shift_type_cd' => $this->header->shift_type_cd,
-		];
-
-		$shiftList = $tShiftModel->list($where);
-
-		foreach ($shiftList as $v) {
-			// 公開FLGをONにしたデータのみ更新日時を書き換えたいので、ここでは更新日時を書き換えない
-			$v->open_flg = 0;
-			$tShiftModel->edit($v);
-		}
-
-
-		//次に現在の年月、シフトタイプ、リビジョンを持っているシフトのopenFlgを1に変更
-		$tShift = new TShift();
-		$tShift->fill($this->header);
-
-		$tShift->open_flg = 1;
-		$tShift->last_modify = $ymd;
-		$tShift->last_modify_user = $loginStaff->staff_name;
-
-		$tShiftModel->edit($tShift);
-
-
-		//トランザクション終了
-		$this->db->transComplete();
-
-		$result = $this->db->transStatus();
+		$result = (new ShiftPublication($this->db))->publish(
+			(string) $this->header->shift_ym,
+			(int) $this->header->shift_type_cd,
+			(int) $this->header->rev,
+			$loginStaff->staff_name,
+			(new DateTime())->format('Y-m-d H:i:s'),
+		);
 
 		//メッセージのために6桁の数値shift_ymをdatetime型にしておく。
 		$dt = uGetDateForYmString($this->header->__get('shift_ym'));
