@@ -31,7 +31,19 @@
 		.search-result {
 			$ym-border: 2px solid rgba(c.$black, 0.3);
 			.result-list {
+				// 罫線を各セルに持たせ、ヘッダの固定・解除時も一緒に描画する。
+				.table-h {
+					border-collapse: separate;
+					border-spacing: 0;
+					border-top: 0;
+				}
+
 				thead {
+					position: sticky;
+					top: var(--worktime-header-offset, 3.5rem);
+					z-index: 1;
+					background: c.$white;
+
 					tr {
 						th {
 							&.cell-staff {
@@ -54,12 +66,12 @@
 								width: 7rem;
 								border-left: $ym-border;
 								border-top: $ym-border;
-								// border-bottom: $ym-border;
+								border-bottom: $ym-border;
 							}
 							&.cell-worktime {
 								padding: 0;
 								border-left: $ym-border;
-								border-top: $ym-border;
+								border-top: 0;
 								border-bottom: $ym-border;
 
 								.wt-wrap {
