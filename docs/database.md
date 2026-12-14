@@ -11,7 +11,7 @@
 t_staff_notifications（ユーザー提示の仮型を保持）
 | カラム | 型（仮） | 内容 |
 |---|---|---|
-| notification_id | BIGINT | お知らせID（PK、AUTO_INCREMENT、ハッシュ化なし（Q-008確定）） |
+| notification_id | BIGINT | お知らせID（PK、FIXIEが最大ID＋1で採番、ハッシュ化なし） |
 | staff_no | INT | 対象スタッフID（既存m_staff.staff_noと対応） |
 | notification_type | INT | お知らせ種別（公開=1を実装値とし既存定数との競合確認） |
 | message | VARCHAR(500) | 表示メッセージ |
@@ -21,7 +21,7 @@ t_staff_notifications（ユーザー提示の仮型を保持）
 | last_modify | DATETIME | 編集日時 |
 | last_modify_user | VARCHAR(50) | 編集者 |
 ## 3. 識別・索引・対象抽出
-新定義は関連データIDを持たない。t_shiftへの単一キー追加や通知テーブルへの関連キー追加は行わない。通知1件はnotification_idで識別する。BIGINT AUTO_INCREMENTの連番を維持する（Q-008確定）。ハッシュ化・UUID追加なし。本人staff_noと組み合わせて認可。ブラウザへはIDを十進文字列として渡し精度喪失を防ぐ。staff_no, read_at, create_dateの索引を候補とする。通知行だけから公開リビジョンを確実に識別・重複判定することはできない。公開対象の状態判定と同一トランザクション内の排他で同一操作の重複を防ぐ。別rev公開・実際の再公開は新規INSERT、以前の通知は保持。対象はt_shift_staffの公開年月・タイプ・revに一致し、m_staffをstaff_noでINNER JOINしてm_staff.disabled_flg=0となるDISTINCT staff_no。無効・マスタ不在は除外（Q-009確定）。messageを一意キーとして扱わない。最終DDL・型・NULL・索引は実DBと照合する。
+新定義は関連データIDを持たない。t_shiftへの単一キー追加や通知テーブルへの関連キー追加は行わない。通知1件はnotification_idで識別する。符号付きBIGINTを使い、空なら1、それ以外は現在の最大ID＋1をFIXIEで割り当てる。異なる公開対象も含め、採番からコミットまでを共通DBの排他で直列化する。ハッシュ化・UUID追加なし。本人staff_noと組み合わせて認可。ブラウザへはIDを十進文字列として渡し精度喪失を防ぐ。staff_no, read_at, create_dateの索引を候補とする。通知行だけから公開リビジョンを確実に識別・重複判定することはできない。公開対象の状態判定と同一トランザクション内の排他で同一操作の重複を防ぐ。別rev公開・実際の再公開は新規INSERT、以前の通知は保持。対象はt_shift_staffの公開年月・タイプ・revに一致し、m_staffをstaff_noでINNER JOINしてm_staff.disabled_flg=0となるDISTINCT staff_no。無効・マスタ不在は除外（Q-009確定）。messageを一意キーとして扱わない。最終DDL・型・NULL・索引は実DBと照合する。
 ## 4. 読み書きの範囲
 FIXIEのみDDLの管理元。公開処理でINSERT。パーソナルはSELECT（ログイン本人のstaff_no、read_at IS NULLを条件）とUPDATE（notification_id、ログイン本人のstaff_no、read_at IS NULLを条件）だけ。公開時はmessageを500文字以内とし、指定文言 `YYYY年MM月 シフトタイプ「○○」のシフトが新規公開されました`（MMは2桁、半角空白、句点なし、タイプ名を「」で囲む）をサーバー側で生成。初回・再公開とも同文言。read_at=NULL、create_date/create_userを同一現在日時・公開者のログインstaff_nameに設定。last_modify/last_modify_userの初期値は登録時と同じ（Q-002確定）。HOMEは通常表示時にSELECT、確認ボタン押下だけ非同期POSTでUPDATE。公開・INSERTは既存処理を維持。確認時はread_atとlast_modifyを同一時刻、last_modify_userを本人のログインstaff_nameに設定する。create_date/create_userは変更しない。操作者名の50文字制限も確認する。既読再操作は日時を上書きしない。HTMLに表示する値はエスケープ。
 ## 5. トランザクション・移行
