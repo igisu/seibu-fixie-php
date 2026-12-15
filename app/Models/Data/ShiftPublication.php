@@ -10,9 +10,7 @@ final class ShiftPublication
 {
     private const SHIFT_PUBLISHED = 1;
 
-    public function __construct(private BaseConnection $db)
-    {
-    }
+    public function __construct(private BaseConnection $db) {}
 
     public function publish(string $month, int $type, int $revision, string $actor, string $timestamp): bool
     {
@@ -68,7 +66,7 @@ final class ShiftPublication
                 );
 
                 $message = substr($month, 0, 4) . '年' . substr($month, 4, 2)
-                    . '月 シフトタイプ「' . $shiftType->shift_type_name . '」のシフトが新規公開されました';
+                    . '月 業務グループ「' . $shiftType->shift_type_name . '」のシフトが新規公開されました';
                 $this->notifyStaff($month, $type, $revision, $message, $actor, $timestamp);
             }
 
@@ -79,7 +77,10 @@ final class ShiftPublication
             return true;
         } catch (Throwable $error) {
             log_message('error', 'Shift publication failed (month={month}, type={type}, revision={revision}, error={error})', [
-                'month' => $month, 'type' => $type, 'revision' => $revision, 'error' => $error::class,
+                'month' => $month,
+                'type' => $type,
+                'revision' => $revision,
+                'error' => $error::class,
             ]);
             return false;
         } finally {
@@ -87,8 +88,10 @@ final class ShiftPublication
                 if ($transaction && !$this->db->transRollback()) {
                     throw new RuntimeException('Publication rollback failed');
                 }
-                if ($lock !== null
-                    && (int) $this->query('SELECT RELEASE_LOCK(?) AS released', [$lock])->getRow()->released !== 1) {
+                if (
+                    $lock !== null
+                    && (int) $this->query('SELECT RELEASE_LOCK(?) AS released', [$lock])->getRow()->released !== 1
+                ) {
                     throw new RuntimeException('Notification lock release failed');
                 }
             } catch (Throwable) {

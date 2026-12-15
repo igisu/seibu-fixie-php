@@ -22,7 +22,7 @@ class StaffAbilityList extends MShiftType
 	}
 
 	/**
-	 * 能力を追加可能かどうか
+	 * 業務を追加可能かどうか
 	 *
 	 * @return boolean
 	 */
@@ -34,7 +34,7 @@ class StaffAbilityList extends MShiftType
 		}
 
 		//モードシングルの場合
-		//1つでも能力が設定されていれば不可
+		//1つでも業務が設定されていれば不可
 		foreach ($this->abilityList as $v) {
 			if ($v->isSetting()) {
 				return false;

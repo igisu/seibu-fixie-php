@@ -113,7 +113,7 @@ class ShiftNeedAbility extends BaseEntity
 			$this->needStaff[$data->staff_no]->setResult($data);
 		}
 
-		//必要リソースに実績PTを加算していく
+		//必要人数に実績PTを加算していく
 		$day = $data->getTargetDay();
 		if (array_key_exists($day, $this->needResource)) {
 			$this->needResource[$day]->result_pt += $data->ability_pt;
@@ -164,24 +164,24 @@ class ShiftNeedAbility extends BaseEntity
 	}
 
 	/**
-	 * 削除を考慮したシフトタイプ名を取得する
+	 * 削除を考慮した業務グループ名を取得する
 	 *
 	 * @return string
 	 */
 	public function getAbilityName(): string
 	{
-		return $this->ability_name ? $this->ability_name : '（削除された能力）';
+		return $this->ability_name ? $this->ability_name : '（削除された業務）';
 	}
 
 	/**
-	 * 削除を考慮したシフトタイプ略称を取得する
+	 * 削除を考慮した業務グループ略称を取得する
 	 *
 	 * @return string
 	 */
 	public function getAbilityNameAbbr(): string
 	{
 		if (!$this->ability_name) {
-			return '（削除された能力）';
+			return '（削除された業務）';
 		} else if (!$this->ability_name_abbr) {
 			return '（略称未設定）';
 		}

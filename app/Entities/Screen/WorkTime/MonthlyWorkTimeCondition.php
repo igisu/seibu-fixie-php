@@ -72,7 +72,7 @@ class MonthlyWorkTimeCondition extends BaseConditionEntity
 		// 	$this->sort = $condition['sort'];
 		// }
 
-		// シフトタイプ
+		// 業務グループ
 		if (isset($condition['shifttype']) && is_numeric($condition['shifttype'])) {
 			// var_dump($condition);
 			// die;
@@ -111,7 +111,7 @@ class MonthlyWorkTimeCondition extends BaseConditionEntity
 	}
 
 	/**
-	 * シフトタイプCDを取得
+	 * 業務グループCDを取得
 	 */
 	public function getShiftTypeCD()
 	{

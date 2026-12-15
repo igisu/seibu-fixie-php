@@ -21,13 +21,13 @@ $abilityList = $page['abilityList'];
             <a class="nav-link" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力設定</a>
+            <a class="nav-link active" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">業務設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/holiday/' . $row->staff_no) ?>">希望休設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト設定</a>
+            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">業務grp設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/affinity/' . $row->staff_no) ?>">相性設定</a>
@@ -36,11 +36,11 @@ $abilityList = $page['abilityList'];
    </div>
 
    <div>
-      <h2 class="block-title">能力を設定してください</h2>
+      <h2 class="block-title">担当可能業務を設定してください</h2>
       <p>
          100PT = 1人分で設定を行ってください。<br>
-         シングルタイプは、<strong class="text-danger">1つのシフトで設定可能な能力は1つのみ</strong>です。<br>
-         マルチタイプは、<strong class="text-danger">1つのシフトで複数の能力を設定可能</strong>です。
+         シングルモードの業務グループでは、<strong class="text-danger">1つのシフト表で設定可能な業務が1つだけ</strong>です。<br>
+         マルチモードの業務グループでは、<strong class="text-danger">1つのシフト表で複数の業務を設定可能</strong>です。
       </p>
 
       <div class="shift-types">
@@ -62,8 +62,8 @@ $abilityList = $page['abilityList'];
                <table class="table-in-card-h table-add-ability">
                   <thead>
                      <tr>
-                        <th class="cell-ability-name">能力名</th>
-                        <th class="cell-ability-pt">能力値</th>
+                        <th class="cell-ability-name">業務名</th>
+                        <th class="cell-ability-pt">WPD</th>
                         <th class="cell-priority <?= ($st->assign_method == 1) ? 'disabled' : ''; ?>">優先順</th>
                         <th class="cell-assign-rate <?= ($st->assign_method == 0) ? 'disabled' : ''; ?>">割当比率</th>
                         <th class="cell-min-assign-count <?= ($st->assign_method == 0) ? 'disabled' : ''; ?>">希望割当回数</th>
@@ -125,7 +125,7 @@ $abilityList = $page['abilityList'];
                   </tbody>
                </table>
                <div class="shift-info">
-                  能力数 <?= count($st->abilityList); ?>
+                  業務数 <?= count($st->abilityList); ?>
                </div>
             </div>
 
@@ -142,13 +142,13 @@ $abilityList = $page['abilityList'];
             <form class="form-staff-list" method="post" action="<?= site_url('staff/ability/setting') ?>">
                <input type="hidden" name="replace-data" id="replace-data">
                <div class="modal-header">
-                  <h1 class="modal-title fs-5">能力の設定</h1>
+                  <h1 class="modal-title fs-5">担当可能業務の設定</h1>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div id="modal-flex">
                   <div id="ability">
                      <div class="modal-body">
-                        選択したシフト能力の設定を行ってください。
+                        選択した業務の設定を行ってください。
                         <?= csrf_field() ?>
                         <input type="hidden" name="staff_no" value="<?= $row->staff_no; ?>">
                         <input type="hidden" name="mode" id="modal-input-mode">
@@ -156,21 +156,21 @@ $abilityList = $page['abilityList'];
                      <table class="table-in-modal table-input table-input-ability">
                         <tbody>
                            <tr>
-                              <th>シフトタイプ</th>
+                              <th>業務グループ</th>
                               <td>
                                  <span class="modal-label" id="modal-shift-type"></span>
                                  <input type="hidden" name="shift_type_cd" id="modal-shift-type-cd">
                               </td>
                            </tr>
                            <tr>
-                              <th>能力名</th>
+                              <th>業務名</th>
                               <td>
                                  <span class="modal-label" id="modal-ability"></span>
                                  <input type="hidden" name="ability_cd" id="modal-ability-cd">
                               </td>
                            </tr>
                            <tr>
-                              <th>能力値</th>
+                              <th>WPD</th>
                               <td>
                                  <div class="input-group input-group-sm input-group-ability-pt">
                                     <input
@@ -258,28 +258,28 @@ $abilityList = $page['abilityList'];
       <div class="modal-dialog">
          <div class="modal-content">
             <div class="modal-header">
-               <h1 class="modal-title fs-5">能力の削除</h1>
+               <h1 class="modal-title fs-5">担当可能業務の削除</h1>
                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-               下記の能力を削除しますか？
+               下記の業務を削除しますか？
             </div>
             <table class="table-in-modal table-input table-delete-ability">
                <tbody>
                   <tr>
-                     <th>シフトタイプ</th>
+                     <th>業務グループ</th>
                      <td>
                         <span class="modal-label" id="delete-shift-type"></span>
                      </td>
                   </tr>
                   <tr>
-                     <th>能力名</th>
+                     <th>業務名</th>
                      <td>
                         <span class="modal-label" id="delete-ability"></span>
                      </td>
                   </tr>
                   <tr>
-                     <th>能力値</th>
+                     <th>WPD</th>
                      <td>
                         <span class="modal-label" id="delete-ability-pt"></span> PT
                      </td>
@@ -514,7 +514,7 @@ $abilityList = $page['abilityList'];
       }
    }
 
-   <?php //能力値のバリデーション 
+   <?php //WPDのバリデーション 
    ?>
    abilityPt.addEventListener('input', () => {
       removeHeadZero(abilityPt);
@@ -603,7 +603,7 @@ $abilityList = $page['abilityList'];
 
             const tableLabel = document.createElement('div');
             tableLabel.classList.add('table-label');
-            tableLabel.textContent = "この能力に割り当てられたスタッフ一覧";
+            tableLabel.textContent = "この業務の担当スタッフ一覧";
             staffList.appendChild(tableLabel);
 
             //スタッフ一覧表示用のテーブルを作成
@@ -678,19 +678,19 @@ $abilityList = $page['abilityList'];
       replaceData.value = '';
       btnSubmit.disabled = false;
 
-      //シフトタイプ
+      //業務グループ
       shiftName.textContent = this.data.shiftName;
 
-      //シフトタイプCD
+      //業務グループCD
       shiftCd.value = this.data.shiftCd;
 
-      //能力名
+      //業務名
       abilityName.textContent = this.data.abilityName;
 
-      //能力CD
+      //業務CD
       abilityCd.value = this.data.abilityCd;
 
-      //能力値
+      //WPD
       abilityPt.value = this.data.abilityPt;
       hiddenAbilityPt.value = this.data.abilityPt;
       if (this.data.assignMethod == 0) {
@@ -937,23 +937,23 @@ $abilityList = $page['abilityList'];
    //削除モーダルのオープン時
    deleteModal.addEventListener('show.bs.modal', function() {
 
-      //シフトタイプ
+      //業務グループ
       const shiftName = document.getElementById('delete-shift-type');
       shiftName.textContent = this.data.shiftName;
 
-      //シフトタイプCD
+      //業務グループCD
       const shiftCd = document.getElementById('delete-shift-type-cd');
       shiftCd.value = this.data.shiftCd;
 
-      //能力名
+      //業務名
       const abilityName = document.getElementById('delete-ability');
       abilityName.textContent = this.data.abilityName;
 
-      //能力CD
+      //業務CD
       const abilityCd = document.getElementById('delete-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
-      //能力値
+      //WPD
       const abilityPt = document.getElementById('delete-ability-pt');
       abilityPt.textContent = this.data.abilityPt;
 

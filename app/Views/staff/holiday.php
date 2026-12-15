@@ -27,13 +27,13 @@ $holidayDeclineList = $page['holidayDeclineList'];
             <a class="nav-link" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">業務設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link active" href="<?= site_url('staff/holiday/' . $row->staff_no) ?>">希望休設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト設定</a>
+            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">業務grp設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/affinity/' . $row->staff_no) ?>">相性設定</a>

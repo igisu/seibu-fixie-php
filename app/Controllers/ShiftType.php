@@ -21,14 +21,14 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * シフトタイプ一覧
+    * 業務グループ一覧
     *
     * @return string
     */
    public function index(): string
    {
       //タイトル
-      $this->viewModel->setPageTitle('シフトタイプ一覧');
+      $this->viewModel->setPageTitle('業務グループ一覧');
 
       $shiftTypeListModel = new ShiftTypeListModel();
 
@@ -55,14 +55,14 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * シフトタイプ登録
+    * 業務グループ登録
     *
     * @return string|RedirectResponse
     */
    public function add(): string|RedirectResponse
    {
       //タイトル
-      $this->viewModel->setPageTitle('シフトタイプ登録');
+      $this->viewModel->setPageTitle('業務グループ登録');
 
       //対応モデル読込
       $shiftTypeModel = new ShiftTypeModel($this->viewModel->getLoginStaff());
@@ -105,13 +105,13 @@ class ShiftType extends BaseLoggedin
       $this->viewModel->setPage($page);
 
       //戻り先
-      $this->viewModel->setBackUrl('shifttype', 'シフトタイプ一覧');
+      $this->viewModel->setBackUrl('shifttype', '業務グループ一覧');
 
       return view('shifttype/add', ['view' => $this->viewModel]);
    }
 
    /**
-    * シフトタイプ詳細
+    * 業務グループ詳細
     *
     * @param integer $shiftTypeCD
     * @return string|RedirectResponse
@@ -136,16 +136,16 @@ class ShiftType extends BaseLoggedin
       $this->viewModel->setPage($page);
 
       //タイトル
-      $this->viewModel->setPageTitle('シフトタイプ詳細', $shiftType->shift_type_name);
+      $this->viewModel->setPageTitle('業務グループ詳細', $shiftType->shift_type_name);
 
       //戻り先
-      $this->viewModel->setBackUrl('shifttype', 'シフトタイプ一覧');
+      $this->viewModel->setBackUrl('shifttype', '業務グループ一覧');
 
       return view('shifttype/detail', ['view' => $this->viewModel]);
    }
 
    /**
-    * シフトタイプ編集
+    * 業務グループ編集
     *
     * @param integer $shiftTypeCD
     * @return string|RedirectResponse
@@ -199,16 +199,16 @@ class ShiftType extends BaseLoggedin
       $this->viewModel->setPage($page);
 
       //タイトル
-      $this->viewModel->setPageTitle('シフトタイプ編集', $shiftType->shift_type_name);
+      $this->viewModel->setPageTitle('業務グループ編集', $shiftType->shift_type_name);
 
       //戻り先
-      $this->viewModel->setBackUrl('shifttype', 'シフトタイプ一覧');
+      $this->viewModel->setBackUrl('shifttype', '業務グループ一覧');
 
       return view('shifttype/edit', ['view' => $this->viewModel]);
    }
 
    /**
-    * シフトタイプ削除
+    * 業務グループ削除
     *
     * @return RedirectResponse
     */
@@ -243,7 +243,7 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * シフト能力設定
+    * 業務設定
     *
     * @param integer $shiftTypeCD
     * @return string|RedirectResponse
@@ -267,16 +267,16 @@ class ShiftType extends BaseLoggedin
       $this->viewModel->setPage($page);
 
       //タイトル
-      $this->viewModel->setPageTitle('シフト能力設定', $shiftType->shift_type_name);
+      $this->viewModel->setPageTitle('業務設定', $shiftType->shift_type_name);
 
       //戻り先
-      $this->viewModel->setBackUrl('shifttype', 'シフトタイプ一覧');
+      $this->viewModel->setBackUrl('shifttype', '業務グループ一覧');
 
       return view('shifttype/ability', ['view' => $this->viewModel]);
    }
 
    /**
-    * 能力登録
+    * 業務登録
     *
     * @return RedirectResponse
     */
@@ -307,7 +307,7 @@ class ShiftType extends BaseLoggedin
          return redirect()->to('shifttype');
       }
 
-      //対象シフトタイプ
+      //対象業務グループ
       $shiftType = $shiftTypeModel->getShiftType();
 
       //追加実行
@@ -324,7 +324,7 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * 能力編集
+    * 業務編集
     *
     * @return RedirectResponse
     */
@@ -356,7 +356,7 @@ class ShiftType extends BaseLoggedin
          return redirect()->to('shifttype');
       }
 
-      //対象シフトタイプ
+      //対象業務グループ
       $shiftType = $shiftTypeModel->getShiftType();
 
       //更新実行
@@ -373,7 +373,7 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * 能力削除
+    * 業務削除
     *
     * @return RedirectResponse
     */
@@ -405,7 +405,7 @@ class ShiftType extends BaseLoggedin
          return redirect()->to('shifttype');
       }
 
-      //対象シフトタイプ
+      //対象業務グループ
       $shiftType = $shiftTypeModel->getShiftType();
 
       //削除実行
@@ -422,7 +422,7 @@ class ShiftType extends BaseLoggedin
    }
 
    /**
-    * スタッフ能力設定
+    * 担当業務設定
     *
     * @return RedirectResponse
     */
@@ -458,7 +458,7 @@ class ShiftType extends BaseLoggedin
          return redirect()->to('shifttype');
       }
 
-      //対象シフトタイプ
+      //対象業務グループ
       $shiftType = $shiftTypeModel->getShiftType();
 
       //設定処理
@@ -499,10 +499,10 @@ class ShiftType extends BaseLoggedin
       $this->viewModel->setPage($page);
 
       //タイトル
-      $this->viewModel->setPageTitle('シフトリソース設定', $shiftType->shift_type_name);
+      $this->viewModel->setPageTitle('必要人数設定', $shiftType->shift_type_name);
 
       //戻り先
-      $this->viewModel->setBackUrl('shifttype', 'シフトタイプ一覧');
+      $this->viewModel->setBackUrl('shifttype', '業務グループ一覧');
 
       return view('shifttype/resource', ['view' => $this->viewModel]);
    }
@@ -540,7 +540,7 @@ class ShiftType extends BaseLoggedin
          return redirect()->to('shifttype');
       }
 
-      //対象シフトタイプ
+      //対象業務グループ
       $shiftType = $shiftTypeModel->getShiftType();
 
       //追加実行

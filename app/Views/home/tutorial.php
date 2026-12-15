@@ -19,8 +19,8 @@ $isStaffAbility = $page['isStaffAbility'];
 	<?php if (!$isShift): ?>
 
 		<div class="alert alert-warning">
-			シフトタイプは1つ以上必要です。<br>
-			まずは、<a href="<?= site_url('shifttype/add') ?>">シフト登録</a>を行ってください。
+			業務グループは1つ以上必要です。<br>
+			まずは、<a href="<?= site_url('shifttype/add') ?>">シフト表登録</a>を行ってください。
 		</div>
 
 	<?php else: ?>
@@ -28,8 +28,8 @@ $isStaffAbility = $page['isStaffAbility'];
 		<?php if (!$isShiftAbility): ?>
 
 			<div class="alert alert-warning">
-				シフトには<strong>必要能力</strong>が必要です。<br>
-				<a href="<?= site_url('shifttype') ?>">シフト設定</a>からシフトを選択し、必要能力を追加してください。
+				シフトには<strong>必要業務</strong>が必要です。<br>
+				<a href="<?= site_url('shifttype') ?>">シフト設定</a>からシフトを選択し、必要業務を追加してください。
 			</div>
 
 		<?php endif; ?>
@@ -37,7 +37,7 @@ $isStaffAbility = $page['isStaffAbility'];
 		<?php if (!$isShiftResource): ?>
 
 			<div class="alert alert-warning">
-				シフト能力に必要な<strong>リソース設定</strong>が必要です。<br>
+				業務に必要な<strong>人数の設定</strong>が必要です。<br>
 				<a href="<?= site_url('shifttype') ?>">シフト設定</a>からシフトを選択し、設定を行ってください。
 			</div>
 
@@ -46,8 +46,8 @@ $isStaffAbility = $page['isStaffAbility'];
 		<?php if (!$isStaffAbility): ?>
 
 			<div class="alert alert-warning">
-				スタッフには<strong>シフト能力</strong>が必要です。<br>
-				<a href="<?= site_url('staff') ?>">スタッフ設定</a>からスタッフを選択し、能力を追加してください。
+				スタッフには<strong>業務</strong>が必要です。<br>
+				<a href="<?= site_url('staff') ?>">スタッフ設定</a>からスタッフを選択し、業務を追加してください。
 			</div>
 
 		<?php endif; ?>

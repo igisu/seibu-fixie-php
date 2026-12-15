@@ -10,7 +10,7 @@ $needStaffList = $page['needStaffList'];
 ?>
 
 <article id="report-staff">
-	<p class="annotation">公開されたシフトだけがサマリに反映されます。</p>
+	<p class="annotation">公開されたシフト表だけがサマリに反映されます。</p>
 
 	<div class="pb-3">
 		<ul class="nav nav-tabs justify-content-center">

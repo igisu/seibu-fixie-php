@@ -7,7 +7,7 @@ use App\Models\BaseModel;
 use CodeIgniter\Database\BaseBuilder;
 
 /**
- * シフトタイプ能力マスタ
+ * 業務グループ業務マスタ
  */
 class MShiftAbilityModel extends BaseModel
 {
@@ -21,7 +21,7 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力リストを取得する
+	 * 業務グループ業務リストを取得する
 	 *
 	 * @param array $where 条件
 	 * @param integer|null $limit 取得件数
@@ -78,7 +78,7 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力を1件取得する
+	 * 業務グループ業務を1件取得する
 	 *
 	 * @param array $where 条件
 	 * @return MShiftAbility|null
@@ -106,9 +106,9 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力を追加する
+	 * 業務グループ業務を追加する
 	 *
-	 * @param MShiftAbility $shiftAbility 追加するシフトタイプ能力
+	 * @param MShiftAbility $shiftAbility 追加する業務グループ業務
 	 * @return boolean
 	 */
 	public function add(MShiftAbility $shiftAbility): bool
@@ -127,14 +127,14 @@ class MShiftAbilityModel extends BaseModel
 			//最大+1
 			$shiftAbility->ability_cd = $row->ability_cd + 1;
 		} else {
-			//能力がなければ1から
+			//業務がなければ1から
 			$shiftAbility->ability_cd = 1;
 		}
 
 		//予定勤務時間が空の場合はNULLにする
 		$shiftAbility->planned_working_time = $shiftAbility->planned_working_time === '' ? null : $shiftAbility->planned_working_time;
 
-		//表示順がなければ能力CD
+		//表示順がなければ業務CD
 		$shiftAbility->sort = is_numeric($shiftAbility->sort) && $shiftAbility->sort > 0 ? $shiftAbility->sort : $shiftAbility->ability_cd;
 
 		//登録
@@ -146,14 +146,14 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力を編集する
+	 * 業務グループ業務を編集する
 	 *
-	 * @param MShiftAbility $shiftAbility 編集対象シフトタイプ能力
+	 * @param MShiftAbility $shiftAbility 編集対象業務グループ業務
 	 * @return boolean
 	 */
 	public function edit(MShiftAbility $shiftAbility): bool
 	{
-		//表示順がなければ能力CD
+		//表示順がなければ業務CD
 		$shiftAbility->sort = is_numeric($shiftAbility->sort) && $shiftAbility->sort > 0 ? $shiftAbility->sort : $shiftAbility->ability_cd;
 
 		//予定勤務時間が空の場合はNULLにする
@@ -169,9 +169,9 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力を1件削除する
+	 * 業務グループ業務を1件削除する
 	 *
-	 * @param MShiftAbility $shiftAbility 削除対象シフトタイプ能力
+	 * @param MShiftAbility $shiftAbility 削除対象業務グループ業務
 	 * @return boolean
 	 */
 	public function remove(MShiftAbility $shiftAbility): bool
@@ -183,7 +183,7 @@ class MShiftAbilityModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ能力を複数削除する
+	 * 業務グループ業務を複数削除する
 	 *
 	 * @param array $where
 	 * @return boolean

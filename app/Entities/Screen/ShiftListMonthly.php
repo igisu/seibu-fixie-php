@@ -37,7 +37,7 @@ class ShiftListMonthly extends BaseEntity
 	}
 
 	/**
-	 * シフトタイプリストを返却
+	 * 業務グループリストを返却
 	 *
 	 * @return array
 	 */
@@ -47,7 +47,7 @@ class ShiftListMonthly extends BaseEntity
 	}
 
 	/**
-	 * シフトタイプを追加する
+	 * 業務グループを追加する
 	 *
 	 * @param ShiftList $shiftList
 	 * @return void

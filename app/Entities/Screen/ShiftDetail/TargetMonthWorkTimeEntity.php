@@ -57,7 +57,7 @@ class TargetMonthWorkTimeEntity extends BaseEntity
    public bool $is_planned_over = false;
 
    /**
-    * 他シフトタイプの予定勤務時間が超過しているか
+    * 他業務グループの予定勤務時間が超過しているか
     */
    public bool $is_other_planned_over = false;
 
@@ -298,7 +298,7 @@ class TargetMonthWorkTimeEntity extends BaseEntity
 
                if ((int)$target->shift_type_cd == $this->shift_type_cd) {
 
-                  // 対象シフトタイプには週別の予定勤務時間に加算(今日の実働があれば予定としては計上しないで0を加算)
+                  // 対象業務グループには週別の予定勤務時間に加算(今日の実働があれば予定としては計上しないで0を加算)
                   // $plannedWorktime = ($this->getTodayWorkExist($target)) ? 0 : $v->setPlannedData($target);
                   $v->setPlannedData($plannedWorktime);
 
@@ -309,7 +309,7 @@ class TargetMonthWorkTimeEntity extends BaseEntity
                   $this->planned_work_time = uTimeAddition($this->planned_work_time, $plannedWorktime);
                } else {
 
-                  // 対象シフトタイプ以外であれば他シフト予定勤務時間に加算
+                  // 対象業務グループ以外であれば他シフト予定勤務時間に加算
                   // $plannedWorktime = ($this->getTodayWorkExist($target)) ? 0 : $v->setOtherPlannedData($target);
                   $v->setOtherPlannedData($plannedWorktime);
                   // 既にtrueになっていれば書き換えないでtrueのまま(1週でも超過していたらtrueにする)

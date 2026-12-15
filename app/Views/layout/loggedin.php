@@ -44,13 +44,13 @@
                 <nav>
                     <ul class="nav">
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('shift/add'); ?>">シフト登録</a>
+                            <a class="nav-link" href="<?= site_url('shift/add'); ?>">シフト表登録</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">シフト管理</a>
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">シフト表管理</a>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <a class="dropdown-item" href="<?= site_url('shift'); ?>">シフト一覧</a>
+                                    <a class="dropdown-item" href="<?= site_url('shift'); ?>">シフト表一覧</a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item" href="<?= site_url('worktime'); ?>">月別勤務時間一覧</a>
@@ -64,7 +64,7 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">設定</a>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <a class="dropdown-item" href="<?= site_url('shifttype'); ?>">シフトタイプ設定</a>
+                                    <a class="dropdown-item" href="<?= site_url('shifttype'); ?>">業務グループ設定</a>
                                 </li>
                                 <li>
                                     <a class="dropdown-item" href="<?= site_url('staff'); ?>">スタッフ設定</a>
@@ -153,7 +153,7 @@
             </div>
             <div class="footer-sitename">
                 <h1>フィクシー</h1>
-                <span>シフト自動生成システム</span>
+                <span>シフト表自動生成システム</span>
             </div>
         </div>
 

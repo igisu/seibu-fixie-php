@@ -17,7 +17,7 @@ $overworkedStaffs = $page['overworkedStaffs'];
 	<div class="block-home">
 
 		<div class="block-summary-shift">
-			<h2 class="block-title">シフト登録サマリー</h2>
+			<h2 class="block-title">シフト表登録サマリー</h2>
 
 			<div class="shift-summary-list">
 
@@ -29,16 +29,16 @@ $overworkedStaffs = $page['overworkedStaffs'];
 							<span>
 								<a
 									href="<?= (!$type->hasLatestShift()) ? '#' : site_url('shift/detail/' . $type->getLatestShift()->shift_ym . '/' . $type->getLatestShift()->shift_type_cd . '/' . $type->getLatestShift()->rev); ?>"
-									class="btn btn-sm btn-dark <?= (!$type->hasLatestShift()) ? 'disabled' : ''; ?>">最新シフト</a>
+									class="btn btn-sm btn-dark <?= (!$type->hasLatestShift()) ? 'disabled' : ''; ?>">最新シフト表</a>
 								<a
 									href="<?= site_url('shift/add/' . $type->shift_type_cd); ?>"
-									class="btn btn-sm btn-primary <?= ($type->getStaffCount() < 1) ? 'disabled' : ''; ?>">シフト登録</a>
+									class="btn btn-sm btn-primary <?= ($type->getStaffCount() < 1) ? 'disabled' : ''; ?>">シフト表登録</a>
 							</span>
 						</div>
 						<table class="table-need-resource">
 							<thead>
 								<tr>
-									<th class="cell-name">能力名</th>
+									<th class="cell-name">業務名</th>
 									<th class="cell-res">平日</th>
 									<th class="cell-res">土</th>
 									<th class="cell-res">日・祝</th>
@@ -108,7 +108,7 @@ $overworkedStaffs = $page['overworkedStaffs'];
 		</div>
 
 		<div class="block-nearly-shift">
-			<h2 class="block-title">直近の公開済シフト</h2>
+			<h2 class="block-title">直近の公開済シフト表</h2>
 			<div class="shift-list">
 
 				<?php if ($shiftList) : ?>
@@ -122,7 +122,7 @@ $overworkedStaffs = $page['overworkedStaffs'];
 							<table class="table-shift-monthly">
 								<thead>
 									<tr>
-										<th class="cell-name">シフトタイプ名</th>
+										<th class="cell-name">業務グループ名</th>
 										<th class="cell-rev">リビジョン</th>
 										<th class="cell-rate">作成率</th>
 										<?php /*
@@ -175,7 +175,7 @@ $overworkedStaffs = $page['overworkedStaffs'];
 			</div>
 
 			<div class="block-overwork">
-				<h2 class="block-title">直近シフトで勤務時間が超過しているスタッフ</h2>
+				<h2 class="block-title">直近のシフト表で勤務時間が超過しているスタッフ</h2>
 				<div class="staff-list">
 
 					<?php if ($overworkedStaffs) : ?>
@@ -221,7 +221,7 @@ $overworkedStaffs = $page['overworkedStaffs'];
 					<?php else: ?>
 
 						<div class="alert alert-warning">
-							直近シフトに超過勤務スタッフは存在しません
+							直近のシフト表に超過勤務スタッフは存在しません
 						</div>
 
 					<?php endif; ?>

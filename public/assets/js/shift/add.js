@@ -47,7 +47,7 @@ const app = createApp({
 			maxRev: 0,
 			assign_method: null,
 
-			// シフト名
+			// シフト表名
 			shiftName: null,
 
 			// 既存データは省略
@@ -408,11 +408,11 @@ const app = createApp({
 			this.setDefaultYm();
 		}
 
-		// シフトタイプCDは編集またはダッシュボードからの新規で指定される
+		// 業務グループCDは編集またはダッシュボードからの新規で指定される
 		this.selectedTypeCD =
 			typeof TARGET_TYPE != "undefined" ? TARGET_TYPE : "";
 
-		// シフトタイプが指定されていればリソースを取得
+		// 業務グループが指定されていればリソースを取得
 		if (this.selectedTypeCD) this.getResource();
 	},
 
@@ -520,7 +520,7 @@ const app = createApp({
 					require_resource: v.shift[d - 1].require_resource,
 				};
 
-				// 能力ごとの必要数を配列に詰める
+				// 業務ごとの必要数を配列に詰める
 				this.changeResourceModal.resourceList.push(resource);
 			});
 
@@ -553,7 +553,7 @@ const app = createApp({
 								// 対象日
 								let date = _this.getFormatDate(s.target_date.date);
 
-								// 能力PT増減
+								// 業務PT増減
 								_this.setAbilityPt(
 									v.ability_cd,
 									date,
@@ -621,7 +621,7 @@ const app = createApp({
 			// 対象日
 			let date = this.getFormatDate(cell.target_date.date);
 
-			// 能力PT増減
+			// 業務PT増減
 			this.setAbilityPt(
 				staff.ability_cd,
 				date,
@@ -646,7 +646,7 @@ const app = createApp({
 
 			// リソースをセット
 			resourceList.forEach((ability) => {
-				// 対象能力を取得
+				// 対象業務を取得
 				let aIndex = this.shiftResource.findIndex(
 					(v) => v.ability_cd == ability.ability_cd,
 				);
@@ -701,7 +701,7 @@ const app = createApp({
 						: rsc,
 				);
 
-				// 能力PT増減
+				// 業務PT増減
 				this.setAbilityPt(
 					staff.abilityCd,
 					this.getFormatDate(targetDate),
@@ -765,7 +765,7 @@ const app = createApp({
 								// 対象日
 								let date = _this.getFormatDate(s.target_date.date);
 
-								// 能力PT増減
+								// 業務PT増減
 								_this.setAbilityPt(
 									v.ability_cd,
 									date,
@@ -960,7 +960,7 @@ const app = createApp({
 						 * }
 						 */
 
-						// 対象能力スタッフを取得
+						// 対象業務スタッフを取得
 						let index = _this.staffResource.findIndex(
 							(v) =>
 								v.ability_cd == ai.ability_cd &&
@@ -984,7 +984,7 @@ const app = createApp({
 						// 勤務フラグを設定
 						staff.shift[dIndex].workday_flg = ai.workday_flg;
 
-						// 能力PT増減
+						// 業務PT増減
 						_this.setAbilityPt(
 							ai.ability_cd,
 							ai.target_date,
@@ -1100,17 +1100,17 @@ const app = createApp({
 		},
 
 		/**
-		 * 必要能力PT増減
+		 * 必要業務PT増減
 		 *
-		 * @param {number} aCD 能力CD
+		 * @param {number} aCD 業務CD
 		 * @param {string} date 対象日 Y-m-d
 		 * @param {boolean} wFlg 勤務日フラグ
-		 * @param {number} pt 能力PT
+		 * @param {number} pt 業務PT
 		 * @param {boolean} isClick セルクリックかどうか
 		 * @returns
 		 */
 		setAbilityPt(aCD, date, wFlg, pt, isClick) {
-			// 対象能力リソースを取得
+			// 対象業務リソースを取得
 			let aIndex = this.shiftResource.findIndex((v) => v.ability_cd == aCD);
 
 			if (aIndex < 0) return;
@@ -1284,7 +1284,7 @@ const app = createApp({
 		},
 
 		/**
-		 * 必要能力PTクリア
+		 * 必要業務PTクリア
 		 */
 		clearAbilityPt() {
 			// 入力PTクリア
@@ -1303,9 +1303,9 @@ const app = createApp({
 		},
 
 		/**
-		 * 対象能力のスタッフ数を返却
+		 * 対象業務のスタッフ数を返却
 		 *
-		 * @param {number} aCD 能力CD
+		 * @param {number} aCD 業務CD
 		 * @returns
 		 */
 		getStaffCnt(aCD) {

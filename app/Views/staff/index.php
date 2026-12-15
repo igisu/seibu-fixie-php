@@ -46,7 +46,7 @@ $list = $page['list'];
                         value="1"
                         id="input-assigned-shift-type-flg"
                         <?php if ($condition->assigned_shift_type_flg) echo 'checked'; ?>>
-                     <label class="form-check-label" for="input-assigned-shift-type-flg">担当シフトタイプに所属するスタッフのみ表示</label>
+                     <label class="form-check-label" for="input-assigned-shift-type-flg">管理対象の業務grpの業務を担当できるスタッフのみ表示</label>
                   </div>
                </td>
                <td colspan="4"></td>
@@ -110,12 +110,12 @@ $list = $page['list'];
                   <tr>
                      <th class="cell-sort">表示順</th>
                      <th class="cell-name">スタッフ名</th>
-                     <th class="cell-name-abbr">スタッフ略称</th>
+                     <th class="cell-name-abbr">スタッフ略称（印刷用）</th>
                      <th class="cell-attendance-staffno">勤怠スタッフ番号</th>
                      <th class="cell-workday">週勤務</th>
                      <th class="cell-dayoff">固定休曜日</th>
-                     <th class="cell-skip">飛び石回避</th>
-                     <th class="cell-worktimes">1日2回勤務</th>
+                     <th class="cell-skip">飛び石休日回避</th>
+                     <th class="cell-worktimes">1日2回担当</th>
                      <th class="cell-standard-working-time">週基準勤務時間</th>
                      <th class="cell-ope">操作</th>
                   </tr>

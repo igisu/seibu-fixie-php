@@ -17,9 +17,13 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
         ], '', $sql));
         try {
             $row = [
-                'staff_no' => 101, 'notification_type' => 1, 'message' => '既存のお知らせ',
-                'read_at' => '2027-01-01 10:00:00', 'create_date' => '2027-01-01 09:00:00',
-                'create_user' => '公開者', 'last_modify' => '2027-01-01 10:00:00',
+                'staff_no' => 101,
+                'notification_type' => 1,
+                'message' => '既存のお知らせ',
+                'read_at' => '2027-01-01 10:00:00',
+                'create_date' => '2027-01-01 09:00:00',
+                'create_user' => '公開者',
+                'last_modify' => '2027-01-01 10:00:00',
                 'last_modify_user' => '本人',
             ];
             $table = $db->table('t_staff_notifications');
@@ -52,12 +56,29 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
         try {
             $columns = array_column($db->query('SHOW COLUMNS FROM t_staff_notifications')->getResultArray(), null, 'Field');
             self::assertSame([
-                'notification_id', 'staff_no', 'notification_type', 'message', 'read_at',
-                'create_date', 'create_user', 'last_modify', 'last_modify_user',
+                'notification_id',
+                'staff_no',
+                'notification_type',
+                'message',
+                'read_at',
+                'create_date',
+                'create_user',
+                'last_modify',
+                'last_modify_user',
             ], array_keys($columns));
-            foreach (['notification_id' => 'bigint', 'staff_no' => 'int', 'notification_type' => 'int',
-                'message' => 'varchar(500)', 'read_at' => 'datetime', 'create_date' => 'datetime',
-                'create_user' => 'varchar(50)', 'last_modify' => 'datetime', 'last_modify_user' => 'varchar(50)'] as $name => $type) {
+            foreach (
+                [
+                    'notification_id' => 'bigint',
+                    'staff_no' => 'int',
+                    'notification_type' => 'int',
+                    'message' => 'varchar(500)',
+                    'read_at' => 'datetime',
+                    'create_date' => 'datetime',
+                    'create_user' => 'varchar(50)',
+                    'last_modify' => 'datetime',
+                    'last_modify_user' => 'varchar(50)'
+                ] as $name => $type
+            ) {
                 self::assertSame($type, preg_replace('/^(bigint|int)\(\d+\)$/', '$1', $columns[$name]['Type']));
                 self::assertSame($name === 'read_at' ? 'YES' : 'NO', $columns[$name]['Null']);
             }
@@ -71,7 +92,7 @@ final class StaffNotificationSchemaTest extends CIUnitTestCase
             $table = $db->table('t_staff_notifications');
             $data = [
                 'notification_type' => 1,
-                'message' => '2027年01月 シフトタイプ「架空」のシフトが新規公開されました',
+                'message' => '2027年01月 業務グループ「架空」のシフトが新規公開されました',
                 'create_date' => '2027-01-01 09:00:00',
                 'create_user' => '公開者',
                 'last_modify' => '2027-01-01 09:00:00',

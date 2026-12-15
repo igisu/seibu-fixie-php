@@ -37,7 +37,7 @@ $routes->get('/', 'Home::index');
 --------------------------------------------
 */
 
-//シフト一覧
+//シフト表一覧
 $routes->get('/shift', 'Shift::index');
 $routes->get('/shift/(:num)', 'Shift::index/$1');
 
@@ -54,10 +54,10 @@ $routes->get('/shift/detail/(:num)/(:num)/(:num)', 'Shift::detail/$1/$2/$3');
 //シフト印刷プレビュー（スタッフ別）
 $routes->get('/shift/print/(:num)/(:num)/(:num)', 'Shift::print/$1/$2/$3');
 
-//シフト印刷プレビュー（能力別）
+//シフト印刷プレビュー（業務別）
 $routes->get('/shift/printall/(:num)/(:num)/(:num)', 'Shift::printAll/$1/$2/$3');
 
-//シフト印刷プレビュー（各スタッフ所持能力別）
+//シフト印刷プレビュー（各スタッフ所持業務別）
 $routes->get('/shift/printability/(:num)/(:num)/(:num)', 'Shift::printAbility/$1/$2/$3');
 
 //シフト削除
@@ -114,13 +114,13 @@ $routes->match(['post', 'get'], '/staff/edit/(:num)', 'Staff::edit/$1');
 //スタッフ削除
 $routes->post('/staff/delete', 'Staff::doDelete');
 
-//スタッフ能力設定
+//担当業務設定
 $routes->get('/staff/ability/(:num)', 'Staff::ability/$1');
 
-//スタッフ能力設定（追加・編集）
+//担当業務設定（追加・編集）
 $routes->post('/staff/ability/setting', 'Staff::doAbilitySetting');
 
-//スタッフ能力設定（削除）
+//担当業務設定（削除）
 $routes->post('/staff/ability/delete', 'Staff::doAbilityDelete');
 
 //スタッフ希望休
@@ -144,7 +144,7 @@ $routes->post('/staff/holiday/deleteDecline', 'Staff::doHolidayDeleteDecline');
 //スタッフ担当シフト
 $routes->get('/staff/shift/(:num)', 'Staff::shift/$1');
 
-//スタッフ担当シフト登録
+//スタッフ担当シフト表登録
 $routes->post('/staff/shift/add', 'Staff::doShiftAdd');
 
 //スタッフ相性設定
@@ -156,38 +156,38 @@ $routes->post('/staff/affinity/add', 'Staff::doAffinityAdd');
 
 /*
 --------------------------------------------
-シフトタイプマスタ
+業務グループマスタ
 --------------------------------------------
 */
 
-//シフトタイプ一覧
+//業務グループ一覧
 $routes->get('/shifttype', 'ShiftType::index');
 
-//シフトタイプ追加
+//業務グループ追加
 $routes->match(['post', 'get'], '/shifttype/add', 'ShiftType::add');
 
-//シフトタイプ詳細
+//業務グループ詳細
 $routes->get('/shifttype/detail/(:num)', 'ShiftType::detail/$1');
 
-//シフトタイプ編集
+//業務グループ編集
 $routes->match(['post', 'get'], '/shifttype/edit/(:num)', 'ShiftType::edit/$1');
 
-//シフトタイプ削除
+//業務グループ削除
 $routes->post('/shifttype/delete', 'ShiftType::doDelete');
 
-//シフトタイプ能力設定
+//業務グループ業務設定
 $routes->get('/shifttype/ability/(:num)', 'ShiftType::ability/$1');
 
-//シフトタイプ能力設定（追加）
+//業務グループ業務設定（追加）
 $routes->post('/shifttype/ability/add', 'ShiftType::doAbilityAdd');
 
-//シフトタイプ能力設定（編集）
+//業務グループ業務設定（編集）
 $routes->post('/shifttype/ability/edit', 'ShiftType::doAbilityEdit');
 
-//シフトタイプ能力設定（削除）
+//業務グループ業務設定（削除）
 $routes->post('/shifttype/ability/delete', 'ShiftType::doAbilityDelete');
 
-//スタッフ能力設定（追加・編集）
+//担当業務設定（追加・編集）
 $routes->post('/shifttype/ability/setting', 'ShiftType::doAbilitySetting');
 
 //シフトリソース設定
@@ -256,7 +256,7 @@ $routes->post('/api/shift/load', 'ApiShift::load');
 //シフト追加・編集
 $routes->post('/api/shift/add', 'ApiShift::add');
 
-//能力に割り当てられたスタッフの一覧を取得
+//業務に割り当てられたスタッフの一覧を取得
 $routes->post('/api/staff/get', 'ApiStaff::get');
 
 //勤怠APIから実働時間一覧を取得

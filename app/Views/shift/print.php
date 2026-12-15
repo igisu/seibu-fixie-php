@@ -34,11 +34,11 @@ $staffList = $page['staffList'];
 						<tr>
 							<th>対象月</th>
 							<td><?= $header->getShiftYmFormat('Y年m月'); ?></td>
-							<th>タイプ</th>
+							<th>グループ</th>
 							<td><?= $header->shift_type_name; ?></td>
 							<th>リビジョン</th>
 							<td><?= $header->rev; ?></td>
-							<th>シフト名</th>
+							<th>シフト表名</th>
 							<td><?php echo $header->shift_name; ?></td>
 						</tr>
 					</tbody>

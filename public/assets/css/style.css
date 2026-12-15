@@ -1429,7 +1429,7 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   width: 20rem;
 }
 #staff #staff-index .serach-conditions table tr td:nth-of-type(2) {
-  width: 25rem;
+  width: 30rem;
 }
 #staff #staff-index .serach-conditions table tr td select[name=sort_key] {
   padding-right: 5rem;
@@ -2170,9 +2170,6 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 }
 #shift #shift-add .shift-calendar .table-shift-add tbody tr:last-of-type td.cell-d.cell-today {
   border-bottom: 3px solid #fd7e14;
-}
-#shift #shift-add .text-explanation {
-  min-width: 50rem;
 }
 #shift #shift-add .constraint-apply {
   border: dashed 2px rgba(0, 0, 0, 0.3);
@@ -3651,6 +3648,17 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
 #worktime #worktime-index .serach-conditions table tr .condition-shifttypes {
   width: auto;
 }
+#worktime #worktime-index .search-result .result-list .table-h {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-top: 0;
+}
+#worktime #worktime-index .search-result .result-list thead {
+  position: sticky;
+  top: var(--worktime-header-offset, 3.5rem);
+  z-index: 1;
+  background: #fff;
+}
 #worktime #worktime-index .search-result .result-list thead tr th.cell-staff {
   border-top: 2px solid rgba(0, 0, 0, 0.3);
   border-bottom: 2px solid rgba(0, 0, 0, 0.3);
@@ -3671,11 +3679,12 @@ input[type=number]::-webkit-outer-spin-button, input[type=number]::-webkit-inner
   width: 7rem;
   border-left: 2px solid rgba(0, 0, 0, 0.3);
   border-top: 2px solid rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
 }
 #worktime #worktime-index .search-result .result-list thead tr th.cell-worktime {
   padding: 0;
   border-left: 2px solid rgba(0, 0, 0, 0.3);
-  border-top: 2px solid rgba(0, 0, 0, 0.3);
+  border-top: 0;
   border-bottom: 2px solid rgba(0, 0, 0, 0.3);
 }
 #worktime #worktime-index .search-result .result-list thead tr th.cell-worktime .wt-wrap {

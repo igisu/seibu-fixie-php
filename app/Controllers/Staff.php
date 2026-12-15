@@ -37,7 +37,11 @@ class Staff extends BaseLoggedin
 		$staffListModel = new StaffListModel($this->viewModel->getLoginStaff());
 
 		$staffListModel->setCondition(array_filter($this->request->getGet([
-			'staff_name', 'assigned_shift_type_flg', 'sort_key', 'sort', 'page',
+			'staff_name',
+			'assigned_shift_type_flg',
+			'sort_key',
+			'sort',
+			'page',
 		]), 'is_string'));
 
 		//検索実行
@@ -261,7 +265,7 @@ class Staff extends BaseLoggedin
 	}
 
 	/**
-	 * スタッフ能力設定
+	 * 担当業務設定
 	 *
 	 * @param integer $staffNo
 	 * @return string|RedirectResponse
@@ -286,7 +290,7 @@ class Staff extends BaseLoggedin
 		$this->viewModel->setPage($page);
 
 		//タイトル
-		$this->viewModel->setPageTitle('スタッフ能力設定', $staff->staff_name);
+		$this->viewModel->setPageTitle('担当業務設定', $staff->staff_name);
 
 		//戻り先
 		$this->viewModel->setBackUrl('staff', 'スタッフ一覧');
@@ -332,8 +336,8 @@ class Staff extends BaseLoggedin
 	}
 
 	/**
-	 * スタッフ能力の設定を行う
-	 * スタッフ能力をリストで全件セットする必要が出たため、formタグからポストしていた流れを全てApiに一任するよう変更(メソッドごとApiStaffへコピー)
+	 * 担当業務の設定を行う
+	 * 担当業務をリストで全件セットする必要が出たため、formタグからポストしていた流れを全てApiに一任するよう変更(メソッドごとApiStaffへコピー)
 	 * @return RedirectResponse
 	 */
 	public function doAbilitySetting(): RedirectResponse
@@ -388,7 +392,7 @@ class Staff extends BaseLoggedin
 
 
 	/**
-	 * スタッフ能力の削除を行う
+	 * 担当業務の削除を行う
 	 *
 	 * @return RedirectResponse
 	 */
@@ -695,7 +699,7 @@ class Staff extends BaseLoggedin
 
 		$staff = $staffModel->getStaff();
 
-		//シフト一覧取得
+		//シフト表一覧取得
 
 
 		$page = [

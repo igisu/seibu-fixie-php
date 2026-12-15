@@ -28,7 +28,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
 
 <article id="shifttype-add">
 
-   <p>登録するシフトタイプの情報を入力してください。</p>
+   <p>登録する業務グループの情報を入力してください。</p>
 
    <form method="post">
 
@@ -37,7 +37,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
          <table class="table-v table-input">
             <tbody>
                <tr>
-                  <th class="require">シフトタイプ名</th>
+                  <th class="require">業務グループ名</th>
                   <td>
                      <input
                         type="text"
@@ -76,7 +76,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
                         <a href="#"
                            data-bs-toggle="tooltip"
                            data-bs-placement="right"
-                           data-bs-title="マルチタイプは、1人のスタッフが1つのシフトで複数の能力を設定可能">
+                           data-bs-title="マルチモードでは、1人のスタッフが1つのシフト表で複数の業務を担当可能">
                            <i class="bi bi-exclamation-diamond-fill text-success"></i>
                         </a>
                      </div>

@@ -34,11 +34,11 @@ $abilityStaffCount = $page['abilityStaffCount'];
 						<tr>
 							<th>対象月</th>
 							<td><?= $header->getShiftYmFormat('Y年m月'); ?></td>
-							<th>タイプ</th>
+							<th>グループ</th>
 							<td><?= $header->shift_type_name; ?></td>
 							<th>リビジョン</th>
 							<td><?= $header->rev; ?></td>
-							<th>シフト名</th>
+							<th>シフト表名</th>
 							<td><?= $header->shift_name; ?></td>
 						</tr>
 					</tbody>
@@ -79,7 +79,7 @@ $abilityStaffCount = $page['abilityStaffCount'];
 									rowspan="<?= count($shiftList); ?>"
 									colspan="2"
 									class="cell-title">
-									<span class="vertical-title">必要リソース</span>
+									<span class="vertical-title">必要人数</span>
 								</td>
 
 							<?php endif; ?>
@@ -114,7 +114,7 @@ $abilityStaffCount = $page['abilityStaffCount'];
 								<td
 									rowspan="<?= $abilityStaffCount; ?>"
 									class="cell-title-staff-list">
-									<span class="vertical-title">対応スタッフ</span>
+									<span class="vertical-title">スタッフ</span>
 								</td>
 
 							<?php endif; ?>

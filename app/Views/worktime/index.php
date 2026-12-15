@@ -7,7 +7,7 @@ $this->section('content');
 
 $page = $view->getPage();
 
-//シフトタイプ検索条件
+//業務グループ検索条件
 $shifttypes = $page['shifttypes'];
 
 //年月リンク
@@ -56,7 +56,7 @@ $ymList = $page['ymList'];
          <table class="table-v table-search">
 
             <tr>
-               <th>シフトタイプ</th>
+               <th>業務グループ</th>
                <td>
                   <select name="shifttype" class="form-select form-select-sm condition-shifttypes">
                      <option value=""></option>
@@ -192,31 +192,31 @@ $ymList = $page['ymList'];
 </article>
 
 <script>
-"use strict";
+   "use strict";
 
-(() => {
-    const list = document.querySelector("#worktime-index .result-list");
-    if (!list) {
-        return;
-    }
+   (() => {
+      const list = document.querySelector("#worktime-index .result-list");
+      if (!list) {
+         return;
+      }
 
-    const header = document.getElementById("header");
-    const title = document.getElementById("page-title-block");
-    const updateOffset = () => {
-        const pinned = title.classList.contains("sticky") ? title : header;
-        const top = Number.parseFloat(getComputedStyle(pinned).top);
-        list.style.setProperty("--worktime-header-offset", top + pinned.offsetHeight + "px");
-    };
+      const header = document.getElementById("header");
+      const title = document.getElementById("page-title-block");
+      const updateOffset = () => {
+         const pinned = title.classList.contains("sticky") ? title : header;
+         const top = Number.parseFloat(getComputedStyle(pinned).top);
+         list.style.setProperty("--worktime-header-offset", top + pinned.offsetHeight + "px");
+      };
 
-    const resize = new ResizeObserver(updateOffset);
-    resize.observe(header);
-    resize.observe(title);
-    new MutationObserver(updateOffset).observe(title, {
-        attributes: true,
-        attributeFilter: ["class"],
-    });
-    updateOffset();
-})();
+      const resize = new ResizeObserver(updateOffset);
+      resize.observe(header);
+      resize.observe(title);
+      new MutationObserver(updateOffset).observe(title, {
+         attributes: true,
+         attributeFilter: ["class"],
+      });
+      updateOffset();
+   })();
 </script>
 
 <?php

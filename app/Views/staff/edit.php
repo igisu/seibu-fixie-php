@@ -45,13 +45,13 @@ if ($weeklyWorkTime !== null && $weeklyWorkTime !== '') {
             <a class="nav-link active" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">業務設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/holiday/' . $row->staff_no) ?>">希望休設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト設定</a>
+            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">業務grp設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/affinity/' . $row->staff_no) ?>">相性設定</a>
@@ -81,7 +81,7 @@ if ($weeklyWorkTime !== null && $weeklyWorkTime !== '') {
                   </td>
                </tr>
                <tr>
-                  <th>スタッフ略称</th>
+                  <th>スタッフ略称（印刷用）</th>
                   <td>
                      <input
                         type="text"
@@ -182,7 +182,7 @@ if ($weeklyWorkTime !== null && $weeklyWorkTime !== '') {
                   </td>
                </tr>
                <tr>
-                  <th class="require">1日勤務数</th>
+                  <th class="require">1日の担当業務数</th>
                   <td>
 
                      <?php foreach ($twiceWork as $k => $v) : ?>

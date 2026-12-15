@@ -24,13 +24,13 @@ $canInvalidate = $page['canInvalidate'];
             <a class="nav-link" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">業務設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/holiday/' . $row->staff_no) ?>">希望休設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト設定</a>
+            <a class="nav-link" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">業務grp設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/affinity/' . $row->staff_no) ?>">相性設定</a>
@@ -62,7 +62,7 @@ $canInvalidate = $page['canInvalidate'];
                      <td><?= $row->staff_name; ?></td>
                   </tr>
                   <tr>
-                     <th>スタッフ略称</th>
+                     <th>スタッフ略称（印刷用）</th>
                      <td><?= $row->staff_name_abbr; ?></td>
                   </tr>
                   <tr>
@@ -88,13 +88,13 @@ $canInvalidate = $page['canInvalidate'];
                      </td>
                   </tr>
                   <tr>
-                     <th>飛び石</th>
+                     <th>飛び石休日</th>
                      <td><?= ($row->isAvoidStepstone()) ? '回避する' : '回避しない'; ?></td>
                   </tr>
 
                   <tr>
-                     <th>1日2回勤務</th>
-                     <td><?= ($row->isTwiceWork()) ? '2回' : '1回'; ?></td>
+                     <th>1日の担当業務数</th>
+                     <td><?= ($row->isTwiceWork()) ? '2' : '1'; ?></td>
                   </tr>
                   <tr>
                      <th>週基準勤務時間</th>
@@ -140,7 +140,7 @@ $canInvalidate = $page['canInvalidate'];
       </div>
 
       <div class="col-3">
-         <h2 class="block-title">所持能力</h2>
+         <h2 class="block-title">担当可能業務</h2>
 
          <?php if ($abilityList) : ?>
 
@@ -151,8 +151,8 @@ $canInvalidate = $page['canInvalidate'];
                   <table class="table-in-card-h table-staff-ability">
                      <thead>
                         <tr>
-                           <th class="cell-ab">所持能力</th>
-                           <th class="cell-point">能力値</th>
+                           <th class="cell-ab">担当可能業務</th>
+                           <th class="cell-point">WPD</th>
                            <th class="cell-priolity">優先順</th>
                            <th class="cell-assign-rate">割当比率</th>
                            <th class="cell-min-assign-count">希望割当回数</th>
@@ -181,8 +181,8 @@ $canInvalidate = $page['canInvalidate'];
          <?php else: ?>
 
             <div class="alert alert-warning">
-               このスタッフはまだ能力が設定されていません。<br>
-               シフトに参加させる場合は、<a href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力を設定</a>してください。
+               このスタッフはまだ担当可能業務が設定されていません。<br>
+               シフトに参加させる場合は、<a href="<?= site_url('staff/ability/' . $row->staff_no) ?>">担当可能業務を設定</a>してください。
             </div>
 
          <?php endif; ?>
@@ -220,7 +220,7 @@ $canInvalidate = $page['canInvalidate'];
       </div>
 
       <div class="col-2">
-         <h2 class="block-title">担当シフト</h2>
+         <h2 class="block-title">管理対象の業務グループ</h2>
 
          <?php if ($shiftList) : ?>
 
@@ -242,7 +242,7 @@ $canInvalidate = $page['canInvalidate'];
          <?php else: ?>
 
             <div class="alert alert-warning">
-               このスタッフには<a href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト</a>がありません。
+               このスタッフには<a href="<?= site_url('staff/shift/' . $row->staff_no) ?>">管理対象の業務グループ</a>がありません。
             </div>
 
          <?php endif; ?>
@@ -286,9 +286,9 @@ $canInvalidate = $page['canInvalidate'];
          class="btn btn-outline-danger me-2"
          data-bs-toggle="modal"
          data-bs-target="#modal-delete"
-         <?php echo $canInvalidate ? 'disabled' : ''; ?>>無効</button>
+         <?php echo $canInvalidate ? 'disabled' : ''; ?>>削除</button>
 
-      <span class="text-danger align-self-end"><?= $canInvalidate ? "自分自身を無効化することはできません。" : ""; ?></span>
+      <span class="text-danger align-self-end"><?= $canInvalidate ? "自分自身を削除することはできません。" : ""; ?></span>
    </div>
 
 </article>
@@ -298,12 +298,12 @@ $canInvalidate = $page['canInvalidate'];
    <div class="modal-dialog">
       <div class="modal-content">
          <div class="modal-header">
-            <h1 class="modal-title fs-5">スタッフ無効化確認</h1>
+            <h1 class="modal-title fs-5">スタッフ削除確認</h1>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
          </div>
          <div class="modal-body">
-            スタッフ「<?= $row->staff_name; ?>」さんのスタッフ情報、シフト設定を完全に非表示にします。<br>
-            この操作は取り消すことが出来ません。本当に無効化しますか？
+            スタッフ「<?= $row->staff_name; ?>」さんのスタッフ情報、担当可能業務設定を完全に非表示にします。<br>
+            この操作は取り消すことが出来ません。本当削除しますか？
          </div>
          <div class="modal-footer justify-content-between">
             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>

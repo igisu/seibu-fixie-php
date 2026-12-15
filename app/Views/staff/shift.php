@@ -21,13 +21,13 @@ $shiftList = $page['shiftList'];
             <a class="nav-link" href="<?= site_url('staff/edit/' . $row->staff_no) ?>">スタッフ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('staff/ability/' . $row->staff_no) ?>">業務設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/holiday/' . $row->staff_no) ?>">希望休設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">担当シフト設定</a>
+            <a class="nav-link active" href="<?= site_url('staff/shift/' . $row->staff_no) ?>">業務grp設定</a>
          </li>
          <li class="nav-item">
             <a class="nav-link" href="<?= site_url('staff/affinity/' . $row->staff_no) ?>">相性設定</a>
@@ -44,8 +44,8 @@ $shiftList = $page['shiftList'];
 
             <input type="hidden" name="staff_no" value="<?= $row->staff_no ?>">
 
-            <h2 class="block-title">担当シフトを設定してください</h2>
-            <p>未設定の場合すべてのシフトタイプが表示されます。</p>
+            <h2 class="block-title">管理対象の業務グループを設定してください</h2>
+            <p>未設定の場合すべての業務グループが表示されます。</p>
 
             <div class="shift-list list-group mb-3">
 

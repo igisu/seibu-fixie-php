@@ -16,7 +16,7 @@ $shiftTypeList = $page['shiftTypeList'];
 
 	<article id="shift-add">
 
-		<p>対象月とタイプを選択してシフトを表示してください。</p>
+		<p>対象月と業務グループを選択してシフト表を表示してください。</p>
 
 		<div class="d-flex justify-content-between align-items-center gap-3 pb-3">
 
@@ -26,7 +26,7 @@ $shiftTypeList = $page['shiftTypeList'];
 					<select class="form-select" v-model="selectedYm" v-bind:disabled="isShow">
 						<option v-for="ym in yearMonth" v-bind:value="ym">{{ getFormatDate(ym + '01', 'Y年m月') }}</option>
 					</select>
-					<span class="input-group-text">タイプ</span>
+					<span class="input-group-text">グループ</span>
 					<select class="form-select" v-model="selectedTypeCD" v-bind:disabled="isShow">
 
 						<option value="">未選択</option>
@@ -63,7 +63,7 @@ $shiftTypeList = $page['shiftTypeList'];
 
 			<div class="block-shift-name d-flex gap-3 pb-3">
 				<div class="input-group input-group-sm">
-					<span class="input-group-text">シフト名</span>
+					<span class="input-group-text">シフト表名</span>
 					<input type="text" class="form-control input-shift-name" maxlength="35" v-model="shiftName" autofocus>
 				</div>
 			</div>
@@ -80,7 +80,7 @@ $shiftTypeList = $page['shiftTypeList'];
 							{{ getFormatDate(d.target_date.date, 'j') }}
 						</td>
 						<td class="text-center cell-actual" rowspan="2">実働</td>
-						<td class="text-center cell-other-shift" rowspan="2">他シフト予定</td>
+						<td class="text-center cell-other-shift" rowspan="2">他予定</td>
 						<td class="text-center cell-planned" rowspan="2">予定</td>
 						<td class="text-center cell-estimated" rowspan="2">推定</td>
 					</tr>
@@ -100,7 +100,7 @@ $shiftTypeList = $page['shiftTypeList'];
 							class="cell-title"
 							v-bind:rowspan="shiftRscCnt"
 							colspan="2">
-							<span class="vertical-title">必要リソース</span>
+							<span class="vertical-title">必要人数</span>
 						</td>
 
 						<td class="cell-ability-name">{{ rsc.ability_name }}</td>
@@ -128,7 +128,7 @@ $shiftTypeList = $page['shiftTypeList'];
 							v-if="(i == 0)"
 							class="cell-title-staff-list"
 							v-bind:rowspan="staffRscCnt">
-							<span class="vertical-title">対応スタッフ</span>
+							<span class="vertical-title">スタッフ</span>
 						</td>
 
 						<td
@@ -190,7 +190,7 @@ $shiftTypeList = $page['shiftTypeList'];
 
 			<div class="d-flex justify-content-end gap-3">
 				<div class="form-check constraint-apply">
-					<div class="constraint-title">シフト自動生成　ルール</div>
+					<div class="constraint-title">シフト表自動生成　ルール</div>
 
 					<div class="form-check form-switch">
 						<input
@@ -202,7 +202,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="weeklyWorkingTimeConstraint">
-							週の勤務時間を考慮する
+							週基準勤務時間を守る
 						</label>
 					</div>
 
@@ -216,7 +216,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="consecutiveWorkConstraint">
-							連続勤務を5日以内にする
+							連続勤務日数を5日以内にする
 						</label>
 					</div>
 
@@ -230,7 +230,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="fixedHolidayConstraint">
-							固定休を反映する
+							固定休曜日を守る
 						</label>
 					</div>
 
@@ -244,7 +244,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="requestedHolidayConstraint">
-							希望休を反映する
+							希望休を守る
 						</label>
 					</div>
 
@@ -258,7 +258,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="exclusionConstraint">
-							スタッフ相性を考慮する
+							スタッフ相性を守る
 						</label>
 					</div>
 
@@ -272,7 +272,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="dailyWorkLimitConstraint">
-							スタッフの勤務回数の上限を守る
+							1日の担当業務数の上限を守る
 						</label>
 					</div>
 
@@ -286,7 +286,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="weeklyWorkdayConstraint">
-							週の勤務日数を考慮する
+							週の勤務日数を守る
 						</label>
 					</div>
 
@@ -300,7 +300,7 @@ $shiftTypeList = $page['shiftTypeList'];
 						<label
 							class="form-check-label"
 							for="requireResourceConstraint">
-							必要人数を考慮する
+							必要人数を守る
 						</label>
 					</div>
 
@@ -310,11 +310,11 @@ $shiftTypeList = $page['shiftTypeList'];
 				<div class="block-shift-remark">
 					<div class="remark-container d-inline-block">
 						<div class="remark-title">シフト表　凡例</div>
-						<div class="remark-work">勤務日</div>
+						<div class="remark-work">担当</div>
 						<div class="remark-holiday">固定休曜日</div>
 						<div class="remark-request-holiday">希望休</div>
-						<div class="remark-present-over">登録中シフト内で勤務回数が超過</div>
-						<div class="remark-present-other-over">他のシフトでの勤務回数が上限に到達</div>
+						<div class="remark-present-over">1日の担当業務数が上限を超過</div>
+						<div class="remark-present-other-over">他のシフト表での担当業務数が上限に到達</div>
 					</div>
 				</div>
 			</div>

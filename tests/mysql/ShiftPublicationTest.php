@@ -51,7 +51,7 @@ final class ShiftPublicationTest extends CIUnitTestCase
         self::assertSame([1, 2, 3], array_map('intval', array_column($first, 'notification_id')));
         foreach ($first as $row) {
             self::assertSame(1, (int) $row['notification_type']);
-            self::assertSame('2027年01月 シフトタイプ「A」のシフトが新規公開されました', $row['message']);
+            self::assertSame('2027年01月 業務グループ「A」のシフトが新規公開されました', $row['message']);
             self::assertNull($row['read_at']);
             self::assertSame('2027-01-01 09:00:00', $row['create_date']);
             self::assertSame($row['create_date'], $row['last_modify']);
@@ -129,8 +129,8 @@ final class ShiftPublicationTest extends CIUnitTestCase
             $deadline = microtime(true) + 5;
             do {
                 $processes = $this->fixtureDb->query('SHOW FULL PROCESSLIST')->getResultArray();
-                $waiting = array_filter($processes, static fn (array $process): bool =>
-                    str_starts_with($process['Info'] ?? '', 'SELECT GET_LOCK'));
+                $waiting = array_filter($processes, static fn(array $process): bool =>
+                str_starts_with($process['Info'] ?? '', 'SELECT GET_LOCK'));
                 if (count($waiting) === count($workers)) {
                     break;
                 }

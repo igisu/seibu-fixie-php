@@ -36,18 +36,18 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
             <a class="nav-link" href="<?= site_url('shifttype/detail/' . $row->shift_type_cd) ?>">詳細</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">シフトタイプ編集</a>
+            <a class="nav-link active" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">業務グループ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">業務設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">リソース設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">必要人数設定</a>
          </li>
       </ul>
    </div>
 
-   <p>編集するシフトタイプの情報を入力してください。</p>
+   <p>編集する業務グループの情報を入力してください。</p>
 
    <form method="post">
 
@@ -55,7 +55,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
          <table class="table-v table-input">
             <tbody>
                <tr>
-                  <th class="require">シフトタイプ名</th>
+                  <th class="require">業務グループ名</th>
                   <td>
                      <input
                         type="text"
@@ -95,7 +95,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
                         <a href="#"
                            data-bs-toggle="tooltip"
                            data-bs-placement="right"
-                           data-bs-title="マルチタイプは、1人のスタッフが1つのシフトで複数の能力を設定可能">
+                           data-bs-title="マルチモードでは、1人のスタッフが1つのシフト表で複数の業務を担当可能">
                            <i class="bi bi-exclamation-diamond-fill text-success"></i>
                         </a>
                      </div>
@@ -202,7 +202,7 @@ if ($plannedWorkTime !== null && $plannedWorkTime !== '') {
       <div class="d-flex justify-content-between">
 
          <div class="text-danger">
-            <?php if (!$isModeChange) echo '<i class="bi bi-exclamation-diamond-fill"></i> 既に複数能力を設定しているスタッフが存在するため、モード変更は出来ません。'; ?>
+            <?php if (!$isModeChange) echo '<i class="bi bi-exclamation-diamond-fill"></i> 既に複数業務を設定しているスタッフが存在するため、モード変更は出来ません。'; ?>
          </div>
 
          <button type="submit" class="btn btn-success">更新</button>

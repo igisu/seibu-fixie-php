@@ -54,7 +54,7 @@ $systemDay = date('j');
 					<tr>
 						<th>対象月</th>
 						<td><?= $header->getShiftYmFormat('Y年m月'); ?></td>
-						<th>タイプ</th>
+						<th>グループ</th>
 						<td><?= $header->getShiftTypeName(); ?></td>
 						<th>リビジョン</th>
 						<td><?= $header->rev; ?></td>
@@ -71,24 +71,24 @@ $systemDay = date('j');
 			<a
 				href="<?= site_url('shift/printall/' . $header->getLinkParam()) ?>"
 				class="btn btn-sm btn-dark"
-				target="_blank">シフト印刷</a>
+				target="_blank">シフト表印刷</a>
 			<a
 				href="<?= site_url('shift/print/' . $header->getLinkParam()) ?>"
 				class="btn btn-sm btn-dark"
-				target="_blank">スタッフ別シフト印刷</a>
+				target="_blank">スタッフ別シフト表印刷</a>
 			<a
 				href="<?= site_url('shift/printability/' . $header->getLinkParam()) ?>"
 				class="btn btn-sm btn-dark"
-				target="_blank">能力別シフト印刷</a>
+				target="_blank">業務別シフト表印刷</a>
 			<a
 				href="<?= site_url('shift/edit/' . $header->getLinkParam()) ?>"
-				class="btn btn-sm btn-success">シフトを編集</a>
+				class="btn btn-sm btn-success">シフト表を編集</a>
 			<button
 				class="btn btn-sm btn-primary"
 				type="button"
 				data-bs-toggle="modal"
 				data-bs-target="#modal-open"
-				<?php if ($isOpen) echo 'disabled'; ?>>シフトを公開
+				<?php if ($isOpen) echo 'disabled'; ?>>シフト表を公開
 			</button>
 		</div>
 	</div>
@@ -98,7 +98,7 @@ $systemDay = date('j');
 			<table class="table-in-card table-shift-name">
 				<tbody>
 					<tr>
-						<th class="col-sm-2">シフト名</th>
+						<th class="col-sm-2">シフト表名</th>
 						<td><?= $header->shift_name; ?></td>
 					</tr>
 				</tbody>
@@ -117,7 +117,7 @@ $systemDay = date('j');
 				<tr>
 					<td rowspan="2" colspan="3" class="cell-space">
 						<div class="my-rate">
-							<span>このシフトの作成率</span>
+							<span>このシフト表の作成率</span>
 							<strong class="<?= $myShiftRate->getRateCssName(); ?>"><?= $myShiftRate->getRate(); ?></strong>
 							<span>%</span>
 						</div>
@@ -130,7 +130,7 @@ $systemDay = date('j');
 					<?php endforeach; ?>
 
 					<td class="cell-actual" rowspan="2">実働</td>
-					<td class="cell-other-shift" rowspan="2">他シフト予定</td>
+					<td class="cell-other-shift" rowspan="2">他予定</td>
 					<td class="cell-planned" rowspan="2">予定</td>
 					<td class="cell-estimated" rowspan="2">推定</td>
 
@@ -153,7 +153,7 @@ $systemDay = date('j');
 								rowspan="<?= count($shiftList); ?>"
 								colspan="2"
 								class="cell-title">
-								<span class="vertical-title">必要リソース</span>
+								<span class="vertical-title">必要人数</span>
 							</td>
 
 						<?php endif; ?>
@@ -197,7 +197,7 @@ $systemDay = date('j');
 							<td
 								rowspan="<?= $abilityStaffCount; ?>"
 								class="cell-title-staff-list">
-								<span class="vertical-title">対応スタッフ</span>
+								<span class="vertical-title">スタッフ</span>
 							</td>
 
 						<?php endif; ?>
@@ -330,7 +330,7 @@ $systemDay = date('j');
 			data-bs-target="#modal-delete"
 			<?php echo ($isOpen) ? 'disabled' : ''; ?>>削除</button>
 
-		<span class="text-danger align-self-end"><?= ($isOpen) ? "公開されたシフトを削除することはできません。" : ""; ?></span>
+		<span class="text-danger align-self-end"><?= ($isOpen) ? "公開されたシフト表を削除することはできません。" : ""; ?></span>
 	</div>
 
 </article>
@@ -344,7 +344,7 @@ $systemDay = date('j');
 				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 			</div>
 			<div class="modal-body">
-				シフトタイプ「<?= $header->getShiftTypeName(); ?>、のシフト「<?= $header->getShiftYmFormat('Y年m月'); ?>分 リビジョン<?= $header->rev; ?>」のシフトを完全に削除します。<br>
+				業務グループ「<?= $header->getShiftTypeName(); ?>、のシフト表「<?= $header->getShiftYmFormat('Y年m月'); ?>分 リビジョン<?= $header->rev; ?>」のシフト表を完全に削除します。<br>
 				この操作は取り消すことが出来ません。本当に削除しますか？
 			</div>
 			<div class="modal-footer justify-content-between">
@@ -366,11 +366,11 @@ $systemDay = date('j');
 	<div class="modal-dialog">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h1 class="modal-title fs-5">シフト公開確認</h1>
+				<h1 class="modal-title fs-5">シフト表公開確認</h1>
 				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 			</div>
 			<div class="modal-body">
-				このシフトをこの月のシフトとしてスタッフに公開します。<br>
+				このシフト表をこの月のシフト表としてスタッフに公開します。<br>
 				この操作は取り消すことが出来ません。本当に実行しますか？
 			</div>
 			<div class="modal-footer justify-content-between">

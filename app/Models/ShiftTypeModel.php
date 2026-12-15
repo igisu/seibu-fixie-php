@@ -23,7 +23,7 @@ use App\Models\Data\TShiftStaffModel;
 use DateTime;
 
 /**
- * シフトタイプ情報（1件）
+ * 業務グループ情報（1件）
  */
 class ShiftTypeModel extends BaseModel
 {
@@ -36,14 +36,14 @@ class ShiftTypeModel extends BaseModel
    private MStaff $loginStaff;
 
    /**
-    * シフトタイプDB取得モデル
+    * 業務グループDB取得モデル
     *
     * @var MShiftTypeModel
     */
    private MShiftTypeModel $mShiftTypeModel;
 
    /**
-    * シフトタイプ情報
+    * 業務グループ情報
     *
     * @var MShiftType
     */
@@ -63,7 +63,7 @@ class ShiftTypeModel extends BaseModel
     */
    private array $rule = [
       'shift_type_name' => [
-         'label' => 'シフトタイプ名',
+         'label' => '業務グループ名',
          'rules' => 'required|max_length[25]'
       ],
       'multi_flg' => [
@@ -107,7 +107,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフトタイプを検索する
+    * 業務グループを検索する
     *
     * @param integer $shiftTypeCD
     * @return boolean
@@ -115,7 +115,7 @@ class ShiftTypeModel extends BaseModel
    public function doSearch(int $shiftTypeCD): bool
    {
 
-      //シフトタイプを取得
+      //業務グループを取得
       $mShiftType = $this->mShiftTypeModel->read(['shift_type_cd' => $shiftTypeCD]);
       if (!$mShiftType) {
          return false;
@@ -135,7 +135,7 @@ class ShiftTypeModel extends BaseModel
    public function setData(array $data): void
    {
       foreach ($data as $k => $v) {
-         //シフトタイプCDはセットしない
+         //業務グループCDはセットしない
          if ($k == 'shift_type_cd') {
             continue;
          }
@@ -196,10 +196,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」を新規登録しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」を新規登録しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の新規登録処理に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の新規登録処理に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -229,10 +229,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」を更新しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」を更新しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の更新処理に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の更新処理に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -254,7 +254,7 @@ class ShiftTypeModel extends BaseModel
          return true;
       }
 
-      // マルチの場合は、スタッフ能力が2つ以上登録されていれば許可しない
+      // マルチの場合は、担当業務が2つ以上登録されていれば許可しない
       $sql = "";
 
       $sql .= " SELECT ";
@@ -345,10 +345,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」および関連する全てのデータを削除しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」および関連する全てのデータを削除しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」および関連する全てのデータの削除に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」および関連する全てのデータの削除に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -359,7 +359,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフトタイプが所持するリソースを取得する
+    * 業務グループが所持するリソースを取得する
     *
     * @return array
     */
@@ -415,7 +415,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフトタイプが所持する能力を取得する
+    * 業務グループが所持する業務を取得する
     *
     * @return array
     */
@@ -438,7 +438,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフト能力登録処理
+    * 業務登録処理
     *
     * @param array $data
     * @return boolean
@@ -446,7 +446,7 @@ class ShiftTypeModel extends BaseModel
    public function addShiftAbility(array $data): bool
    {
       if (!$this->mShiftType) {
-         $this->message = "対象シフトタイプが存在しません。";
+         $this->message = "対象業務グループが存在しません。";
          return false;
       }
 
@@ -477,10 +477,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力「" . $mShiftAbility->ability_name . "」を新規登録しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務「" . $mShiftAbility->ability_name . "」を新規登録しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力の新規登録処理に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務の新規登録処理に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -491,7 +491,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフト能力更新処理
+    * 業務更新処理
     *
     * @param array $data
     * @return boolean
@@ -499,7 +499,7 @@ class ShiftTypeModel extends BaseModel
    public function editShiftAbility(array $data): bool
    {
       if (!$this->mShiftType) {
-         $this->message = "対象シフトタイプが存在しません。";
+         $this->message = "対象業務グループが存在しません。";
          return false;
       }
 
@@ -514,16 +514,16 @@ class ShiftTypeModel extends BaseModel
 
       $now = new DateTime();
 
-      //シフト能力を取得
+      //業務を取得
       $mShiftAbilityModel = new MShiftAbilityModel();
       $mShiftAbility = $mShiftAbilityModel->read([
          'shift_type_cd' => $data['shift_type_cd'],
          'ability_cd' => $data['ability_cd']
       ]);
 
-      //対象能力がない
+      //対象業務がない
       if (!$mShiftAbility) {
-         $this->message = "選択された能力は削除された可能性があります。";
+         $this->message = "選択された業務は削除された可能性があります。";
          return false;
       }
 
@@ -539,10 +539,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力「" . $mShiftAbility->ability_name . "」を更新しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務「" . $mShiftAbility->ability_name . "」を更新しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力の更新処理に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務の更新処理に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -553,7 +553,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフト能力削除処理
+    * 業務削除処理
     *
     * @param array $data
     * @return boolean
@@ -561,7 +561,7 @@ class ShiftTypeModel extends BaseModel
    public function deleteShiftAbility(array $data): bool
    {
       if (!$this->mShiftType) {
-         $this->message = "対象シフトタイプが存在しません。";
+         $this->message = "対象業務グループが存在しません。";
          return false;
       }
 
@@ -602,10 +602,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力を削除しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務を削除しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」の能力の削除に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の業務の削除に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -617,7 +617,7 @@ class ShiftTypeModel extends BaseModel
 
 
    /**
-    * スタッフ能力を設定（追加・編集）する
+    * 担当業務を設定（追加・編集）する
     *
     * @param array $data
     * @return boolean
@@ -688,10 +688,10 @@ class ShiftTypeModel extends BaseModel
             $needKey[$k] = $d[$k];
          }
 
-         //シフトタイプを取得
+         //業務グループを取得
          $mShiftType = $mShiftTypeModel->read(['shift_type_cd' => $d['shift_type_cd']]);
          if (!$mShiftType) {
-            $this->message = "対象のシフトタイプは削除された可能性があります。";
+            $this->message = "対象の業務グループは削除された可能性があります。";
             return false;
          }
 
@@ -701,19 +701,19 @@ class ShiftTypeModel extends BaseModel
          $d['assign_rate'] = is_numeric($d['assign_rate']) ? $d['assign_rate'] : 0;
          $d['min_assign_count'] = is_numeric($d['min_assign_count']) ? $d['min_assign_count'] : 0;
 
-         //シフト能力を取得
+         //業務を取得
          $mShiftAbility = $mShiftAbilityModel->read([
             'shift_type_cd' => $d['shift_type_cd'],
             'ability_cd' => $d['ability_cd'],
          ]);
 
-         //対象の能力が存在することを確認
+         //対象の業務が存在することを確認
          if (!$mShiftAbility) {
-            $this->message = "選択された能力は削除された可能性があります。";
+            $this->message = "選択された業務は削除された可能性があります。";
             return false;
          }
 
-         //スタッフ能力を取得
+         //担当業務を取得
          $mStaffAbilityModel = new MStaffAbilityModel();
          $mStaffAbility = $mStaffAbilityModel->read([
             'shift_type_cd' => $d['shift_type_cd'],
@@ -759,10 +759,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = 'シフトタイプ「' . $mShiftType->shift_type_name . '」、能力「' . $mShiftAbility->ability_name . '」のスタッフ能力を設定しました。';
+         $message = '業務グループ「' . $mShiftType->shift_type_name . '」、業務「' . $mShiftAbility->ability_name . '」を設定しました。';
       } else {
          //失敗時
-         $message = 'シフトタイプ「' . $mShiftType->shift_type_name . '」、能力「' . $mShiftAbility->ability_name . '」のスタッフ能力設定に失敗しました。';
+         $message = '業務グループ「' . $mShiftType->shift_type_name . '」、業務「' . $mShiftAbility->ability_name . '」の設定に失敗しました。';
       }
 
       //履歴とメッセージをセット
@@ -781,7 +781,7 @@ class ShiftTypeModel extends BaseModel
    public function replaceShiftResource(array $data): bool
    {
       if (!$this->mShiftType) {
-         $this->message = "対象シフトタイプが存在しません。";
+         $this->message = "対象業務グループが存在しません。";
          return false;
       }
 
@@ -864,10 +864,10 @@ class ShiftTypeModel extends BaseModel
       //成否
       if ($result) {
          //成功
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のリソースを設定しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の必要人数を設定しました。";
       } else {
          //失敗時
-         $message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のリソース設定に失敗しました。";
+         $message = "業務グループ「" . $this->mShiftType->shift_type_name . "」の必要人数設定に失敗しました。";
       }
 
       //履歴とメッセージをセット
@@ -878,7 +878,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフトタイプが削除可能か返却する
+    * 業務グループが削除可能か返却する
     *
     * @return boolean
     */
@@ -894,7 +894,7 @@ class ShiftTypeModel extends BaseModel
    }
 
    /**
-    * シフトタイプ能力が削除可能か返却する
+    * 業務グループ業務が削除可能か返却する
     *
     * @param integer $abilityCD
     * @return boolean
