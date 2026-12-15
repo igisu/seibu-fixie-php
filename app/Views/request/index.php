@@ -41,7 +41,7 @@ $ymLink = $page['ymLink'];
    <?php if ($staffRequest): ?>
 
       <div class="d-flex justify-content-between">
-         <h2 class="block-title">各スタッフが個別に申請した希望休データを、シフト作成時に考慮する希望休データとして一括で取り込みます。</h2>
+         <h2 class="block-title">各スタッフが個別に申請した希望休データを、シフト表作成時に守る希望休データとして一括で取り込みます。</h2>
          <?php if ($checkNewRequest): ?>
             <span class="execution-date">最終実行日以降、新たに申請された希望休があります。</span>
          <?php endif; ?>

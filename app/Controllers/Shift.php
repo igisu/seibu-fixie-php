@@ -29,7 +29,7 @@ class Shift extends BaseLoggedin
 	}
 
 	/**
-	 * シフト一覧
+	 * シフト表一覧
 	 *
 	 * @return string
 	 */
@@ -47,20 +47,20 @@ class Shift extends BaseLoggedin
 		$this->viewModel->setPage($page);
 
 		// タイトル
-		$this->viewModel->setPageTitle('シフト一覧', $shiftListModel->getYear() . '年');
+		$this->viewModel->setPageTitle('シフト表一覧', $shiftListModel->getYear() . '年');
 
 		return view('shift/index', ['view' => $this->viewModel]);
 	}
 
 	/**
-	 * シフト登録
+	 * シフト表登録
 	 *
 	 * @return string
 	 */
 	public function add(?int $type = null): string
 	{
 		// タイトル
-		$this->viewModel->setPageTitle('シフト登録');
+		$this->viewModel->setPageTitle('シフト表登録');
 
 		$page = [
 			'type' => $type,
@@ -72,7 +72,7 @@ class Shift extends BaseLoggedin
 		$this->viewModel->setPage($page);
 
 		// 戻り先
-		$this->viewModel->setBackUrl('shift', "シフト一覧");
+		$this->viewModel->setBackUrl('shift', "シフト表一覧");
 
 		return view('shift/add', ['view' => $this->viewModel]);
 	}
@@ -113,7 +113,7 @@ class Shift extends BaseLoggedin
 		$this->viewModel->setPage($page);
 
 		// 戻り先
-		$this->viewModel->setBackUrl('shift/' . $shift->getShiftYear(), "シフト一覧");
+		$this->viewModel->setBackUrl('shift/' . $shift->getShiftYear(), "シフト表一覧");
 
 		return view('shift/edit', ['view' => $this->viewModel]);
 	}
@@ -156,7 +156,7 @@ class Shift extends BaseLoggedin
 		$this->viewModel->setPageTitle('シフト詳細');
 
 		//戻り
-		$this->viewModel->setBackUrl('shift/' . $header->getShiftYear(), "シフト一覧");
+		$this->viewModel->setBackUrl('shift/' . $header->getShiftYear(), "シフト表一覧");
 
 		return view('shift/detail', ['view' => $this->viewModel]);
 	}
@@ -165,7 +165,7 @@ class Shift extends BaseLoggedin
 	 * シフト印刷（スタッフ別）
 	 *
 	 * @param integer $ym 年月
-	 * @param integer $type シフトタイプ
+	 * @param integer $type 業務グループ
 	 * @param integer $rev リビジョン
 	 * @return string|RedirectResponse ビュー||リダイレクト
 	 */
@@ -199,7 +199,7 @@ class Shift extends BaseLoggedin
 	 * 全シフト印刷
 	 *
 	 * @param integer $ym 年月
-	 * @param integer $type シフトタイプ
+	 * @param integer $type 業務グループ
 	 * @param integer $rev リビジョン
 	 * @return string|RedirectResponse ビュー||リダイレクト
 	 */
@@ -230,10 +230,10 @@ class Shift extends BaseLoggedin
 	}
 
 	/**
-	 * シフト印刷 (能力別)
+	 * シフト印刷 (業務別)
 	 *
 	 * @param integer $ym 年月
-	 * @param integer $type シフトタイプ
+	 * @param integer $type 業務グループ
 	 * @param integer $rev リビジョン
 	 * @return string|RedirectResponse ビュー||リダイレクト
 	 */

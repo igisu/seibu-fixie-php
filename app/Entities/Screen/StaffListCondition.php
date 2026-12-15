@@ -37,7 +37,7 @@ class StaffListCondition extends BaseConditionEntity
 		//無効を表示するかどうか
 		$this->disabled_flg = isset($condition['disabled_flg']) ? true : false;
 
-		//担当シフトタイプに所属するスタッフのみ表示
+		//担当業務グループに所属するスタッフのみ表示
 		$this->assigned_shift_type_flg = ($condition['assigned_shift_type_flg'] ?? '1') !== '0';
 
 		//ソートキー

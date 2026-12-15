@@ -9,14 +9,14 @@ use DateTime;
 class DailyWorkTimeShiftAbilityEntity extends BaseEntity
 {
    /**
-    * シフト能力CD
+    * 業務CD
     *
     * @var integer
     */
    protected int $ability_cd;
 
    /**
-    * シフト能力名
+    * 業務名
     *
     * @var string
     */

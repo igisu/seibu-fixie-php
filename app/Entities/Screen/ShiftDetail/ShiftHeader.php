@@ -42,12 +42,12 @@ class ShiftHeader extends TShift
 	}
 
 	/**
-	 * 削除を考慮したシフトタイプ名を取得する
+	 * 削除を考慮した業務グループ名を取得する
 	 *
 	 * @return string
 	 */
 	public function getShiftTypeName(): string
 	{
-		return $this->shift_type_name ? $this->shift_type_name : '（削除されたシフトタイプ）';
+		return $this->shift_type_name ? $this->shift_type_name : '（削除された業務グループ）';
 	}
 }

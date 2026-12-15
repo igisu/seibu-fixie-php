@@ -7,21 +7,21 @@ use App\Entities\BaseEntity;
 class ShiftNeedResource extends BaseEntity
 {
 	/**
-	 * 表示用必要リソース（人）
+	 * 表示用必要人数（人）
 	 *
 	 * @var integer
 	 */
 	protected int $require = 0;
 
 	/**
-	 * 内部算出用必要能力ポイント
+	 * 内部算出用必要wpd
 	 *
 	 * @var integer
 	 */
 	protected int $require_ability_pt = 0;
 
 	/**
-	 * 内部算出用実績能力ポイント
+	 * 内部算出用実績wpd
 	 *
 	 * @var integer
 	 */

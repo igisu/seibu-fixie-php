@@ -59,7 +59,7 @@ class StaffModel extends BaseModel
 	private MStaffError $mStaffError;
 
 	/**
-	 * 所持能力リスト
+	 * 所持業務リスト
 	 *
 	 * @var array
 	 */
@@ -98,8 +98,8 @@ class StaffModel extends BaseModel
 	 * @var array
 	 */
 	private array $twiceWork = [
-		0 => '1回',
-		1 => '2回'
+		0 => '1',
+		1 => '2'
 	];
 
 	/**
@@ -124,7 +124,7 @@ class StaffModel extends BaseModel
 			'rules' => 'required|max_length[25]'
 		],
 		'staff_name_abbr' => [
-			'label' => 'スタッフ名略称',
+			'label' => 'スタッフ略称',
 			'rules' => 'max_length[25]'
 		],
 		'attendance_staff_no' => [
@@ -136,7 +136,7 @@ class StaffModel extends BaseModel
 			'rules' => 'required|is_natural'
 		],
 		'twice_work_flg' => [
-			'label' => '1日勤務数',
+			'label' => '1日の担当業務数',
 			'rules' => 'required|is_natural'
 		],
 		'auth_level' => [
@@ -511,7 +511,7 @@ class StaffModel extends BaseModel
 	}
 
 	/**
-	 * 登録されているシフトタイプと能力をすべて取得する
+	 * 登録されている業務グループと業務をすべて取得する
 	 *
 	 * @return array
 	 */
@@ -541,10 +541,10 @@ class StaffModel extends BaseModel
 		$sql .= " FROM ";
 		$sql .= " 	m_shift_ability AS AB ";
 
-		//シフトタイプ
+		//業務グループ
 		$sql .= " 	INNER JOIN m_shift_type AS ST ON ST.shift_type_cd = AB.shift_type_cd ";
 
-		//所持する能力を取得
+		//所持する業務を取得
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			* ";
@@ -554,7 +554,7 @@ class StaffModel extends BaseModel
 		$sql .= " 			staff_no =  " . $this->db->escape($this->mStaff->staff_no) . " ";
 		$sql .= " 	) AS SAB ON SAB.shift_type_cd = AB.shift_type_cd AND SAB.ability_cd = AB.ability_cd ";
 
-		//能力毎の割当比率の合計を取得
+		//業務毎の割当比率の合計を取得
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_type_cd, ";
@@ -590,7 +590,7 @@ class StaffModel extends BaseModel
 	}
 
 	/**
-	 * スタッフを所持する能力を取得する
+	 * スタッフを所持する業務を取得する
 	 *
 	 * @return array
 	 */
@@ -634,7 +634,7 @@ class StaffModel extends BaseModel
 
 		$query = $this->db->query($sql);
 
-		// シフトタイプ別の2次元配列へ変換
+		// 業務グループ別の2次元配列へ変換
 		$result = [];
 		foreach ($query->getResult() as $v) {
 
@@ -716,7 +716,7 @@ class StaffModel extends BaseModel
 	}
 
 	/**
-	 * スタッフ能力を設定（追加・編集）する
+	 * 担当業務を設定（追加・編集）する
 	 *
 	 * @param array $data
 	 * @return boolean
@@ -800,10 +800,10 @@ class StaffModel extends BaseModel
 				$needKey[$k] = $d[$k];
 			}
 
-			//シフトタイプを取得
+			//業務グループを取得
 			$mShiftType = $mShiftTypeModel->read(['shift_type_cd' => $d['shift_type_cd']]);
 			if (!$mShiftType) {
-				$this->message = "対象のシフトタイプは削除された可能性があります。";
+				$this->message = "対象の業務グループは削除された可能性があります。";
 				return false;
 			}
 
@@ -813,19 +813,19 @@ class StaffModel extends BaseModel
 			$d['assign_rate'] = is_numeric($d['assign_rate']) ? $d['assign_rate'] : 0;
 			$d['min_assign_count'] = is_numeric($d['min_assign_count']) ? $d['min_assign_count'] : 0;
 
-			//シフト能力を取得
+			//業務を取得
 			$mShiftAbility = $mShiftAbilityModel->read([
 				'shift_type_cd' => $d['shift_type_cd'],
 				'ability_cd' => $d['ability_cd'],
 			]);
 
-			//対象の能力が存在することを確認
+			//対象の業務が存在することを確認
 			if (!$mShiftAbility) {
-				$this->message = "選択された能力は削除された可能性があります。";
+				$this->message = "選択された業務は削除された可能性があります。";
 				return false;
 			}
 
-			//スタッフ能力を取得
+			//担当業務を取得
 			$mStaffAbilityModel = new MStaffAbilityModel();
 			$mStaffAbility = $mStaffAbilityModel->read([
 				'shift_type_cd' => $d['shift_type_cd'],
@@ -871,10 +871,10 @@ class StaffModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message = 'シフトタイプ「' . $mShiftType->shift_type_name . '」、能力「' . $mShiftAbility->ability_name . '」のスタッフ能力を設定しました。';
+			$message = '業務グループ「' . $mShiftType->shift_type_name . '」、業務「' . $mShiftAbility->ability_name . '」を設定しました。';
 		} else {
 			//失敗時
-			$message = 'シフトタイプ「' . $mShiftType->shift_type_name . '」、能力「' . $mShiftAbility->ability_name . '」のスタッフ能力設定に失敗しました。';
+			$message = '業務グループ「' . $mShiftType->shift_type_name . '」、業務「' . $mShiftAbility->ability_name . '」の設定に失敗しました。';
 		}
 
 		//履歴とメッセージをセット
@@ -911,10 +911,10 @@ class StaffModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんのスタッフ能力を削除しました。';
+			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの担当可能業務を削除しました。';
 		} else {
 			//失敗時
-			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんのスタッフ能力の削除に失敗しました。';
+			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの担当可能業務の削除に失敗しました。';
 		}
 
 		//履歴とメッセージをセット
@@ -1329,7 +1329,7 @@ class StaffModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプ一覧（担当シフトかどうかも表示）を取得
+	 * 業務グループ一覧（担当シフトかどうかも表示）を取得
 	 * （担当シフト設定画面で使用）
 	 *
 	 * @return array
@@ -1479,10 +1479,10 @@ class StaffModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの担当シフトを設定しました。';
+			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの管理対象の業務グループを設定しました。';
 		} else {
 			//失敗時
-			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの担当シフトの設定に失敗しました。';
+			$message = 'スタッフ「' . $this->mStaff->staff_name . '」さんの管理対象の業務グループの設定に失敗しました。';
 		}
 
 		//履歴とメッセージをセット

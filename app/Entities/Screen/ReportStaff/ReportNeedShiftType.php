@@ -6,7 +6,7 @@ use App\Entities\BaseEntity;
 use DateTime;
 
 /**
- * サマリー対象シフトタイプ
+ * サマリー対象業務グループ
  */
 class ReportNeedShiftType extends BaseEntity
 {

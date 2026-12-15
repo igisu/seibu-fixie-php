@@ -28,7 +28,7 @@ class StaffShift extends BaseEntity
    }
 
    /**
-    * マルチフラグからシフトタイプモードを表示
+    * マルチフラグから業務グループモードを表示
     *
     * @return string
     */

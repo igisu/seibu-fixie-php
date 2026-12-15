@@ -69,7 +69,7 @@ class StaffListModel extends BaseModel
 	}
 
 	/**
-	 * 検索を実行する(ログインスタッフの担当シフトタイプに所属するスタッフの検索条件を増やしたことにより不必要に)
+	 * 検索を実行する(ログインスタッフの担当業務グループに所属するスタッフの検索条件を増やしたことにより不必要に)
 	 *
 	 * @return void
 	 */
@@ -106,12 +106,12 @@ class StaffListModel extends BaseModel
 	 */
 	public function doSearch(): void
 	{
-		// もともと、mStaffModelのlistメソッドで検索していたが、検索条件にログイン者の担当シフトタイプに所属するスタッフ
+		// もともと、mStaffModelのlistメソッドで検索していたが、検索条件にログイン者の担当業務グループに所属するスタッフ
 		// を制限する条件が追加されたため、ここでクエリまで実行するように変更した(listで無理やりしようとすると可読性が落ちるため)。
 		$result = [];
 		$count = 0;
 
-		//ログイン者が表示すべきシフトタイプを取得
+		//ログイン者が表示すべき業務グループを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
 		foreach ($query->getResult() as $v) {

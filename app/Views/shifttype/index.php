@@ -22,14 +22,14 @@ $eWeekType = eWeekType();
       <div class="search-title-block">
          <h2 class="search-title">検索条件</h2>
          <a href="<?= site_url('shifttype/add') ?>" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg"></i> シフトタイプ登録
+            <i class="bi bi-plus-lg"></i> 業務グループ登録
          </a>
       </div>
 
       <form>
          <table class="table-v table-search">
             <tr>
-               <th>シフトタイプ名</th>
+               <th>業務グループ名</th>
                <td>
                   <input
                      type="text"
@@ -97,11 +97,11 @@ $eWeekType = eWeekType();
                <thead>
                   <tr>
                      <th class="cell-sort" rowspan="2">表示順</th>
-                     <th class="cell-name" rowspan="2">シフトタイプ名</th>
+                     <th class="cell-name" rowspan="2">業務グループ名</th>
                      <th class="cell-assign-method" rowspan="2">割当方法</th>
                      <th class="cell-mode" rowspan="2">モード</th>
                      <th class="cell-time" rowspan="2">予定勤務時間</th>
-                     <th class="cell-level" rowspan="2">設定能力数</th>
+                     <th class="cell-level" rowspan="2">設定業務数</th>
                      <th class="" colspan="4">必要人数</th>
                      <th class="cell-ope" rowspan="2">操作</th>
                   </tr>
@@ -151,7 +151,7 @@ $eWeekType = eWeekType();
 
       <div class="no-result">
          <div class="alert alert-warning">
-            シフトタイプが登録されていません。まずは<a href="<?= site_url('shifttype/add'); ?>">シフトタイプ登録</a>を行ってください。
+            業務グループが登録されていません。まずは<a href="<?= site_url('shifttype/add'); ?>">業務グループ登録</a>を行ってください。
          </div>
       </div>
 

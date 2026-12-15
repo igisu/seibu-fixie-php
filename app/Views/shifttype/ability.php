@@ -17,13 +17,13 @@ $abilityList = $page['abilityList'];
             <a class="nav-link" href="<?= site_url('shifttype/detail/' . $row->shift_type_cd) ?>">詳細</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">シフトタイプ編集</a>
+            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">業務グループ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">能力設定</a>
+            <a class="nav-link active" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">業務設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">リソース設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">必要人数設定</a>
          </li>
       </ul>
    </div>
@@ -34,11 +34,11 @@ $abilityList = $page['abilityList'];
 
          <form method="post" action="<?= site_url('shifttype/ability/add'); ?>">
             <div class="mb-3">
-               <h2 class="block-title">能力を設定してください</h2>
+               <h2 class="block-title">業務を設定してください</h2>
                <table class="table-v table-input table-add-ability">
                   <tbody>
                      <tr>
-                        <th class="require">シフト能力名</th>
+                        <th class="require">業務名</th>
                         <td>
                            <input
                               type="text"
@@ -50,7 +50,7 @@ $abilityList = $page['abilityList'];
                         </td>
                      </tr>
                      <tr>
-                        <th>シフト能力略称</th>
+                        <th>業務略称（印刷用）</th>
                         <td>
                            <input
                               type="text"
@@ -125,7 +125,7 @@ $abilityList = $page['abilityList'];
       <div class="col-6">
 
          <div class="mb-3">
-            <h2 class="block-title">設定された能力</h2>
+            <h2 class="block-title">設定された業務</h2>
 
             <?php if ($abilityList) : ?>
 
@@ -134,8 +134,8 @@ $abilityList = $page['abilityList'];
                      <thead>
                         <tr>
                            <th class="cell-sort">表示順</th>
-                           <th class="cell-name">シフト能力名</th>
-                           <th class="cell-name-abbr">シフト能力略称</th>
+                           <th class="cell-name">業務名</th>
+                           <th class="cell-name-abbr">業務略称（印刷用）</th>
                            <th class="cell-planned-working-time">予定勤務時間</th>
                            <th class="cell-ope" colspan="3">操作</th>
                         </tr>
@@ -201,7 +201,7 @@ $abilityList = $page['abilityList'];
             <?php else : ?>
 
                <div class="alert alert-warning">
-                  シフトタイプ能力はまだ登録されていません。
+                  業務はまだ登録されていません。
                </div>
 
             <?php endif; ?>
@@ -218,17 +218,17 @@ $abilityList = $page['abilityList'];
          <div class="modal-content">
             <form method="post" action="<?= site_url('shifttype/ability/edit') ?>">
                <div class="modal-header">
-                  <h1 class="modal-title fs-5">能力の設定</h1>
+                  <h1 class="modal-title fs-5">業務の設定</h1>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div class="modal-body">
-                  選択したシフト能力の設定を行ってください。
+                  選択した業務の設定を行ってください。
                   <?= csrf_field() ?>
                </div>
                <table class="table-in-modal table-input table-input-ability">
                   <tbody>
                      <tr>
-                        <th>シフトタイプ</th>
+                        <th>業務グループ</th>
                         <td>
                            <span class="modal-label">
                               <?= $row->shift_type_name; ?>
@@ -237,7 +237,7 @@ $abilityList = $page['abilityList'];
                         </td>
                      </tr>
                      <tr>
-                        <th>能力名</th>
+                        <th>業務名</th>
                         <td>
                            <input type="hidden" name="ability_cd" id="modal-ability-cd">
                            <input
@@ -249,7 +249,7 @@ $abilityList = $page['abilityList'];
                         </td>
                      </tr>
                      <tr>
-                        <th>能力略称</th>
+                        <th>業務略称（印刷用）</th>
                         <td>
                            <input
                               type="text"
@@ -323,13 +323,13 @@ $abilityList = $page['abilityList'];
             <form class="form-staff-list" method="post" action="<?= site_url('shifttype/ability/setting') ?>">
                <input type="hidden" name="replace-data" id="replace-data">
                <div class="modal-header">
-                  <h1 class="modal-title fs-5">能力の設定</h1>
+                  <h1 class="modal-title fs-5">業務の設定</h1>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div id="modal-flex">
                   <div id="ability">
                      <div class="modal-body">
-                        選択したシフト能力の設定を行ってください。
+                        選択した業務の設定を行ってください。
                         <?= csrf_field() ?>
                         <input type="hidden" name="staff_no" id="modal-staff-no">
                         <input type="hidden" name="mode" id="modal-input-mode" value="<?= $row->assign_method; ?>">
@@ -338,14 +338,14 @@ $abilityList = $page['abilityList'];
                      <table class="table-in-modal table-input table-input-ability">
                         <tbody>
                            <tr>
-                              <th>能力名</th>
+                              <th>業務名</th>
                               <td>
                                  <span class="modal-label" id="modal-ability"></span>
                                  <input type="hidden" name="ability_cd" id="modal-ability-cd-rate">
                               </td>
                            </tr>
                            <tr>
-                              <th>能力値</th>
+                              <th>WPD</th>
                               <td>
                                  <div class="input-group input-group-sm input-group-ability-pt">
                                     <input
@@ -432,17 +432,17 @@ $abilityList = $page['abilityList'];
       <div class="modal-dialog">
          <div class="modal-content">
             <div class="modal-header">
-               <h1 class="modal-title fs-5">能力の削除</h1>
+               <h1 class="modal-title fs-5">業務の削除</h1>
                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-               下記の能力を削除しますか？
-               <span class="text-danger">スタッフやシフトリソースにこの能力が設定されている場合は全て削除されます。</span>
+               下記の業務を削除しますか？
+               <span class="text-danger">スタッフの担当可能業務としてこの業務が設定されている場合や、この業務に必要人数が設定されている場合は全て削除されます。</span>
             </div>
             <table class="table-in-modal table-input table-delete-ability">
                <tbody>
                   <tr>
-                     <th>シフトタイプ</th>
+                     <th>業務グループ</th>
                      <td>
                         <span class="modal-label">
                            <?= $row->shift_type_name; ?>
@@ -450,13 +450,13 @@ $abilityList = $page['abilityList'];
                      </td>
                   </tr>
                   <tr>
-                     <th>能力名</th>
+                     <th>業務名</th>
                      <td>
                         <span class="modal-label" id="delete-ability"></span>
                      </td>
                   </tr>
                   <tr>
-                     <th>能力略称</th>
+                     <th>業務略称（印刷用）</th>
                      <td>
                         <span class="modal-label" id="delete-ability-abbr"></span>
                      </td>
@@ -477,7 +477,7 @@ $abilityList = $page['abilityList'];
             </table>
             <div class="modal-footer justify-content-between">
                <div id="modal-footer-message" class="">
-                  このシフトタイプ能力は既にシフトに使用されています。
+                  この業務は既にシフト表に使用されています。
                </div>
                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>
                <form method="post" action="<?= site_url('shifttype/ability/delete'); ?>">
@@ -515,15 +515,15 @@ $abilityList = $page['abilityList'];
    //モーダル起動時
    inputModal.addEventListener('show.bs.modal', function() {
 
-      //能力CD
+      //業務CD
       const abilityCd = document.getElementById('modal-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
-      //能力名
+      //業務名
       const abilityName = document.getElementById('modal-ability-name');
       abilityName.value = this.data.abilityName;
 
-      //能力略称
+      //業務略称
       const abilityNameAbbr = document.getElementById('modal-ability-name-abbr');
       abilityNameAbbr.value = this.data.abilityNameAbbr;
 
@@ -617,7 +617,7 @@ $abilityList = $page['abilityList'];
 
             const tableLabel = document.createElement('div');
             tableLabel.classList.add('table-label');
-            tableLabel.textContent = "この能力に割り当てられたスタッフ一覧";
+            tableLabel.textContent = "この業務の担当スタッフ一覧";
             staffList.appendChild(tableLabel);
 
             //スタッフ一覧表示用のテーブルを作成
@@ -688,23 +688,23 @@ $abilityList = $page['abilityList'];
       // スタッフNo
       const staffNo = document.getElementById('modal-staff-no');
 
-      //シフトタイプ
+      //業務グループ
       // const shiftName = document.getElementById('modal-shift-type');
       // shiftName.textContent = this.data.shiftName;
 
-      //シフトタイプCD
+      //業務グループCD
       const shiftCd = document.getElementById('modal-shift-type-cd');
       shiftCd.value = this.data.shiftCd;
 
-      //能力名
+      //業務名
       const abilityName = document.getElementById('modal-ability');
       abilityName.textContent = this.data.abilityName;
 
-      //能力CD
+      //業務CD
       const abilityCd = document.getElementById('modal-ability-cd-rate');
       abilityCd.value = this.data.abilityCd;
 
-      //能力値
+      //WPD
       const abilityPt = document.getElementById('modal-ability-pt');
       const hiddenAbilityPt = document.getElementById('modal-ability-pt-hidden');
       if (this.data.abilityPt != undefined) {
@@ -767,7 +767,7 @@ $abilityList = $page['abilityList'];
       const mode = document.getElementById('modal-input-mode');
       mode.value = this.data.mode;
 
-      <?php //能力値のバリデーション 
+      <?php //WPDのバリデーション 
       ?>
       abilityPt.addEventListener('input', () => {
          removeHeadZero(abilityPt);
@@ -1111,7 +1111,7 @@ $abilityList = $page['abilityList'];
                   const tbodyRow = document.createElement('tr');
                   const td = document.createElement('td');
                   const alert = `<div class= "alert alert-warning text-center">
-                                    この能力にはスタッフが登録されていません。
+                                    この業務にはスタッフが登録されていません。
                                  </div>`
                   tbodyRow.appendChild(td);
                   staffListTable.appendChild(tbodyRow);
@@ -1191,15 +1191,15 @@ $abilityList = $page['abilityList'];
    //削除モーダルのオープン時
    deleteModal.addEventListener('show.bs.modal', function() {
 
-      //能力CD
+      //業務CD
       const abilityCd = document.getElementById('delete-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
-      //能力名
+      //業務名
       const abilityName = document.getElementById('delete-ability');
       abilityName.textContent = this.data.abilityName;
 
-      //能力略称
+      //業務略称
       const abilityNameAbbr = document.getElementById('delete-ability-abbr');
       abilityNameAbbr.textContent = this.data.abilityNameAbbr;
 

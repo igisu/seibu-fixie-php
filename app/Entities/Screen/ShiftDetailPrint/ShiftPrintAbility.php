@@ -63,14 +63,14 @@ class ShiftPrintAbility extends BaseEntity
 	}
 
 	/**
-	 * 削除を考慮したシフトタイプ略称を取得する
+	 * 削除を考慮した業務グループ略称を取得する
 	 *
 	 * @return string
 	 */
 	public function getAbilityNameAbbr(): string
 	{
 		if (!$this->ability_name) {
-			return '（削除された能力）';
+			return '（削除された業務）';
 		} else if (!$this->ability_name_abbr) {
 			return '（略称未設定）';
 		}

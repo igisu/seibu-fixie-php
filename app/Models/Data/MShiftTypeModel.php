@@ -7,7 +7,7 @@ use App\Models\BaseModel;
 use CodeIgniter\Database\BaseBuilder;
 
 /**
- * シフトタイプマスタ
+ * 業務グループマスタ
  */
 class MShiftTypeModel extends BaseModel
 {
@@ -21,7 +21,7 @@ class MShiftTypeModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプリストを取得する
+	 * 業務グループリストを取得する
 	 *
 	 * @param array $where 条件
 	 * @param array $like LIKE条件
@@ -114,7 +114,7 @@ class MShiftTypeModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプを1件取得する
+	 * 業務グループを1件取得する
 	 *
 	 * @param array $where 条件
 	 * @return MShiftType|null
@@ -144,9 +144,9 @@ class MShiftTypeModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプを追加する
+	 * 業務グループを追加する
 	 *
-	 * @param MShiftType $shiftType 追加するシフトタイプ
+	 * @param MShiftType $shiftType 追加する業務グループ
 	 * @return boolean
 	 */
 	public function add(MShiftType $shiftType): bool
@@ -162,7 +162,7 @@ class MShiftTypeModel extends BaseModel
 			//最大+1
 			$shiftType->shift_type_cd = $row->shift_type_cd + 1;
 		} else {
-			//シフトタイプがなければ1から
+			//業務グループがなければ1から
 			$shiftType->shift_type_cd = 1;
 		}
 
@@ -171,7 +171,7 @@ class MShiftTypeModel extends BaseModel
 			$shiftType->planned_working_time = null;
 		}
 
-		//表示順がなければシフトタイプCDを詰める
+		//表示順がなければ業務グループCDを詰める
 		$shiftType->sort = is_numeric($shiftType->sort) && ($shiftType->sort > 0) ? $shiftType->sort : $shiftType->shift_type_cd;
 
 		//登録
@@ -183,9 +183,9 @@ class MShiftTypeModel extends BaseModel
 	}
 
 	/**
-	 * シフトタイプを編集する
+	 * 業務グループを編集する
 	 *
-	 * @param MShiftType $shiftType 編集対象シフトタイプ
+	 * @param MShiftType $shiftType 編集対象業務グループ
 	 * @return boolean
 	 */
 	public function edit(MShiftType $shiftType): bool
@@ -195,16 +195,16 @@ class MShiftTypeModel extends BaseModel
 			$shiftType->planned_working_time = null;
 		}
 
-		//表示順がなければシフトタイプCDを詰める
+		//表示順がなければ業務グループCDを詰める
 		$shiftType->sort = is_numeric($shiftType->sort) && ($shiftType->sort > 0) ? $shiftType->sort : $shiftType->shift_type_cd;
 
 		return $this->builder->update($shiftType->toArray(), ['shift_type_cd' => $shiftType->shift_type_cd]);
 	}
 
 	/**
-	 * シフトタイプを削除する
+	 * 業務グループを削除する
 	 *
-	 * @param MShiftType $shiftType 削除対象シフトタイプ
+	 * @param MShiftType $shiftType 削除対象業務グループ
 	 * @return boolean
 	 */
 	public function remove(MShiftType $shiftType): bool

@@ -5,7 +5,7 @@ namespace App\Entities\Data;
 use App\Entities\BaseMasterEntity;
 
 /**
- * スタッフ能力
+ * 担当業務
  * m_staff_ability
  */
 class MStaffAbility extends BaseMasterEntity

@@ -58,7 +58,7 @@ class ShiftDetailModel extends BaseModel
 	private ShiftRev $myShiftRate;
 
 	/**
-	 * スタッフ総数（能力別に同一スタッフの重複あり）
+	 * スタッフ総数（業務別に同一スタッフの重複あり）
 	 *
 	 * @var integer
 	 */
@@ -288,7 +288,7 @@ class ShiftDetailModel extends BaseModel
 			return;
 		}
 
-		//まずは能力一覧（トランザクションベース）を取得
+		//まずは業務一覧（トランザクションベース）を取得
 		$sql = "";
 
 		$sql .= " SELECT ";
@@ -646,7 +646,7 @@ class ShiftDetailModel extends BaseModel
 	}
 
 	/**
-	 * 他シフトタイプと現在のシフトの予定勤務時間を取得
+	 * 他業務グループと現在のシフトの予定勤務時間を取得
 	 */
 	private function _getPlannedWorkTime(): array
 	{
@@ -729,7 +729,7 @@ class ShiftDetailModel extends BaseModel
 		$sql .= " 				t_shift_resource ";
 		$sql .= " 				INNER JOIN ( ";
 
-		// 他のシフトタイプで公開済みのシフトを取得(他シフト予定勤務時間)
+		// 他の業務グループで公開済みのシフトを取得(他シフト予定勤務時間)
 		$sql .= " 					SELECT ";
 		$sql .= " 						shift_ym, ";
 		$sql .= " 						shift_type_cd, ";
@@ -744,7 +744,7 @@ class ShiftDetailModel extends BaseModel
 
 		$sql .= "					UNION ";
 
-		// 選択中のシフトタイプのシフトデータを取得(予定勤務時間)
+		// 選択中の業務グループのシフトデータを取得(予定勤務時間)
 		$sql .= "					SELECT ";
 		$sql .= "						shift_ym, ";
 		$sql .= "						shift_type_cd, ";
@@ -875,7 +875,7 @@ class ShiftDetailModel extends BaseModel
 		$sql .= " 			AND disabled_flg = 0 ";
 		$sql .= " 	) AS SH ";
 
-		//必要リソース合計
+		//必要人数合計
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -953,7 +953,7 @@ class ShiftDetailModel extends BaseModel
 
 		$tShiftModel = new TShiftModel();
 
-		//次に現在の年月、シフトタイプ、リビジョンを持っているシフトのopenFlgを1に変更
+		//次に現在の年月、業務グループ、リビジョンを持っているシフトのopenFlgを1に変更
 		$tShift = new TShift();
 		$tShift->fill($this->header);
 
@@ -974,17 +974,17 @@ class ShiftDetailModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message	= "シフトタイプ「";
+			$message	= "業務グループ「";
 			$message	.= $this->header->__get('shift_type_name');
-			$message	.= "」のシフト「";
+			$message	.= "」のシフト表「";
 			$message .= $dt->format('Y') . "年" . $dt->format('n') . "月分 リビジョン";
 			$message	.= $this->header->__get('rev');
 			$message	.= "」を削除しました。";
 		} else {
 			//失敗時			
-			$message	= "シフトタイプ「";
+			$message	= "業務グループ「";
 			$message	.= $this->header->__get('shift_type_name');
-			$message	.= "」のシフト「";
+			$message	.= "」のシフト表「";
 			$message .= $dt->format('Y') . "年" . $dt->format('n') . "月分 リビジョン";
 			$message	.= $this->header->__get('rev');
 			$message	.= "」の削除に失敗しました。";
@@ -1025,17 +1025,17 @@ class ShiftDetailModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message	= "シフトタイプ「";
+			$message	= "業務グループ「";
 			$message	.= $this->header->__get('shift_type_name');
-			$message	.= "」のシフト「";
+			$message	.= "」のシフト表「";
 			$message .= $dt->format('Y') . "年" . $dt->format('n') . "月分 リビジョン";
 			$message	.= $this->header->__get('rev');
 			$message	.= "」を公開しました。";
 		} else {
 			//失敗時			
-			$message	= "シフトタイプ「";
+			$message	= "業務グループ「";
 			$message	.= $this->header->__get('shift_type_name');
-			$message	.= "」のシフト「";
+			$message	.= "」のシフト表「";
 			$message .= $dt->format('Y') . "年" . $dt->format('n') . "月分 リビジョン";
 			$message	.= $this->header->__get('rev');
 			$message	.= "」の公開に失敗しました。";

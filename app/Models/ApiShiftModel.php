@@ -46,7 +46,7 @@ class ApiShiftModel extends BaseModel
 	private TShift $tShift;
 
 	/**
-	 * 対象シフトタイプ
+	 * 対象業務グループ
 	 *
 	 * @var MShiftType
 	 */
@@ -162,12 +162,12 @@ class ApiShiftModel extends BaseModel
 			$this->needKey[$k] = $data[$k];
 		}
 
-		// シフトタイプ確認
+		// 業務グループ確認
 		$mShiftTypeModel = new MShiftTypeModel();
 		$this->mShiftType = $mShiftTypeModel->read(['shift_type_cd' => $this->needKey['shift_type_cd']]);
 
 		if (!$this->mShiftType) {
-			$this->message = "選択されたシフトタイプは削除された可能性があります。";
+			$this->message = "選択された業務グループは削除された可能性があります。";
 			return false;
 		}
 
@@ -185,12 +185,12 @@ class ApiShiftModel extends BaseModel
 		}
 
 		if (!$this->resBody['shift_resource']) {
-			$this->message = "シフトリソースが設定されていません。シフトを作成する場合は、<a href=" . site_url('shifttype/resource/' . $this->mShiftType->shift_type_cd) . ">シフトリソースを設定</a>してください。";
+			$this->message = "必要人数が設定されていません。シフト表を作成する場合は、<a href=" . site_url('shifttype/resource/' . $this->mShiftType->shift_type_cd) . ">必要人数を設定</a>してください。";
 			return false;
 		}
 
 		if (!$this->resBody['staff_resource']) {
-			$this->message = "スタッフ能力が設定されていません。シフトを作成する場合は、<a href=" . site_url('staff') . ">スタッフ一覧</a>から各スタッフ能力を設定してください。";
+			$this->message = "担当業務が設定されていません。シフト表を作成する場合は、<a href=" . site_url('staff') . ">スタッフ一覧</a>から各担当業務を設定してください。";
 			return false;
 		}
 
@@ -261,14 +261,14 @@ class ApiShiftModel extends BaseModel
 		 * シフトリソース作成
 		 */
 
-		// シフト名はシフトタイプ名を初期表示
+		// シフト表名は業務グループ名を初期表示
 		$this->resBody['shift_name'] = $this->mShiftType->shift_type_name;
 
 		// リソースマスタを取得
 		$mShiftResourceModel = new MShiftResourceModel();
 		$resource = $mShiftResourceModel->list(['shift_type_cd' => $this->needKey['shift_type_cd']]);
 
-		// 必要リソース
+		// 必要人数
 		$require = [];
 
 		foreach ($resource as $r) {
@@ -277,14 +277,14 @@ class ApiShiftModel extends BaseModel
 				$require[$r->ability_cd] = [];
 			}
 
-			// 能力と曜日タイプごとに・・・
+			// 業務と曜日タイプごとに・・・
 			$require[$r->ability_cd][$r->week_type_cd] = [
 				'require_resource' => $r->require_resource,
 				'require_ability_pt' => $r->require_ability_pt,
 			];
 		}
 
-		// 能力マスタを取得
+		// 業務マスタを取得
 		$mShiftAbilityModel = new MShiftAbilityModel();
 		$ability = $mShiftAbilityModel->list(['shift_type_cd' => $this->needKey['shift_type_cd']]);
 
@@ -299,7 +299,7 @@ class ApiShiftModel extends BaseModel
 
 			$data = array_key_exists($v->ability_cd, $require) ? $require[$v->ability_cd] : [];
 
-			// 必要リソースをセットする
+			// 必要人数をセットする
 			$shiftResource->setResult($data, $v->sort);
 
 			$resultAbility[] = $shiftResource->toArray();
@@ -316,7 +316,7 @@ class ApiShiftModel extends BaseModel
 		 * スタッフリソース作成
 		 */
 
-		// シフト名はシフトタイプ名を初期表示
+		// シフト表名は業務グループ名を初期表示
 		$this->resBody['shift_name'] = $this->mShiftType->shift_type_name;
 
 		// スタッフ（マスタベース）を取得
@@ -533,7 +533,7 @@ class ApiShiftModel extends BaseModel
 		$sql .= " FROM ";
 		$sql .= "   t_shift_staff AS SSF ";
 
-		// 能力の表示順をシフト設定から取得
+		// 業務の表示順をシフト設定から取得
 		$sql .= "   LEFT JOIN ( ";
 		$sql .= "     SELECT ";
 		$sql .= "       shift_type_cd, ";
@@ -597,7 +597,7 @@ class ApiShiftModel extends BaseModel
 				$present[$r->staff_no] = [];
 			}
 
-			// スタッフNOと能力ごとに・・・
+			// スタッフNOと業務ごとに・・・
 			$workdays[$r->staff_no][$r->ability_cd][] = $r->target_date;
 
 			if (array_key_exists($r->target_date, $present[$r->staff_no])) {
@@ -701,7 +701,7 @@ class ApiShiftModel extends BaseModel
 	}
 
 	/**
-	 * スタッフの他シフトタイプ予定勤務時間を、open_flg = 1になっているシフトタイプ/リビジョンのもののみ検索する
+	 * スタッフの他業務グループ予定勤務時間を、open_flg = 1になっている業務グループ/リビジョンのもののみ検索する
 	 *
 	 * @return array
 	 */
@@ -717,7 +717,7 @@ class ApiShiftModel extends BaseModel
 		$sql .= "   COUNT(*) AS work_cnt ";
 		$sql .= " FROM ";
 
-		// シフトタイプごとにopen_flgが1になっているものに関してはそのリビジョンを、それ以外は最新リビジョンをとる
+		// 業務グループごとにopen_flgが1になっているものに関してはそのリビジョンを、それ以外は最新リビジョンをとる
 		$sql .= "   t_shift_resource AS TSR ";
 		$sql .= "   INNER JOIN ( ";
 
@@ -738,7 +738,7 @@ class ApiShiftModel extends BaseModel
 		$sql .= "   		rev ";
 		$sql .= "		UNION ";
 
-		// open_flg1のリビジョンが一つもなければ、そのシフトタイプの最新リビジョンを取ってくる
+		// open_flg1のリビジョンが一つもなければ、その業務グループの最新リビジョンを取ってくる
 		$sql .= "     	 SELECT ";
 		$sql .= "       	shift_ym, ";
 		$sql .= "     	 	shift_type_cd, ";
@@ -777,7 +777,7 @@ class ApiShiftModel extends BaseModel
 		// $sql .= "   TSR.cnt AS work_cnt ";
 		// $sql .= " FROM ";
 
-		// // シフトタイプごとにopen_flgが1になっているところのリビジョンを求める
+		// // 業務グループごとにopen_flgが1になっているところのリビジョンを求める
 		// $sql .= "   ( ";
 		// $sql .= "     SELECT ";
 		// $sql .= "       shift_ym, ";
@@ -833,7 +833,7 @@ class ApiShiftModel extends BaseModel
 	}
 
 	/**
-	 * 別シフトタイプの予定勤務時間を取得する
+	 * 別業務グループの予定勤務時間を取得する
 	 * _searchStaffOtherShiftとはcountの集計区間が異なるのでもう一つSQLを打つ
 	 */
 	public function _searchPlannedWorktimeOtherShift(): array
@@ -965,7 +965,7 @@ class ApiShiftModel extends BaseModel
 
 		// 登録リソースがあるか
 		foreach (array_keys($this->reqData) as $k) {
-			// 配列だけはnull判定する(シフト名はnullを許容できる, そのほかのキーは上で判定済み)
+			// 配列だけはnull判定する(シフト表名はnullを許容できる, そのほかのキーは上で判定済み)
 			if (!array_key_exists($k, $data) || (!$data[$k] && is_array($data[$k]))) {
 				$this->message = "パラメータが不正です。";
 				return false;
@@ -973,12 +973,12 @@ class ApiShiftModel extends BaseModel
 			$this->reqData[$k] = $data[$k];
 		}
 
-		// シフトタイプ確認
+		// 業務グループ確認
 		$mShiftTypeModel = new MShiftTypeModel();
 		$this->mShiftType = $mShiftTypeModel->read(['shift_type_cd' => $this->needKey['shift_type_cd']]);
 
 		if (!$this->mShiftType) {
-			$this->message = "選択されたシフトタイプは削除された可能性があります。";
+			$this->message = "選択された業務グループは削除された可能性があります。";
 			return false;
 		}
 
@@ -1086,10 +1086,10 @@ class ApiShiftModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のシフト「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」を新規登録しました。";
+			$message = "業務グループ「" . $this->mShiftType->shift_type_name . "」のシフト表「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」を新規登録しました。";
 		} else {
 			//失敗時
-			$message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のシフト「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」の新規登録処理に失敗しました。";
+			$message = "業務グループ「" . $this->mShiftType->shift_type_name . "」のシフト表「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」の新規登録処理に失敗しました。";
 		}
 
 		//履歴とメッセージをセット
@@ -1142,7 +1142,7 @@ class ApiShiftModel extends BaseModel
 		// トランザクション開始
 		$this->db->transStart();
 
-		// t_shift(メタとシフト名を更新)
+		// t_shift(メタとシフト表名を更新)
 		$this->tShift->shift_name = (is_string($this->reqData['shift_name']) ? (string)$this->reqData['shift_name'] : null);
 		$this->tShift->last_modify = $ymd;
 		$this->tShift->last_modify_user = $user;
@@ -1194,10 +1194,10 @@ class ApiShiftModel extends BaseModel
 		//成否
 		if ($result) {
 			//成功
-			$message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のシフト「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」を更新しました。";
+			$message = "業務グループ「" . $this->mShiftType->shift_type_name . "」のシフト表「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」を更新しました。";
 		} else {
 			//失敗時
-			$message = "シフトタイプ「" . $this->mShiftType->shift_type_name . "」のシフト「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」の更新処理に失敗しました。";
+			$message = "業務グループ「" . $this->mShiftType->shift_type_name . "」のシフト表「" . $this->tShift->getShiftYmFormat('Y年m月') . "分 リビジョン" . $this->tShift->rev . "」の更新処理に失敗しました。";
 		}
 
 		//履歴とメッセージをセット

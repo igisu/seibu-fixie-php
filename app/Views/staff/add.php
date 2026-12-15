@@ -59,7 +59,7 @@ if ($weeklyWorkTime !== null && $weeklyWorkTime !== '') {
                   </td>
                </tr>
                <tr>
-                  <th>スタッフ略称</th>
+                  <th>スタッフ略称（印刷用）</th>
                   <td>
                      <input
                         type="text"
@@ -158,7 +158,7 @@ if ($weeklyWorkTime !== null && $weeklyWorkTime !== '') {
                   </td>
                </tr>
                <tr>
-                  <th class="require">1日勤務数</th>
+                  <th class="require">1日の担当業務数</th>
                   <td>
 
                      <?php foreach ($twiceWork as $k => $v) : ?>

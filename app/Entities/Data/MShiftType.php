@@ -5,7 +5,7 @@ namespace App\Entities\Data;
 use App\Entities\BaseMasterEntity;
 
 /**
- * シフトタイプマスタ
+ * 業務グループマスタ
  * m_shift_type
  */
 class MShiftType extends BaseMasterEntity
@@ -18,7 +18,7 @@ class MShiftType extends BaseMasterEntity
 	protected $sort = null;
 
 	/**
-	 * シフトタイプCDを取得する
+	 * 業務グループCDを取得する
 	 */
 	public function getShiftTypeCD(): int
 	{
@@ -27,17 +27,17 @@ class MShiftType extends BaseMasterEntity
 	}
 
 	/**
-	 * シフトタイプ名を取得する
+	 * 業務グループ名を取得する
 	 *
 	 * @return string
 	 */
 	public function getShiftTypeName(): string
 	{
-		return $this->shift_type_name ? $this->shift_type_name : '（削除されたシフトタイプ）';
+		return $this->shift_type_name ? $this->shift_type_name : '（削除された業務グループ）';
 	}
 
 	/**
-	 * シフトタイプモード名を取得する
+	 * 業務グループモード名を取得する
 	 *
 	 * @return string
 	 */
@@ -57,7 +57,7 @@ class MShiftType extends BaseMasterEntity
 	}
 
 	/**
-	 * シフトタイプモード名を取得する
+	 * 業務グループモード名を取得する
 	 *
 	 * @return string
 	 */

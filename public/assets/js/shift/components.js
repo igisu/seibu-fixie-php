@@ -54,7 +54,7 @@ const components = {
 				// 中身が同じ配列をそのまま代入（this.modal.resourceList = this.weekResource[index].resource_list）すると
 				// 入力した際に参照元（this.weekResource）の値も変更されてしまうのでループで1つずつ詰める
 				this.weekResource[index].resource_list.forEach((ability) => {
-					// 対象能力のリソースを取得
+					// 対象業務のリソースを取得
 					let aIndex = this.modal.resourceList.findIndex(
 						(v) => v.ability_cd == ability.ability_cd,
 					);
@@ -86,7 +86,7 @@ const components = {
 			 * スタッフ取得ボタン
 			 */
 			onClickGetStaff(rsc) {
-				// 取得された能力CDから、該当スタッフを取得
+				// 取得された業務CDから、該当スタッフを取得
 				this.targetStaffList = [];
 
 				let targetList = [];
@@ -120,7 +120,7 @@ const components = {
 			<div class="d-flex">
          	<div class="custom-modal-block">
          	   <div class="custom-modal-header">
-         	      <h3>{{ modal.formatDate }} リソース変更</h3>
+         	      <h3>{{ modal.formatDate }} 必要人数変更</h3>
          	   </div>
          	   <div class="custom-modal-body">
 				      <div>
@@ -170,7 +170,7 @@ const components = {
 								<td></td>
 								</tr>
 							<tr>
-								<td class="workable-staff-title">勤務可能スタッフ</td>
+								<td class="workable-staff-title">担当可能スタッフ</td>
 								<td></td>
 							</tr>
 							<tr v-for="staff in targetStaffList" class="workable-staff-item">

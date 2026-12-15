@@ -64,14 +64,14 @@ class ApiStaffResource extends BaseEntity
 	}
 
 	/**
-	 * 削除を考慮したシフトタイプ名をセットする
+	 * 削除を考慮した業務グループ名をセットする
 	 *
 	 * @return void
 	 */
 	public function setAbilityName(): void
 	{
 		if (!$this->ability_name) {
-			$this->ability_name = '（削除された能力）';
+			$this->ability_name = '（削除された業務）';
 		}
 	}
 }

@@ -17,13 +17,13 @@ $weekType = eWeekType();
             <a class="nav-link" href="<?= site_url('shifttype/detail/' . $row->shift_type_cd) ?>">詳細</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">シフトタイプ編集</a>
+            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">業務グループ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">業務設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link active" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">リソース設定</a>
+            <a class="nav-link active" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">必要人数設定</a>
          </li>
       </ul>
    </div>
@@ -31,14 +31,17 @@ $weekType = eWeekType();
    <div class="row">
       <div class="col-7">
          <div class="mb-3">
-            <h2 class="block-title">リソースを設定してください</h2>
+            <h2 class="block-title">必要人数を設定してください</h2>
+            <p>必要人数 × 100の合計WPDが設定されます。<br>
+               各スタッフのWPDを合計WPDに近づけるように、シフトが自動生成されます。
+            </p>
 
             <?php if ($resourceList) : ?>
 
                <table class="table-h table-add-resource">
                   <thead>
                      <tr>
-                        <th class="cell-resource">リソース名</th>
+                        <th class="cell-resource">業務名</th>
                         <th class="cell-week-type">平日</th>
                         <th class="cell-week-type">土</th>
                         <th class="cell-week-type">日祝</th>
@@ -87,8 +90,8 @@ $weekType = eWeekType();
             <?php else : ?>
 
                <div class="alert alert-warning">
-                  このシフトタイプはまだリソースが設定されていません。<br>
-                  リソースを追加する場合は、先に<a href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">能力を設定</a>してください。
+                  この業務グループはまだ業務が設定されていません。<br>
+                  業務を追加する場合は、先に<a href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">業務を設定</a>してください。
                </div>
 
             <?php endif; ?>
@@ -103,17 +106,17 @@ $weekType = eWeekType();
          <div class="modal-content">
             <form method="post" action="<?= site_url('shifttype/resource/setting') ?>">
                <div class="modal-header">
-                  <h1 class="modal-title fs-5">リソースの設定</h1>
+                  <h1 class="modal-title fs-5">必要人数の設定</h1>
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div class="modal-body">
-                  選択したシフトリソースの設定を行ってください。
+                  選択した業務の必要人数の設定を行ってください。
                   <?= csrf_field() ?>
                </div>
                <table class="table-in-modal table-input table-input-resource">
                   <tbody>
                      <tr>
-                        <th>シフトタイプ</th>
+                        <th>業務グループ</th>
                         <td>
                            <span class="modal-label">
                               <?= $row->shift_type_name; ?>
@@ -122,7 +125,7 @@ $weekType = eWeekType();
                         </td>
                      </tr>
                      <tr>
-                        <th>能力名</th>
+                        <th>業務名</th>
                         <td>
                            <span class="modal-label" id="modal-ability-name"></span>
                            <input type="hidden" name="ability_cd" id="modal-ability-cd">
@@ -219,11 +222,11 @@ $weekType = eWeekType();
    //モーダル起動時
    inputModal.addEventListener('show.bs.modal', function() {
 
-      //能力CD
+      //業務CD
       const abilityCd = document.getElementById('modal-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
-      //能力名
+      //業務名
       const abilityName = document.getElementById('modal-ability-name');
       abilityName.textContent = this.data.abilityName;
 

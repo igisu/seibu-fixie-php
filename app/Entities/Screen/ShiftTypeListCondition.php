@@ -17,14 +17,14 @@ class ShiftTypeListCondition extends BaseConditionEntity
       //ソート選択肢
       $this->sortKeyList = [
          'sort' => '表示順',
-         'shift_type_cd' => 'シフトタイプCD',
-         'shift_type_name' => 'シフトタイプ名',
+         'shift_type_cd' => '業務グループCD',
+         'shift_type_name' => '業務グループ名',
       ];
    }
 
    public function setCondition(array $condition = [])
    {
-      //シフトタイプ名
+      //業務グループ名
       if (isset($condition['shift_type_name'])) {
          $this->shift_type_name = esc($condition['shift_type_name']);
       }

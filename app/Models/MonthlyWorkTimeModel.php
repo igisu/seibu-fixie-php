@@ -109,7 +109,7 @@ class MonthlyWorkTimeModel extends BaseModel
     */
    public function setCondition(?array $condition = []): void
    {
-      // getパラメータがなければ、シフトタイプの条件をセットしない
+      // getパラメータがなければ、業務グループの条件をセットしない
       if (!empty($condition)) {
          // スタッフを取得
          $this->condition->setCondition($condition);
@@ -125,7 +125,7 @@ class MonthlyWorkTimeModel extends BaseModel
     */
    public function setHomeCondition(?array $condition = [])
    {
-      // getパラメータがなければ、シフトタイプの条件をセットしない
+      // getパラメータがなければ、業務グループの条件をセットしない
       if (!empty($condition)) {
          // スタッフを取得
          $this->condition->setHomeCondition($condition);

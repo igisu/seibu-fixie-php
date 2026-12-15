@@ -54,8 +54,8 @@ $shiftList = $page['shiftList'];
 					<table class="table-h table-shift-monthly">
 						<thead>
 							<tr>
-								<th class="cell-name">シフトタイプ名</th>
-								<th class="cell-name">シフト名</th>
+								<th class="cell-name">業務グループ名</th>
+								<th class="cell-name">シフト表名</th>
 								<th class="cell-open">公開</th>
 								<th class="cell-rev">リビジョン</th>
 								<th class="cell-rate">作成率</th>
@@ -114,7 +114,7 @@ $shiftList = $page['shiftList'];
 	const btnAll = document.querySelector('#btn-all');
 	const btnOpen = document.querySelector('#btn-open');
 
-	//公開されていないシフトタイプ/リビジョンを取得
+	//公開されていない業務グループ/リビジョンを取得
 	let unOpenShift = document.querySelectorAll('.unopened');
 
 	//一つも公開シフトがない年月のテーブルを取得

@@ -8,21 +8,21 @@ use App\Entities\Data\MShiftType;
 class DailyWorkTimeShiftTypeEntity extends BaseEntity
 {
    /**
-    * シフトタイプCD
+    * 業務グループCD
     *
     * @var integer
     */
    protected int $shift_type_cd;
 
    /**
-    * シフトタイプ名
+    * 業務グループ名
     *
     * @var string
     */
    protected string $shift_type_name;
 
    /**
-    * シフト能力
+    * 業務
     * @var array<int, DailyWorkTimeShiftAbilityEntity>
     */
    protected array $shiftAbility = [];

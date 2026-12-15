@@ -18,13 +18,13 @@ $canDelete = $page['canDelete'];
             <a class="nav-link active" href="<?= site_url('shifttype/detail/' . $row->shift_type_cd) ?>">詳細</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">シフトタイプ編集</a>
+            <a class="nav-link" href="<?= site_url('shifttype/edit/' . $row->shift_type_cd) ?>">業務グループ編集</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">能力設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/ability/' . $row->shift_type_cd) ?>">業務設定</a>
          </li>
          <li class="nav-item">
-            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">リソース設定</a>
+            <a class="nav-link" href="<?= site_url('shifttype/resource/' . $row->shift_type_cd) ?>">必要人数設定</a>
          </li>
       </ul>
    </div>
@@ -32,16 +32,16 @@ $canDelete = $page['canDelete'];
    <div class="row">
 
       <div class="col-5">
-         <h2 class="block-title">シフトタイプ情報</h2>
+         <h2 class="block-title">業務グループ情報</h2>
          <div class="card mb-3">
             <table class="table-in-card table-shifttype-base-info">
                <tbody>
                   <tr>
-                     <th>シフトタイプCD</th>
+                     <th>業務グループCD</th>
                      <td><?= $row->shift_type_cd; ?></td>
                   </tr>
                   <tr>
-                     <th>シフトタイプ名</th>
+                     <th>業務グループ名</th>
                      <td><?= $row->shift_type_name; ?></td>
                   </tr>
                   <tr>
@@ -92,14 +92,14 @@ $canDelete = $page['canDelete'];
       </div>
 
       <div class="col">
-         <h2 class="block-title">必要リソース</h2>
+         <h2 class="block-title">必要人数</h2>
 
          <?php if ($resourceList) : ?>
 
             <table class="table-h table-shift-resource">
                <thead>
                   <tr>
-                     <th class="cell-resource">リソース名</th>
+                     <th class="cell-resource">業務名</th>
                      <th class="cell-week-type">平日</th>
                      <th class="cell-week-type">土</th>
                      <th class="cell-week-type">日祝</th>
@@ -126,7 +126,7 @@ $canDelete = $page['canDelete'];
          <?php else : ?>
 
             <div class="alert alert-warning">
-               このシフトタイプはまだリソースが設定されていません。<br>
+               この業務グループはまだ業務が設定されていません。<br>
             </div>
 
          <?php endif; ?>
@@ -149,19 +149,19 @@ $canDelete = $page['canDelete'];
    <div class="modal-dialog">
       <div class="modal-content">
          <div class="modal-header">
-            <h1 class="modal-title fs-5">シフトタイプ削除確認</h1>
+            <h1 class="modal-title fs-5">業務グループ削除確認</h1>
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
          </div>
          <div class="modal-body">
-            <p>シフトタイプ「<?= $row->shift_type_name; ?>」のシフトタイプ情報、必要リソース情報を完全に削除します。</p>
-            <p>またこのシフトタイプの<strong class="text-danger">過去作成されたシフト情報</strong>も全て消去されます。</p>
+            <p>業務グループ「<?= $row->shift_type_name; ?>」の業務グループ情報、必要人数情報を完全に削除します。</p>
+            <p>またこの業務グループの<strong class="text-danger">過去作成されたシフト情報</strong>も全て消去されます。</p>
             <p class="mb-0">この操作は取り消すことが出来ません。本当に削除しますか？</p>
          </div>
          <form method="post" action="<?= site_url('shifttype/delete') ?>">
             <div class="modal-footer justify-content-between">
                <?php if (!$canDelete) : ?>
                   <div id="modal-footer-message" class="open">
-                     このシフトタイプは既にシフトに使用されています。
+                     この業務グループは既にシフトに使用されています。
                   </div>
                <?php endif; ?>
                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>

@@ -15,7 +15,7 @@ $closeYmList = $page['closeYmList'];
 //スタッフの希望休データ
 $staffRequest = $page['requestList'];
 
-//タブシフトタイプ制御用
+//タブ業務グループ制御用
 $shiftTypeList = $page['shiftTypeList'];
 
 ?>
@@ -31,7 +31,7 @@ $shiftTypeList = $page['shiftTypeList'];
       <form>
          <table class="table-v table-search">
             <tr>
-               <th>シフトタイプ名</th>
+               <th>業務グループ名</th>
                <td class="condition-shift-type">
                   <select class="form-select" name="shift_type_cd" required>
 
