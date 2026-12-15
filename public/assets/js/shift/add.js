@@ -545,28 +545,6 @@ const app = createApp({
 
 					// モーダル開く
 					this.changeResourceModal.open = true;
-
-					// 編集時は入力PTとflatpickrをセットする
-					if (_this.isEdit) {
-						_this.staffResource.forEach((v) => {
-							v.shift.forEach((s) => {
-								// 対象日
-								let date = _this.getFormatDate(s.target_date.date);
-
-								// 業務PT増減
-								_this.setAbilityPt(
-									v.ability_cd,
-									date,
-									s.workday_flg,
-									v.ability_pt,
-									false,
-								);
-							});
-						});
-
-						// flatpickr設定
-						_this.setPickrDate();
-					}
 				})
 				.catch(function (err) {
 					console.log(err);
