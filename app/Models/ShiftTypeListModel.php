@@ -129,7 +129,7 @@ class ShiftTypeListModel extends BaseModel
    }
 
    /**
-    * 業務グループリストを取得する
+    * シフトタイプリストを取得する
     *
     * @param array $where 条件
     * @param array $like LIKE条件
@@ -191,7 +191,7 @@ class ShiftTypeListModel extends BaseModel
       $sql .= " FROM ";
       $sql .= "   m_shift_type AS ST ";
 
-      // -- 設定業務数集計
+      // -- 設定能力数集計
       $sql .= "   LEFT JOIN ( ";
       $sql .= "     SELECT ";
       $sql .= "       shift_type_cd, ";

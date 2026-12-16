@@ -65,7 +65,7 @@ class ShiftListModel extends BaseModel
 	public function getShiftList(): array
 	{
 
-		//ログイン者が表示すべき業務グループを取得
+		//ログイン者が表示すべきシフトタイプを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
 		foreach ($query->getResult() as $v) {
@@ -88,7 +88,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	IFNULL(TSR.sum_result_pt,0) AS result_pt ";
 		$sql .= " FROM ";
 
-		//業務グループごとの最大リビジョンを取得
+		//シフトタイプごとの最大リビジョンを取得
 		$sql .= " 	( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			* ";
@@ -105,7 +105,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	) AS MX ";
 		$sql .= " 	 ";
 
-		//必要ワークパワーの合算
+		//必要能力値の合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -126,7 +126,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSS.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSS.rev = MX.rev ";
 
-		//実績ワークパワーの合算
+		//実績能力値の合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -147,7 +147,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSR.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSR.rev = MX.rev ";
 
-		//業務グループマスタ
+		//シフトタイプマスタ
 		$sql .= " 	LEFT JOIN m_shift_type AS MST ON MST.shift_type_cd = MX.shift_type_cd ";
 
 		//ソート
@@ -180,7 +180,7 @@ class ShiftListModel extends BaseModel
 	public function getShiftListForDashboard(): array
 	{
 
-		//ログイン者が表示すべき業務グループを取得
+		//ログイン者が表示すべきシフトタイプを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
 		foreach ($query->getResult() as $v) {
@@ -205,7 +205,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	IFNULL(TSR.sum_result_pt,0) AS result_pt ";
 		$sql .= " FROM ";
 
-		//業務グループごとの最大リビジョンを取得
+		//シフトタイプごとの最大リビジョンを取得
 		$sql .= " 	( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			* ";
@@ -222,7 +222,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	) AS MX ";
 		$sql .= " 	 ";
 
-		//必要ワークパワーの合算
+		//必要能力値の合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -243,7 +243,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSS.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSS.rev = MX.rev ";
 
-		//実績ワークパワーの合算
+		//実績能力値の合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -264,7 +264,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSR.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSR.rev = MX.rev ";
 
-		//業務グループマスタ
+		//シフトタイプマスタ
 		$sql .= " 	LEFT JOIN m_shift_type AS MST ON MST.shift_type_cd = MX.shift_type_cd ";
 
 		//ソート

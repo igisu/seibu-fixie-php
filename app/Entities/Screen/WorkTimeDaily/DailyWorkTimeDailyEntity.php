@@ -9,7 +9,7 @@ class DailyWorkTimeDailyEntity extends BaseEntity
 {
 
    /**
-    * 業務グループ
+    * シフトタイプ
     *
     * @var array<int, DailyWorkTimeShiftTypeEntity>
     */
@@ -78,7 +78,7 @@ class DailyWorkTimeDailyEntity extends BaseEntity
    }
 
    /**
-    * 業務グループと業務をセット
+    * シフトタイプと能力をセット
     *
     * @param array $shiftTypes
     * @return void
@@ -86,14 +86,14 @@ class DailyWorkTimeDailyEntity extends BaseEntity
    public function setShiftType(array $shiftTypes): void
    {
       foreach ($shiftTypes as $v) {
-         // 業務グループをセット
+         // シフトタイプをセット
          if (!array_key_exists($v->shift_type_cd, $this->shiftType)) {
             $entity = new DailyWorkTimeShiftTypeEntity($this->calendar);
             $entity->fill($v);
             $this->shiftType[$v->shift_type_cd] = $entity;
          }
 
-         //業務をセット
+         //能力をセット
          $this->shiftType[$v->shift_type_cd]->setAbility($v);
       }
    }
@@ -177,7 +177,7 @@ class DailyWorkTimeDailyEntity extends BaseEntity
    }
 
    /**
-    * トータル業務数を取得
+    * トータル能力数を取得
     *
     * @return integer
     */

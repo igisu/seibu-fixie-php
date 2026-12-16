@@ -29,7 +29,7 @@ class ApiStaff extends BaseLoggedin
 	}
 
 	/**
-	 * 業務に割り当てられたスタッフの一覧を取得
+	 * 能力に割り当てられたスタッフの一覧を取得
 	 *
 	 * @return void
 	 */

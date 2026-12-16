@@ -18,7 +18,7 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務リストを取得する
+    * スタッフ能力リストを取得する
     *
     * @param array $where 条件
     * @param integer|null $limit 取得件数
@@ -75,7 +75,7 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務を1件取得する
+    * スタッフ能力を1件取得する
     *
     * @param array $where 条件
     * @return MStaffAbility|null
@@ -103,9 +103,9 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務を追加する
+    * スタッフ能力を追加する
     *
-    * @param MStaffAbility $staffAbility 追加する担当業務
+    * @param MStaffAbility $staffAbility 追加するスタッフ能力
     * @return boolean
     */
    public function add(MStaffAbility $staffAbility): bool
@@ -114,9 +114,9 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務を編集する
+    * スタッフ能力を編集する
     *
-    * @param MStaffAbility $staffAbility 編集対象担当業務
+    * @param MStaffAbility $staffAbility 編集対象スタッフ能力
     * @return boolean
     */
    public function edit(MStaffAbility $staffAbility): bool
@@ -140,9 +140,9 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務を1件削除する
+    * スタッフ能力を1件削除する
     *
-    * @param MStaffAbility $staffAbility 削除対象担当業務
+    * @param MStaffAbility $staffAbility 削除対象スタッフ能力
     * @return boolean
     */
    public function remove(MStaffAbility $staffAbility): bool
@@ -155,7 +155,7 @@ class MStaffAbilityModel extends BaseModel
    }
 
    /**
-    * 担当業務を複数削除する
+    * スタッフ能力を複数削除する
     *
     * @param array $where
     * @return boolean

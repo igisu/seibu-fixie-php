@@ -18,7 +18,7 @@ class ReportStaffModel extends BaseModel
 	private int $ym;
 
 	/**
-	 * サマリー対象業務グループ一覧
+	 * サマリー対象シフトタイプ一覧
 	 *
 	 * @var array<ReportNeedShiftType>
 	 */
@@ -39,7 +39,7 @@ class ReportStaffModel extends BaseModel
 	private MStaff $loginStaff;
 
 	/**
-	 * 業務グループ絞り込み
+	 * シフトタイプ絞り込み
 	 *
 	 * @var array<int>
 	 */
@@ -58,7 +58,7 @@ class ReportStaffModel extends BaseModel
 		//担当シフトを取得
 		$this->_selectFilterShiftType();
 
-		//業務グループを取得
+		//シフトタイプを取得
 		$this->_selectNeedShiftTypeList();
 
 		//スタッフを取得
@@ -66,7 +66,7 @@ class ReportStaffModel extends BaseModel
 	}
 
 	/**
-	 * 業務グループ一覧を取得する
+	 * シフトタイプ一覧を取得する
 	 *
 	 * @return array<ReportNeedShiftType>
 	 */
@@ -94,7 +94,7 @@ class ReportStaffModel extends BaseModel
 	 */
 	private function _selectFilterShiftType()
 	{
-		//ログイン者が表示すべき業務グループを取得
+		//ログイン者が表示すべきシフトタイプを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
 		foreach ($query->getResult() as $v) {
@@ -105,14 +105,14 @@ class ReportStaffModel extends BaseModel
 	}
 
 	/**
-	 * 業務グループ一覧を作成する
+	 * シフトタイプ一覧を作成する
 	 *
 	 * @return void
 	 */
 	private function _selectNeedShiftTypeList(): void
 	{
 
-		//シフト公開されている業務グループのみを取得
+		//シフト公開されているシフトタイプのみを取得
 		$sql = "";
 
 		$sql .= " SELECT ";
@@ -185,7 +185,7 @@ class ReportStaffModel extends BaseModel
 	 */
 	private function _selectNeedStaffList(): void
 	{
-		//対象業務グループがなければ何もしない
+		//対象シフトタイプがなければ何もしない
 		if (!$this->needShiftTypeList) {
 			return;
 		}
@@ -280,7 +280,7 @@ class ReportStaffModel extends BaseModel
 		$sql .= "   R.workdays ";
 		$sql .= " FROM ";
 
-		//業務グループごとの最新リビジョン
+		//シフトタイプごとの最新リビジョン
 		$sql .= "   ( ";
 		$sql .= "     SELECT ";
 		$sql .= "       shift_ym, ";

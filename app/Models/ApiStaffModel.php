@@ -34,7 +34,7 @@ class ApiStaffModel extends BaseModel
 	}
 
 	/**
-	 * 登録されている業務グループと業務をすべて取得する
+	 * 登録されているシフトタイプと能力をすべて取得する
 	 *
 	 * @return array
 	 */
@@ -64,10 +64,10 @@ class ApiStaffModel extends BaseModel
 		//スタッフ名
 		$sql .= " 	LEFT JOIN m_staff AS MS ON MStA.staff_no = MS.staff_no ";
 
-		//業務グループ名
+		//シフトタイプ名
 		$sql .= " 	LEFT JOIN m_shift_type AS MST ON MStA.shift_type_cd = MST.shift_type_cd ";
 
-		//業務名
+		//能力名
 		$sql .= " 	LEFT JOIN m_shift_ability AS MShA ON MStA.ability_cd = MShA.ability_cd AND MStA.shift_type_cd = MShA.shift_type_cd ";
 
 		$sql .= " WHERE ";

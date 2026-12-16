@@ -56,7 +56,7 @@ class Home extends BaseLoggedin
             return view('home/tutorial', ['view' => $this->viewModel]);
         }
 
-        // シフト表一覧を取得する
+        // シフト一覧を取得する
         $shiftListModel = new ShiftListModel($this->viewModel->getLoginStaff());
 
         // エムフローの月別勤務時間取得APIからデータを取得 

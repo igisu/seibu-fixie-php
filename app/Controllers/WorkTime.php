@@ -57,7 +57,7 @@ class WorkTime extends BaseLoggedin
       //モデル読み込み
       $workTimeModel = new MonthlyWorkTimeModel($targetMonth);
 
-      // 検索条件の業務グループを取得
+      // 検索条件のシフトタイプを取得
       $shiftTypeModel = new MShiftTypeModel();
 
       $get = $this->request->getGet();

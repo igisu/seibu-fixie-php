@@ -89,7 +89,7 @@ class ShiftDetailPrintModel extends BaseModel
 	}
 
 	/**
-	 * 必要人数を取得する
+	 * 必要リソースを取得する
 	 *
 	 * @return array<ShiftPrintAbility>
 	 */
@@ -217,7 +217,7 @@ class ShiftDetailPrintModel extends BaseModel
 			return;
 		}
 
-		//まずは業務一覧（トランザクションベース）を取得
+		//まずは能力一覧（トランザクションベース）を取得
 		$sql = "";
 
 		$sql .= " SELECT ";
