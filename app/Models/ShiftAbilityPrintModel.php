@@ -57,7 +57,7 @@ class ShiftAbilityPrintModel extends BaseModel
    private ShiftRev $myShiftRate;
 
    /**
-    * スタッフ総数（業務別に同一スタッフの重複あり）
+    * スタッフ総数（能力別に同一スタッフの重複あり）
     *
     * @var integer
     */
@@ -395,7 +395,7 @@ class ShiftAbilityPrintModel extends BaseModel
       $sql .= " 			AND shift_type_cd = " . $this->db->escape($this->header->shift_type_cd) . " ";
       $sql .= " 	) AS SH ";
 
-      //必要人数合計
+      //必要リソース合計
       $sql .= " 	LEFT JOIN ( ";
       $sql .= " 		SELECT ";
       $sql .= " 			shift_ym, ";

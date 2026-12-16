@@ -5,7 +5,7 @@ namespace App\Entities\Screen;
 use App\Entities\BaseEntity;
 
 /**
- * 業務グループマスタのエラー
+ * シフトタイプマスタのエラー
  * m_shift_type
  */
 class MShiftTypeError extends BaseEntity

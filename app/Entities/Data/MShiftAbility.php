@@ -5,7 +5,7 @@ namespace App\Entities\Data;
 use App\Entities\BaseMasterEntity;
 
 /**
- * 業務グループ業務
+ * シフトタイプ能力
  * m_shift_ability
  */
 class MShiftAbility extends BaseMasterEntity

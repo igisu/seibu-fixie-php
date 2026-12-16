@@ -40,13 +40,13 @@ class HomeModel extends BaseModel
 		//シフトが登録されているか
 		$this->countShift = $this->selectCountShift();
 
-		//シフトに業務が設定されているか
+		//シフトに能力が設定されているか
 		$this->countShiftAbility = $this->selectCountShiftAbility();
 
-		//業務にリソースが設定されているか
+		//シフト能力にリソースが設定されているか
 		$this->countShiftResource = $this->selectCountShiftResource();
 
-		//スタッフに業務が登録されているか
+		//スタッフに能力が登録されているか
 		$this->countStaffAbility = $this->selectCountStaffAbility();
 
 		if ($this->isAllReady()) {
@@ -82,7 +82,7 @@ class HomeModel extends BaseModel
 	}
 
 	/**
-	 * 業務データが1件でも存在するか
+	 * シフト能力データが1件でも存在するか
 	 *
 	 * @return boolean
 	 */
@@ -92,7 +92,7 @@ class HomeModel extends BaseModel
 	}
 
 	/**
-	 * 業務のリソースデータが1件でも存在するか
+	 * シフト能力のリソースデータが1件でも存在するか
 	 *
 	 * @return boolean
 	 */
@@ -102,7 +102,7 @@ class HomeModel extends BaseModel
 	}
 
 	/**
-	 * 担当業務が1件でも設定されているか
+	 * スタッフ能力が1件でも設定されているか
 	 *
 	 * @return boolean
 	 */
@@ -152,14 +152,14 @@ class HomeModel extends BaseModel
 	private function selectShiftSettingsSummary()
 	{
 
-		//ログイン者が表示すべき業務グループを取得
+		//ログイン者が表示すべきシフトタイプを取得
 		$shiftTypeCd = [];
 		$query = $this->db->table('m_staff_shift')->select('shift_type_cd')->where('staff_no', $this->loginStaff->staff_no)->get();
 		foreach ($query->getResult() as $v) {
 			$shiftTypeCd[] = $v->shift_type_cd;
 		}
 
-		//業務リソース
+		//能力リソース
 		$sql = "";
 
 		$sql .= " SELECT ";
@@ -213,7 +213,7 @@ class HomeModel extends BaseModel
 			$ability[$v->shift_type_cd][] = $abilitySummary;
 		}
 
-		//担当業務
+		//スタッフ能力
 		$sql = "";
 
 		$sql .= " SELECT ";
@@ -261,7 +261,7 @@ class HomeModel extends BaseModel
 			$staff[$v->shift_type_cd][] = $staffSummary;
 		}
 
-		// 各業務グループの最新リビジョンデータ
+		// 各シフトタイプの最新リビジョンデータ
 		// ただし、最新シフトの中で、公開されているものがあれば、リビジョンを無視して公開されたものを取得
 		$latestShift = [];
 		$sql = "";
@@ -334,7 +334,7 @@ class HomeModel extends BaseModel
 			$latestShift[$v->shift_type_cd] = $shiftSummary;
 		}
 
-		//業務グループ（鑑）
+		//シフトタイプ（鑑）
 		$mShiftBuilder = $this->db->table('m_shift_type');
 
 		//表示シフトの設定があれば、条件を付与する
@@ -350,7 +350,7 @@ class HomeModel extends BaseModel
 			$settingsSummary->fill($v);
 			$result[$v->shift_type_cd] = $settingsSummary;
 
-			//リソースとスタッフを業務グループごとにセットする
+			//リソースとスタッフをシフトタイプごとにセットする
 			$result[$v->shift_type_cd]->ability_list = array_key_exists($v->shift_type_cd, $ability) ? $ability[$v->shift_type_cd] : [];
 			$result[$v->shift_type_cd]->staff_list = array_key_exists($v->shift_type_cd, $staff) ? $staff[$v->shift_type_cd] : [];
 

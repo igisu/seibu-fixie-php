@@ -19,7 +19,7 @@ class ShiftModel extends BaseModel
 	 * 対象シフトを取得する
 	 *
 	 * @param integer $shiftYm シフト年月
-	 * @param integer $shiftTypeCD 業務グループCD
+	 * @param integer $shiftTypeCD シフトタイプCD
 	 * @param integer $rev リビジョン
 	 * @return TShift|null
 	 */
@@ -36,26 +36,26 @@ class ShiftModel extends BaseModel
 	}
 
 	/**
-	 * 業務グループリストを取得する
+	 * シフトタイプリストを取得する
 	 *
 	 * @return array
 	 */
 	public function getShiftTypeList(): array
 	{
-		//業務グループリストを取得
+		//シフトタイプリストを取得
 		$mShiftTypeModel = new MShiftTypeModel();
 		return $mShiftTypeModel->list();
 	}
 
 	/**
-	 * 対象業務グループを取得する
+	 * 対象シフトタイプを取得する
 	 *
-	 * @param integer $shiftTypeCD 業務グループCD
+	 * @param integer $shiftTypeCD シフトタイプCD
 	 * @return MShiftType|null
 	 */
 	public function getShiftType(int $shiftTypeCD): ?MShiftType
 	{
-		//業務グループを取得
+		//シフトタイプを取得
 		$mShiftTypeModel = new MShiftTypeModel();
 		return $mShiftTypeModel->read(['shift_type_cd' => $shiftTypeCD]);
 	}
