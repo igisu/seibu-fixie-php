@@ -105,7 +105,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	) AS MX ";
 		$sql .= " 	 ";
 
-		//必要WPDの合算
+		//必要ワークパワーの合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -126,7 +126,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSS.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSS.rev = MX.rev ";
 
-		//実績WPDの合算
+		//実績ワークパワーの合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -222,7 +222,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 	) AS MX ";
 		$sql .= " 	 ";
 
-		//必要WPDの合算
+		//必要ワークパワーの合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";
@@ -243,7 +243,7 @@ class ShiftListModel extends BaseModel
 		$sql .= " 		AND TSS.shift_type_cd = MX.shift_type_cd ";
 		$sql .= " 		AND TSS.rev = MX.rev ";
 
-		//実績WPDの合算
+		//実績ワークパワーの合算
 		$sql .= " 	LEFT JOIN ( ";
 		$sql .= " 		SELECT ";
 		$sql .= " 			shift_ym, ";

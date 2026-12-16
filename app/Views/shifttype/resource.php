@@ -32,9 +32,6 @@ $weekType = eWeekType();
       <div class="col-7">
          <div class="mb-3">
             <h2 class="block-title">必要人数を設定してください</h2>
-            <p>必要人数 × 100の合計WPDが設定されます。<br>
-               各スタッフのWPDを合計WPDに近づけるように、シフトが自動生成されます。
-            </p>
 
             <?php if ($resourceList) : ?>
 
@@ -110,7 +107,8 @@ $weekType = eWeekType();
                   <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                </div>
                <div class="modal-body">
-                  選択した業務の必要人数の設定を行ってください。
+                  選択した業務の必要人数の設定を行ってください。<br>
+                  <strong>必要人数 × 100の必要ワークパワーが設定されます。</strong>
                   <?= csrf_field() ?>
                </div>
                <table class="table-in-modal table-input table-input-resource">
@@ -189,6 +187,7 @@ $weekType = eWeekType();
                      </tr>
                   </tbody>
                </table>
+
                <div class="modal-footer justify-content-between">
                   <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">キャンセル</button>
                   <button type="submit" class="btn btn-success">編集</button>

@@ -63,7 +63,7 @@ $abilityList = $page['abilityList'];
                   <thead>
                      <tr>
                         <th class="cell-ability-name">業務名</th>
-                        <th class="cell-ability-pt">WPD</th>
+                        <th class="cell-ability-pt">WP</th>
                         <th class="cell-priority <?= ($st->assign_method == 1) ? 'disabled' : ''; ?>">優先順</th>
                         <th class="cell-assign-rate <?= ($st->assign_method == 0) ? 'disabled' : ''; ?>">割当比率</th>
                         <th class="cell-min-assign-count <?= ($st->assign_method == 0) ? 'disabled' : ''; ?>">希望割当回数</th>
@@ -170,7 +170,7 @@ $abilityList = $page['abilityList'];
                               </td>
                            </tr>
                            <tr>
-                              <th>WPD</th>
+                              <th>ワークパワー</th>
                               <td>
                                  <div class="input-group input-group-sm input-group-ability-pt">
                                     <input
@@ -279,7 +279,7 @@ $abilityList = $page['abilityList'];
                      </td>
                   </tr>
                   <tr>
-                     <th>WPD</th>
+                     <th>ワークパワー</th>
                      <td>
                         <span class="modal-label" id="delete-ability-pt"></span> PT
                      </td>
@@ -514,7 +514,7 @@ $abilityList = $page['abilityList'];
       }
    }
 
-   <?php //WPDのバリデーション 
+   <?php //ワークパワーのバリデーション 
    ?>
    abilityPt.addEventListener('input', () => {
       removeHeadZero(abilityPt);
@@ -690,7 +690,7 @@ $abilityList = $page['abilityList'];
       //業務CD
       abilityCd.value = this.data.abilityCd;
 
-      //WPD
+      //ワークパワー
       abilityPt.value = this.data.abilityPt;
       hiddenAbilityPt.value = this.data.abilityPt;
       if (this.data.assignMethod == 0) {
@@ -953,7 +953,7 @@ $abilityList = $page['abilityList'];
       const abilityCd = document.getElementById('delete-ability-cd');
       abilityCd.value = this.data.abilityCd;
 
-      //WPD
+      //ワークパワー
       const abilityPt = document.getElementById('delete-ability-pt');
       abilityPt.textContent = this.data.abilityPt;
 

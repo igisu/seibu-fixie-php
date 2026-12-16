@@ -14,14 +14,14 @@ class ShiftNeedResource extends BaseEntity
 	protected int $require = 0;
 
 	/**
-	 * 内部算出用必要wpd
+	 * 内部算出用必要ワークパワー
 	 *
 	 * @var integer
 	 */
 	protected int $require_ability_pt = 0;
 
 	/**
-	 * 内部算出用実績wpd
+	 * 内部算出用実績ワークパワー
 	 *
 	 * @var integer
 	 */

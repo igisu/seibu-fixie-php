@@ -46,7 +46,7 @@ $list = $page['list'];
                         value="1"
                         id="input-assigned-shift-type-flg"
                         <?php if ($condition->assigned_shift_type_flg) echo 'checked'; ?>>
-                     <label class="form-check-label" for="input-assigned-shift-type-flg">管理対象の業務grpの業務を担当できるスタッフのみ表示</label>
+                     <label class="form-check-label" for="input-assigned-shift-type-flg">管理対象の業務grpに所属するスタッフのみ表示</label>
                   </div>
                </td>
                <td colspan="4"></td>

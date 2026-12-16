@@ -345,7 +345,7 @@ $abilityList = $page['abilityList'];
                               </td>
                            </tr>
                            <tr>
-                              <th>WPD</th>
+                              <th>ワークパワー</th>
                               <td>
                                  <div class="input-group input-group-sm input-group-ability-pt">
                                     <input
@@ -704,7 +704,7 @@ $abilityList = $page['abilityList'];
       const abilityCd = document.getElementById('modal-ability-cd-rate');
       abilityCd.value = this.data.abilityCd;
 
-      //WPD
+      //ワークパワー
       const abilityPt = document.getElementById('modal-ability-pt');
       const hiddenAbilityPt = document.getElementById('modal-ability-pt-hidden');
       if (this.data.abilityPt != undefined) {
@@ -767,7 +767,7 @@ $abilityList = $page['abilityList'];
       const mode = document.getElementById('modal-input-mode');
       mode.value = this.data.mode;
 
-      <?php //WPDのバリデーション 
+      <?php //ワークパワーのバリデーション 
       ?>
       abilityPt.addEventListener('input', () => {
          removeHeadZero(abilityPt);

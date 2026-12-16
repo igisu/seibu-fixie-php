@@ -152,7 +152,7 @@ $canInvalidate = $page['canInvalidate'];
                      <thead>
                         <tr>
                            <th class="cell-ab">担当可能業務</th>
-                           <th class="cell-point">WPD</th>
+                           <th class="cell-point">WP</th>
                            <th class="cell-priolity">優先順</th>
                            <th class="cell-assign-rate">割当比率</th>
                            <th class="cell-min-assign-count">希望割当回数</th>
@@ -250,7 +250,7 @@ $canInvalidate = $page['canInvalidate'];
       </div>
 
       <div class="col-2">
-         <h2 class="block-title">同日での割り当てを回避するスタッフ</h2>
+         <h2 class="block-title">同日での業務担当を回避するスタッフ</h2>
 
          <?php if ($excludedStaffList) : ?>
 

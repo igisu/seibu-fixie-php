@@ -38,7 +38,7 @@ $excludedStaffList = $page['excludedStaffList'];
    <div class="row">
       <div class="col-6 col-xl-5">
 
-         <h2 class="block-title mb-3">同日での割り当てを避けるスタッフを選択してください</h2>
+         <h2 class="block-title mb-3">同日での業務担当を避けるスタッフを選択してください</h2>
 
          <form method="post" action="<?= site_url('staff/affinity/add') ?>">
 
