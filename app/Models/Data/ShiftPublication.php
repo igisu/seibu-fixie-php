@@ -66,7 +66,7 @@ final class ShiftPublication
                 );
 
                 $message = substr($month, 0, 4) . '年' . substr($month, 4, 2)
-                    . '月 業務グループ「' . $shiftType->shift_type_name . '」のシフトが新規公開されました';
+                    . '月 業務グループ「' . $shiftType->shift_type_name . '」のシフト表が新規公開されました';
                 $this->notifyStaff($month, $type, $revision, $message, $actor, $timestamp);
             }
 
